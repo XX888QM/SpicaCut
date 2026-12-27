@@ -1,0 +1,33 @@
+[package]
+name = "yunxin-render"
+version = "0.1.0"
+edition = "2021"
+description = "帧穗 SpicaCut画面合成器：wgpu 把一帧的图层合成到画布，预览和导出共用"
+license = "GPL-3.0-only"
+publish = false
+
+[lib]
+name = "yunxin_render"
+
+[workspace]
+
+[dependencies]
+wgpu = "31"
+pollster = "0.4"
+bytemuck = { version = "1", features = ["derive"] }
+png = "0.18"
+half = "2"
+yunxin-core = { path = "../core" }
+yunxin-render-fx = { path = "../render-fx" }
+yunxin-render-text = { path = "../render-text" }
+
+[dev-dependencies]
+tempfile = "3"
+# tests/grading.rs 读现版算好的标准答案（golden/grade_refs.json）
+serde_json = "1"
+
+[profile.dev]
+debug = 0
+
+[profile.test]
+debug = 0
