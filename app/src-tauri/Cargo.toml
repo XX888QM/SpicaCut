@@ -1,0 +1,112 @@
+[package]
+name = "yunxin-jianji-rs"
+version = "0.6.12"
+edition = "2021"
+rust-version = "1.93"
+description = "帧穗 SpicaCut 桌面剪辑器"
+license = "GPL-3.0-only"
+publish = false
+default-run = "yunxin-jianji-rs"
+
+[workspace]
+resolver = "3"
+
+[lib]
+name = "yunxin_app"
+
+[features]
+# 只给自动测试（A20 的 e2e）用：加 `debug_snapshot` 命令，把整个窗口（含网页底下的播放器图层）存成 PNG。正式包不开。
+shots = ["dep:cc"]
+
+[build-dependencies]
+cc = { version = "1", optional = true }
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = ["protocol-asset", "macos-private-api"] }
+tauri-plugin-single-instance = { version = "2", features = ["deep-link"] }
+tauri-plugin-window-state = "2"
+tauri-plugin-deep-link = "2"
+tauri-plugin-dialog = "2"
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1", features = ["preserve_order"] }
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "sync", "time", "net", "io-util"] }
+reqwest = { version = "0.13", default-features = false, features = ["json", "native-tls"] }
+sha2 = "0.10"
+unicode-normalization = "0.1"
+yunxin-core = { path = "../../crates/core" }
+yunxin-models = { path = "../../crates/models" }
+yunxin-media = { path = "../../crates/media" }
+yunxin-ai = { path = "../../crates/ai" }
+yunxin-export = { path = "../../crates/export" }
+yunxin-render-text = { path = "../../crates/render-text" }
+yunxin-templates = { path = "../../crates/templates", features = ["gpu"] }
+yunxin-engine = { path = "../../crates/engine" }
+yunxin-preview = { path = "../../crates/preview" }
+yunxin-render = { path = "../../crates/render" }
+wgpu = "31"
+objc2 = "0.6"
+objc2-foundation = "0.3"
+png = "0.18"
+regex = "1"
+base64 = "0.22"
+yunxin-mcp = { path = "../../crates/mcp", features = ["agent"] }
+# 诊断包打 zip、日志带本地时间（两个都已在依赖树里：models 解压用 zip，MCP 用 chrono，不新下载）
+zip = { version = "2", default-features = false, features = ["deflate"] }
+chrono = { version = "0.4", default-features = false, features = ["clock"] }
+# 旧草稿导入（现版 film.html → 新草稿）
+yunxin-migrate = { path = "../../crates/migrate" }
+# 字体列表：列字体、看有没有中文字（都已在依赖树里：render-text 的 cosmic-text 用的就是这两个，不新下载）
+fontdb = "0.23"
+ttf-parser = "0.25"
+# 录音：麦克风输入（预览放声音已经在用它，不新下载）
+cpal = "0.18"
+# 存储页：硬盘还剩多少（模型下载已经在用它，不新下载；第八波 M7）
+fs4 = "0.13"
+
+tempfile = "3"
+
+[profile.dev]
+debug = 0
+
+[profile.test]
+debug = 0
+
+[profile.release]
+strip = true
+lto = "thin"
+
+# 过程宏这些编译时用的库别 strip：这台 macOS 上 strip 过的 dylib 会加载失败（mis-aligned LINKEDIT）
+[profile.release.build-override]
+strip = false
+
+# 调试版里逐像素、逐采样的纯 Rust 活开优化（不开慢十几倍：找脸跟框防抖、变速保音调、降噪踩点、模板烤图、画字）。
+# 正式版本来就全开，不受影响。别用 package."*"（会弄坏 render-text 的过程宏）。
+[profile.dev.package.yunxin-vision]
+opt-level = 3
+[profile.dev.package.yunxin-audio]
+opt-level = 3
+[profile.dev.package.rustfft]
+opt-level = 3
+[profile.dev.package.nnnoiseless]
+opt-level = 3
+[profile.dev.package.ebur128]
+opt-level = 3
+[profile.dev.package.resvg]
+opt-level = 2
+[profile.dev.package.usvg]
+opt-level = 2
+[profile.dev.package.tiny-skia]
+opt-level = 2
+[profile.dev.package.tiny-skia-path]
+opt-level = 2
+[profile.dev.package.zune-jpeg]
+opt-level = 2
+[profile.dev.package.png]
+opt-level = 2
+[profile.dev.package.fdeflate]
+opt-level = 2
+[profile.dev.package.ttf-parser]
+opt-level = 2
+[profile.dev.package.swash]
+opt-level = 2
