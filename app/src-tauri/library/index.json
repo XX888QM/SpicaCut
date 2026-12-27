@@ -1,0 +1,32 @@
+{
+ "music": [],
+ "sfx": [
+  {
+   "file": "soft-click.m4a",
+   "id": "sfx/soft-click",
+   "name": "轻触",
+   "mood": "界面/提示",
+   "seconds": 0.18,
+   "license": "GPL-3.0-only",
+   "sha256": "f95764acb920bdbb3c6edf86bace9ab38b986bfebd924d5e2aafb82853cc360b"
+  },
+  {
+   "file": "alert.m4a",
+   "id": "sfx/alert",
+   "name": "提示音",
+   "mood": "界面/提示",
+   "seconds": 0.25,
+   "license": "GPL-3.0-only",
+   "sha256": "45b28e0f43e7da43c6b67d93f8eeb9523f566e647f7bc4e611d0c8c4e878f6dd"
+  },
+  {
+   "file": "wind-sweep.m4a",
+   "id": "sfx/wind-sweep",
+   "name": "风声划过",
+   "mood": "转场/冲击",
+   "seconds": 0.74,
+   "license": "GPL-3.0-only",
+   "sha256": "f6898ca32e481ec1a38b77d2e1604c0c569b8d7cc6a3d96d043b5f3633b3d4d4"
+  }
+ ]
+}
