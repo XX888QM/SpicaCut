@@ -547,6 +547,35 @@ EOF
   fi
 }
 
+case_desktop_overlap() {
+  local d; d=$(setup_case desktop_overlap)
+  cat >"$d/repo/app/ui/src/editor/harness/recheck.sh" <<'EOF'
+#!/bin/bash
+touch "$YX_TEST_TMP/recheck-ready" || exit 41
+for i in {1..100}; do
+  [ -f "$YX_ACCEPT_TARGET/05.bad" ] && exit 37
+  /bin/sleep 0.05
+done
+exit 42
+EOF
+  cat >"$d/bin/node" <<'EOF'
+#!/bin/bash
+for i in {1..100}; do
+  [ -f "$YX_TEST_TMP/recheck-ready" ] && exit 0
+  /bin/sleep 0.05
+done
+exit 43
+EOF
+  run_accept "$d" recheck 外框-self
+  if [ "$LAST_RC" = 1 ] && grep -q '没过 1 关' "$LAST_SUM" \
+    && grep -q '^| 05 | 外框-self | 过 |' "$LAST_SUM" \
+    && grep -q '^| 03 | recheck | 没过（退出码 37） |' "$LAST_SUM"; then
+    ok "桌面与 recheck 重叠运行，汇总等到后台结束并保留失败码"
+  else
+    ng "桌面与后台握手或汇总失败" "rc=$LAST_RC $(cat "$LAST_OUT")"
+  fi
+}
+
 case_parallel_track_a_crash() {
   local d; d=$(setup_case crash_track_a)
   {
@@ -1399,6 +1428,7 @@ case_missing_formal_scripts
 case_env_and_binary_deps
 case_log_write_failure
 case_normal_failures
+case_desktop_overlap
 case_parallel_track_a_crash
 case_parallel_track_b_crash
 case_corrupt_state_e2e

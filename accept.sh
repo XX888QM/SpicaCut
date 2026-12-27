@@ -991,13 +991,6 @@ PID_SIDE=$!
 ) &
 PID_UI=$!
 
-RC_RUST=0; wait "$PID_RUST" || RC_RUST=$?
-RC_SIDE=0; wait "$PID_SIDE" || RC_SIDE=$?
-RC_UI=0; wait "$PID_UI" || RC_UI=$?
-[ "$RC_RUST" -ne 0 ] && say "!!! 并行轨道A（12/02/11）异常退出：退出码 ${RC_RUST}"
-[ "$RC_SIDE" -ne 0 ] && say "!!! 并行轨道B（13/10/06）异常退出：退出码 ${RC_SIDE}"
-[ "$RC_UI" -ne 0 ] && say "!!! 并行轨道C（03）异常退出：退出码 ${RC_UI}"
-
 if [ "$HAVE_APP" = 1 ]; then
   step 05 外框-self 3600 "$R/app/ui" env BIN="$APP" node scripts/real-check.mjs self
   step 07 口播真软件 2400 "$R/app/ui" env YX_APP="$APP" node src/talk/real-app/run.mjs
@@ -1018,6 +1011,13 @@ else
     fi
   done
 fi
+
+RC_RUST=0; wait "$PID_RUST" || RC_RUST=$?
+RC_SIDE=0; wait "$PID_SIDE" || RC_SIDE=$?
+RC_UI=0; wait "$PID_UI" || RC_UI=$?
+[ "$RC_RUST" -ne 0 ] && say "!!! 并行轨道A（12/02/11）异常退出：退出码 ${RC_RUST}"
+[ "$RC_SIDE" -ne 0 ] && say "!!! 并行轨道B（13/10/06）异常退出：退出码 ${RC_SIDE}"
+[ "$RC_UI" -ne 0 ] && say "!!! 并行轨道C（03）异常退出：退出码 ${RC_UI}"
 
 accept_summarize "$STATE" "$ACCEPT_ONLY" "$LIGHT" "$RC_RUST" "$RC_SIDE" "$RC_UI"
 if [ "$TREE_OK" = 1 ] && accept_tree_state >"$STATE/tree.after" 2>/dev/null; then
