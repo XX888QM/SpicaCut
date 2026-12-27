@@ -1,0 +1,1079 @@
+{
+ "note": "属性面板、播放器、时间线的功能按钮点遍后发的每个 feature_run（tests/features.spec.ts 生成）；crates/engine 的 tests/inputs.rs 照 engine 的写法查、拿真 Session::run 重放",
+ "sources": {
+  "roots": [
+   "editor/props",
+   "editor/timeline",
+   "editor/player",
+   "editor/commands.ts",
+   "editor/store.ts",
+   "editor/geom.ts",
+   "editor/types.ts",
+   "editor/core.gen.ts",
+   "lib/ops.ts",
+   "editor/backend-tauri.ts",
+   "editor/harness/main.tsx",
+   "editor/harness/mock-core.ts",
+   "editor/harness/contract.ts",
+   "editor/harness/contract.gen.ts",
+   "editor/harness/tests",
+   "material/TemplateDialog.tsx",
+   "editor/harness/template-main.tsx",
+   "editor/harness/template-media.ts",
+   "editor/harness/fake-app.tsx",
+   "editor/harness/template-items.gen.ts"
+  ],
+  "hash": "c54233b0aaa74d0a"
+ },
+ "kinds": {
+  "a1": "audio",
+  "v1": "video",
+  "v2": "video",
+  "v3": "video",
+  "v4": "video",
+  "wimg": "image"
+ },
+ "calls": [
+  {
+   "name": "yunxin.motion-edit",
+   "input": {
+    "clip": "v1",
+    "steady": "least"
+   }
+  },
+  {
+   "name": "yunxin.motion-edit",
+   "input": {
+    "clip": "v1",
+    "steady": "normal"
+   }
+  },
+  {
+   "name": "yunxin.motion-edit",
+   "input": {
+    "clip": "v1",
+    "steady": "most"
+   }
+  },
+  {
+   "name": "yunxin.motion-edit",
+   "input": {
+    "clip": "v1",
+    "steady": "off"
+   }
+  },
+  {
+   "name": "yunxin.pic-cutout",
+   "input": {
+    "clips": [
+     "v1"
+    ]
+   }
+  },
+  {
+   "name": "yunxin.pic-cutout",
+   "input": {
+    "clips": [
+     "v1"
+    ],
+    "mode": 1
+   }
+  },
+  {
+   "name": "yunxin.pic-face",
+   "input": {
+    "clips": [
+     "v1"
+    ]
+   }
+  },
+  {
+   "name": "yunxin.pic-face",
+   "input": {
+    "clips": [
+     "v1"
+    ]
+   }
+  },
+  {
+   "name": "yunxin.pic-reshape",
+   "input": {
+    "clips": [
+     "v1"
+    ]
+   }
+  },
+  {
+   "name": "yunxin.pic-mask",
+   "input": {
+    "kind": "faces",
+    "clips": [
+     "v1"
+    ]
+   }
+  },
+  {
+   "name": "yunxin.pic-mask",
+   "input": {
+    "kind": "off",
+    "clips": [
+     "v1"
+    ]
+   }
+  },
+  {
+   "name": "yunxin.voice",
+   "input": {
+    "clips": [
+     "v1"
+    ],
+    "mode": "denoise"
+   }
+  },
+  {
+   "name": "yunxin.voice",
+   "input": {
+    "clips": [
+     "v1"
+    ],
+    "mode": "off"
+   }
+  },
+  {
+   "name": "yunxin.voice-enhance",
+   "input": {
+    "clips": [
+     "v1"
+    ]
+   }
+  },
+  {
+   "name": "yunxin.voice",
+   "input": {
+    "clips": [
+     "v1"
+    ],
+    "mode": "vocals"
+   }
+  },
+  {
+   "name": "yunxin.voice",
+   "input": {
+    "clips": [
+     "v1"
+    ],
+    "mode": "accompaniment"
+   }
+  },
+  {
+   "name": "yunxin.voice",
+   "input": {
+    "clips": [
+     "v1"
+    ],
+    "mode": "girl"
+   }
+  },
+  {
+   "name": "yunxin.voice",
+   "input": {
+    "clips": [
+     "v1"
+    ],
+    "mode": "child"
+   }
+  },
+  {
+   "name": "yunxin.voice",
+   "input": {
+    "clips": [
+     "v1"
+    ],
+    "mode": "uncle"
+   }
+  },
+  {
+   "name": "yunxin.voice",
+   "input": {
+    "clips": [
+     "v1"
+    ],
+    "mode": "oldman"
+   }
+  },
+  {
+   "name": "yunxin.voice",
+   "input": {
+    "clips": [
+     "v1"
+    ],
+    "mode": "whisper"
+   }
+  },
+  {
+   "name": "yunxin.voice",
+   "input": {
+    "clips": [
+     "v1"
+    ],
+    "mode": "chipmunk"
+   }
+  },
+  {
+   "name": "yunxin.voice",
+   "input": {
+    "clips": [
+     "v1"
+    ],
+    "mode": "monster"
+   }
+  },
+  {
+   "name": "yunxin.voice",
+   "input": {
+    "clips": [
+     "v1"
+    ],
+    "mode": "robot"
+   }
+  },
+  {
+   "name": "yunxin.voice",
+   "input": {
+    "clips": [
+     "v1"
+    ],
+    "mode": "alien"
+   }
+  },
+  {
+   "name": "yunxin.voice",
+   "input": {
+    "clips": [
+     "v1"
+    ],
+    "mode": "shake"
+   }
+  },
+  {
+   "name": "yunxin.voice",
+   "input": {
+    "clips": [
+     "v1"
+    ],
+    "mode": "phone"
+   }
+  },
+  {
+   "name": "yunxin.voice",
+   "input": {
+    "clips": [
+     "v1"
+    ],
+    "mode": "walkie"
+   }
+  },
+  {
+   "name": "yunxin.voice",
+   "input": {
+    "clips": [
+     "v1"
+    ],
+    "mode": "radio"
+   }
+  },
+  {
+   "name": "yunxin.voice",
+   "input": {
+    "clips": [
+     "v1"
+    ],
+    "mode": "megaphone"
+   }
+  },
+  {
+   "name": "yunxin.voice",
+   "input": {
+    "clips": [
+     "v1"
+    ],
+    "mode": "underwater"
+   }
+  },
+  {
+   "name": "yunxin.voice",
+   "input": {
+    "clips": [
+     "v1"
+    ],
+    "mode": "ktv"
+   }
+  },
+  {
+   "name": "yunxin.voice",
+   "input": {
+    "clips": [
+     "v1"
+    ],
+    "mode": "hall"
+   }
+  },
+  {
+   "name": "yunxin.voice",
+   "input": {
+    "clips": [
+     "v1"
+    ],
+    "mode": "cave"
+   }
+  },
+  {
+   "name": "yunxin.voice",
+   "input": {
+    "clips": [
+     "v1"
+    ],
+    "mode": "echo"
+   }
+  },
+  {
+   "name": "yunxin.voice",
+   "input": {
+    "clips": [
+     "v1"
+    ],
+    "mode": "chorus"
+   }
+  },
+  {
+   "name": "yunxin.even",
+   "input": {
+    "clips": [
+     "v1"
+    ]
+   }
+  },
+  {
+   "name": "yunxin.even",
+   "input": {
+    "target": -14
+   }
+  },
+  {
+   "name": "yunxin.motion-edit",
+   "input": {
+    "clip": "v1",
+    "smooth": "blend"
+   }
+  },
+  {
+   "name": "yunxin.motion-edit",
+   "input": {
+    "clip": "v1",
+    "smooth": "flow"
+   }
+  },
+  {
+   "name": "yunxin.color-auto",
+   "input": {
+    "clips": [
+     "v1"
+    ]
+   }
+  },
+  {
+   "name": "yunxin.pic-look",
+   "input": {
+    "name": "look-cinema",
+    "clips": [
+     "v1"
+    ]
+   }
+  },
+  {
+   "name": "yunxin.pic-look",
+   "input": {
+    "name": "look-warm",
+    "clips": [
+     "v1"
+    ]
+   }
+  },
+  {
+   "name": "yunxin.pic-look",
+   "input": {
+    "name": "look-dynamic",
+    "clips": [
+     "v1"
+    ]
+   }
+  },
+  {
+   "name": "yunxin.pic-look",
+   "input": {
+    "name": "look-fresh",
+    "clips": [
+     "v1"
+    ]
+   }
+  },
+  {
+   "name": "yunxin.pic-look",
+   "input": {
+    "name": "look-retro",
+    "clips": [
+     "v1"
+    ]
+   }
+  },
+  {
+   "name": "yunxin.pic-look",
+   "input": {
+    "name": "look-mono",
+    "clips": [
+     "v1"
+    ]
+   }
+  },
+  {
+   "name": "yunxin.pic-look",
+   "input": {
+    "name": "look-cyber",
+    "clips": [
+     "v1"
+    ]
+   }
+  },
+  {
+   "name": "yunxin.voice",
+   "input": {
+    "clips": [
+     "a1"
+    ],
+    "mode": "denoise"
+   }
+  },
+  {
+   "name": "yunxin.voice",
+   "input": {
+    "clips": [
+     "a1"
+    ],
+    "mode": "off"
+   }
+  },
+  {
+   "name": "yunxin.voice-enhance",
+   "input": {
+    "clips": [
+     "a1"
+    ]
+   }
+  },
+  {
+   "name": "yunxin.voice",
+   "input": {
+    "clips": [
+     "a1"
+    ],
+    "mode": "vocals"
+   }
+  },
+  {
+   "name": "yunxin.voice",
+   "input": {
+    "clips": [
+     "a1"
+    ],
+    "mode": "accompaniment"
+   }
+  },
+  {
+   "name": "yunxin.voice",
+   "input": {
+    "clips": [
+     "a1"
+    ],
+    "mode": "girl"
+   }
+  },
+  {
+   "name": "yunxin.voice",
+   "input": {
+    "clips": [
+     "a1"
+    ],
+    "mode": "child"
+   }
+  },
+  {
+   "name": "yunxin.voice",
+   "input": {
+    "clips": [
+     "a1"
+    ],
+    "mode": "uncle"
+   }
+  },
+  {
+   "name": "yunxin.voice",
+   "input": {
+    "clips": [
+     "a1"
+    ],
+    "mode": "oldman"
+   }
+  },
+  {
+   "name": "yunxin.voice",
+   "input": {
+    "clips": [
+     "a1"
+    ],
+    "mode": "whisper"
+   }
+  },
+  {
+   "name": "yunxin.voice",
+   "input": {
+    "clips": [
+     "a1"
+    ],
+    "mode": "chipmunk"
+   }
+  },
+  {
+   "name": "yunxin.voice",
+   "input": {
+    "clips": [
+     "a1"
+    ],
+    "mode": "monster"
+   }
+  },
+  {
+   "name": "yunxin.voice",
+   "input": {
+    "clips": [
+     "a1"
+    ],
+    "mode": "robot"
+   }
+  },
+  {
+   "name": "yunxin.voice",
+   "input": {
+    "clips": [
+     "a1"
+    ],
+    "mode": "alien"
+   }
+  },
+  {
+   "name": "yunxin.voice",
+   "input": {
+    "clips": [
+     "a1"
+    ],
+    "mode": "shake"
+   }
+  },
+  {
+   "name": "yunxin.voice",
+   "input": {
+    "clips": [
+     "a1"
+    ],
+    "mode": "phone"
+   }
+  },
+  {
+   "name": "yunxin.voice",
+   "input": {
+    "clips": [
+     "a1"
+    ],
+    "mode": "walkie"
+   }
+  },
+  {
+   "name": "yunxin.voice",
+   "input": {
+    "clips": [
+     "a1"
+    ],
+    "mode": "radio"
+   }
+  },
+  {
+   "name": "yunxin.voice",
+   "input": {
+    "clips": [
+     "a1"
+    ],
+    "mode": "megaphone"
+   }
+  },
+  {
+   "name": "yunxin.voice",
+   "input": {
+    "clips": [
+     "a1"
+    ],
+    "mode": "underwater"
+   }
+  },
+  {
+   "name": "yunxin.voice",
+   "input": {
+    "clips": [
+     "a1"
+    ],
+    "mode": "ktv"
+   }
+  },
+  {
+   "name": "yunxin.voice",
+   "input": {
+    "clips": [
+     "a1"
+    ],
+    "mode": "hall"
+   }
+  },
+  {
+   "name": "yunxin.voice",
+   "input": {
+    "clips": [
+     "a1"
+    ],
+    "mode": "cave"
+   }
+  },
+  {
+   "name": "yunxin.voice",
+   "input": {
+    "clips": [
+     "a1"
+    ],
+    "mode": "echo"
+   }
+  },
+  {
+   "name": "yunxin.voice",
+   "input": {
+    "clips": [
+     "a1"
+    ],
+    "mode": "chorus"
+   }
+  },
+  {
+   "name": "yunxin.even",
+   "input": {
+    "clips": [
+     "a1"
+    ]
+   }
+  },
+  {
+   "name": "yunxin.even",
+   "input": {
+    "target": -14
+   }
+  },
+  {
+   "name": "yunxin.beats",
+   "input": {
+    "clip": "a1",
+    "every": 1
+   }
+  },
+  {
+   "name": "yunxin.beats",
+   "input": {
+    "clip": "a1",
+    "every": 2
+   }
+  },
+  {
+   "name": "yunxin.beats",
+   "input": {
+    "clip": "a1",
+    "every": 4
+   }
+  },
+  {
+   "name": "yunxin.duck",
+   "input": {
+    "clips": [
+     "a1"
+    ]
+   }
+  },
+  {
+   "name": "yunxin.duck",
+   "input": {
+    "clips": [
+     "a1"
+    ],
+    "off": true
+   }
+  },
+  {
+   "name": "yunxin.pic-cutout",
+   "input": {
+    "clips": [
+     "wimg"
+    ]
+   }
+  },
+  {
+   "name": "yunxin.pic-cutout",
+   "input": {
+    "clips": [
+     "wimg"
+    ],
+    "mode": 1
+   }
+  },
+  {
+   "name": "yunxin.color-auto",
+   "input": {
+    "clips": [
+     "wimg"
+    ]
+   }
+  },
+  {
+   "name": "yunxin.pic-look",
+   "input": {
+    "name": "look-cinema",
+    "clips": [
+     "wimg"
+    ]
+   }
+  },
+  {
+   "name": "yunxin.pic-look",
+   "input": {
+    "name": "look-warm",
+    "clips": [
+     "wimg"
+    ]
+   }
+  },
+  {
+   "name": "yunxin.pic-look",
+   "input": {
+    "name": "look-dynamic",
+    "clips": [
+     "wimg"
+    ]
+   }
+  },
+  {
+   "name": "yunxin.pic-look",
+   "input": {
+    "name": "look-fresh",
+    "clips": [
+     "wimg"
+    ]
+   }
+  },
+  {
+   "name": "yunxin.pic-look",
+   "input": {
+    "name": "look-retro",
+    "clips": [
+     "wimg"
+    ]
+   }
+  },
+  {
+   "name": "yunxin.pic-look",
+   "input": {
+    "name": "look-mono",
+    "clips": [
+     "wimg"
+    ]
+   }
+  },
+  {
+   "name": "yunxin.pic-look",
+   "input": {
+    "name": "look-cyber",
+    "clips": [
+     "wimg"
+    ]
+   }
+  },
+  {
+   "name": "yunxin.beats",
+   "input": {
+    "clip": "a1",
+    "every": 1
+   }
+  },
+  {
+   "name": "yunxin.beats",
+   "input": {
+    "clip": "a1",
+    "every": 2
+   }
+  },
+  {
+   "name": "yunxin.beats",
+   "input": {
+    "clip": "a1",
+    "every": 4
+   }
+  },
+  {
+   "name": "yunxin.duck",
+   "input": {
+    "clips": [
+     "a1"
+    ]
+   }
+  },
+  {
+   "name": "yunxin.duck",
+   "input": {
+    "clips": [
+     "a1"
+    ],
+    "off": true
+   }
+  },
+  {
+   "name": "yunxin.pic-mask",
+   "input": {
+    "kind": "box",
+    "clips": [
+     "v1"
+    ],
+    "box": {
+     "x": 0.2498,
+     "y": 0.2,
+     "w": 0.4995,
+     "h": 0.3
+    },
+    "at": 0.1
+   }
+  },
+  {
+   "name": "yunxin.pic-split",
+   "input": {
+    "clips": [
+     "v1",
+     "v2"
+    ],
+    "kind": "lr"
+   }
+  },
+  {
+   "name": "yunxin.pic-split",
+   "input": {
+    "clips": [
+     "v1",
+     "v2"
+    ],
+    "kind": "tb"
+   }
+  },
+  {
+   "name": "yunxin.pic-split",
+   "input": {
+    "clips": [
+     "v1",
+     "v2"
+    ],
+    "kind": "pip"
+   }
+  },
+  {
+   "name": "yunxin.pic-split",
+   "input": {
+    "clips": [
+     "v1",
+     "v2",
+     "v3"
+    ],
+    "kind": "three"
+   }
+  },
+  {
+   "name": "yunxin.pic-split",
+   "input": {
+    "clips": [
+     "v1",
+     "v2",
+     "v3",
+     "v4"
+    ],
+    "kind": "four"
+   }
+  },
+  {
+   "name": "yunxin.pic-shots",
+   "input": {
+    "clips": [
+     "v1",
+     "v2"
+    ]
+   }
+  },
+  {
+   "name": "yunxin.speed-all",
+   "input": {
+    "rate": 0.5
+   }
+  },
+  {
+   "name": "yunxin.speed-all",
+   "input": {
+    "rate": 0.8
+   }
+  },
+  {
+   "name": "yunxin.speed-all",
+   "input": {
+    "rate": 1.25
+   }
+  },
+  {
+   "name": "yunxin.speed-all",
+   "input": {
+    "rate": 1.5
+   }
+  },
+  {
+   "name": "yunxin.speed-all",
+   "input": {
+    "rate": 2
+   }
+  },
+  {
+   "name": "yunxin.beat-arrange",
+   "input": {}
+  },
+  {
+   "name": "yunxin.beat-arrange",
+   "input": {
+    "every": 1
+   }
+  },
+  {
+   "name": "yunxin.beat-arrange",
+   "input": {
+    "every": 2
+   }
+  },
+  {
+   "name": "yunxin.beat-arrange",
+   "input": {
+    "every": 4
+   }
+  },
+  {
+   "name": "yunxin.beat-arrange",
+   "input": {
+    "every": 8
+   }
+  },
+  {
+   "name": "yunxin.beat-fx",
+   "input": {
+    "fx": "zoom"
+   }
+  },
+  {
+   "name": "yunxin.beat-fx",
+   "input": {
+    "fx": "white"
+   }
+  },
+  {
+   "name": "yunxin.beat-fx",
+   "input": {
+    "fx": "black"
+   }
+  },
+  {
+   "name": "yunxin.beat-fx",
+   "input": {
+    "fx": "blur"
+   }
+  },
+  {
+   "name": "yunxin.beat-fx",
+   "input": {
+    "fx": "shake"
+   }
+  },
+  {
+   "name": "yunxin.beat-fx",
+   "input": {
+    "fx": "strobe"
+   }
+  },
+  {
+   "name": "yunxin.beat-fx",
+   "input": {
+    "fx": "zoom-pulse"
+   }
+  },
+  {
+   "name": "yunxin.beat-fx",
+   "input": {
+    "fx": "glitch-shake"
+   }
+  },
+  {
+   "name": "yunxin.beat-fx",
+   "input": {
+    "fx": "rgb-split"
+   }
+  },
+  {
+   "name": "yunxin.beat-fx",
+   "input": {
+    "fx": "vignette-pulse"
+   }
+  },
+  {
+   "name": "yunxin.beat-fx",
+   "input": {
+    "off": true
+   }
+  },
+  {
+   "name": "yunxin.beat-fx",
+   "input": {
+    "fx": "zoom"
+   }
+  },
+  {
+   "name": "yunxin.beat-fx",
+   "input": {
+    "fx": "zoom",
+    "every": 2
+   }
+  },
+  {
+   "name": "yunxin.beat-fx",
+   "input": {
+    "fx": "zoom",
+    "every": 4
+   }
+  },
+  {
+   "name": "yunxin.beat-fx",
+   "input": {
+    "fx": "zoom",
+    "every": 8
+   }
+  }
+ ]
+}

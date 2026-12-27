@@ -1,0 +1,1033 @@
+{
+ "note": "「使用模板」对话框点出来的 fill 走 opsToAdd（templates.test.ts 生成）；contract 的 tests/templates.rs 在真 core 上放、用模板模块套；word_art：文本页每个花字走 opsToAdd，在真 core 放好、真画",
+ "sources": {
+  "roots": [
+   "editor/props",
+   "editor/timeline",
+   "editor/player",
+   "editor/commands.ts",
+   "editor/store.ts",
+   "editor/geom.ts",
+   "editor/types.ts",
+   "editor/core.gen.ts",
+   "lib/ops.ts",
+   "editor/backend-tauri.ts",
+   "editor/harness/main.tsx",
+   "editor/harness/mock-core.ts",
+   "editor/harness/contract.ts",
+   "editor/harness/contract.gen.ts",
+   "editor/harness/tests",
+   "material/TemplateDialog.tsx",
+   "editor/harness/template-main.tsx",
+   "editor/harness/template-media.ts",
+   "editor/harness/fake-app.tsx",
+   "editor/harness/template-items.gen.ts"
+  ],
+  "hash": "c54233b0aaa74d0a"
+ },
+ "project": {
+  "version": 1,
+  "stage": {
+   "width": 1080,
+   "height": 1920
+  },
+  "settings": {
+   "magnet": true,
+   "linkage": true
+  },
+  "tracks": [
+   {
+    "id": "tM",
+    "kind": "video",
+    "main": true,
+    "clips": []
+   }
+  ]
+ },
+ "records": [
+  {
+   "template": "road",
+   "picks": [
+    "media/照片1.png",
+    "",
+    "media/照片3.png",
+    "media/门头.png",
+    "media/走一圈.mp4",
+    "media/照片1.png"
+   ],
+   "fill": {
+    "media": [
+     {
+      "path": "media/照片1.png",
+      "video": false
+     },
+     {
+      "path": "media/照片1.png",
+      "video": false
+     },
+     {
+      "path": "media/照片3.png",
+      "video": false
+     },
+     {
+      "path": "media/门头.png",
+      "video": false
+     },
+     {
+      "path": "media/走一圈.mp4",
+      "video": true,
+      "secs": 6
+     },
+     {
+      "path": "media/照片1.png",
+      "video": false
+     }
+    ],
+    "texts": {
+     "p1.1": "改字2号"
+    },
+    "theme": 0
+   },
+   "ops": [
+    {
+     "op": "insert_clip",
+     "track": "tM",
+     "at": 0,
+     "clip": {
+      "name": "周末开车去哪玩",
+      "start": 0,
+      "src_in": 0,
+      "src_out": 14000000,
+      "source": {
+       "type": "template",
+       "template": "road",
+       "params": {
+        "fill": {
+         "media": [
+          {
+           "path": "media/照片1.png",
+           "video": false
+          },
+          {
+           "path": "media/照片1.png",
+           "video": false
+          },
+          {
+           "path": "media/照片3.png",
+           "video": false
+          },
+          {
+           "path": "media/门头.png",
+           "video": false
+          },
+          {
+           "path": "media/走一圈.mp4",
+           "video": true,
+           "secs": 6
+          },
+          {
+           "path": "media/照片1.png",
+           "video": false
+          }
+         ],
+         "texts": {
+          "p1.1": "改字2号"
+         },
+         "theme": 0
+        }
+       },
+       "duration": 14000000
+      }
+     }
+    }
+   ]
+  },
+  {
+   "template": "card",
+   "picks": [
+    "media/照片1.png",
+    "",
+    "media/照片3.png",
+    "media/门头.png",
+    "media/走一圈.mp4"
+   ],
+   "fill": {
+    "media": [
+     {
+      "path": "media/照片1.png",
+      "video": false
+     },
+     {
+      "path": "media/照片1.png",
+      "video": false
+     },
+     {
+      "path": "media/照片3.png",
+      "video": false
+     },
+     {
+      "path": "media/门头.png",
+      "video": false
+     },
+     {
+      "path": "media/走一圈.mp4",
+      "video": true,
+      "secs": 6
+     }
+    ],
+    "texts": {
+     "p1.1": "改字2号"
+    },
+    "theme": 0
+   },
+   "ops": [
+    {
+     "op": "insert_clip",
+     "track": "tM",
+     "at": 20000000,
+     "clip": {
+      "name": "旅行明信片",
+      "start": 20000000,
+      "src_in": 0,
+      "src_out": 15334000,
+      "source": {
+       "type": "template",
+       "template": "card",
+       "params": {
+        "fill": {
+         "media": [
+          {
+           "path": "media/照片1.png",
+           "video": false
+          },
+          {
+           "path": "media/照片1.png",
+           "video": false
+          },
+          {
+           "path": "media/照片3.png",
+           "video": false
+          },
+          {
+           "path": "media/门头.png",
+           "video": false
+          },
+          {
+           "path": "media/走一圈.mp4",
+           "video": true,
+           "secs": 6
+          }
+         ],
+         "texts": {
+          "p1.1": "改字2号"
+         },
+         "theme": 0
+        }
+       },
+       "duration": 15334000
+      }
+     }
+    }
+   ]
+  },
+  {
+   "template": "burn",
+   "picks": [
+    "media/照片1.png",
+    "",
+    "media/照片3.png",
+    "media/门头.png",
+    "media/走一圈.mp4",
+    "media/照片1.png",
+    "media/照片2.png",
+    "media/照片3.png",
+    "media/门头.png"
+   ],
+   "fill": {
+    "media": [
+     {
+      "path": "media/照片1.png",
+      "video": false
+     },
+     {
+      "path": "media/照片1.png",
+      "video": false
+     },
+     {
+      "path": "media/照片3.png",
+      "video": false
+     },
+     {
+      "path": "media/门头.png",
+      "video": false
+     },
+     {
+      "path": "media/走一圈.mp4",
+      "video": true,
+      "secs": 6
+     },
+     {
+      "path": "media/照片1.png",
+      "video": false
+     },
+     {
+      "path": "media/照片2.png",
+      "video": false
+     },
+     {
+      "path": "media/照片3.png",
+      "video": false
+     },
+     {
+      "path": "media/门头.png",
+      "video": false
+     }
+    ],
+    "texts": {
+     "p1.1": "改字2号"
+    },
+    "theme": 0
+   },
+   "ops": [
+    {
+     "op": "insert_clip",
+     "track": "tM",
+     "at": 40000000,
+     "clip": {
+      "name": "燃起来",
+      "start": 40000000,
+      "src_in": 0,
+      "src_out": 12500000,
+      "source": {
+       "type": "template",
+       "template": "burn",
+       "params": {
+        "fill": {
+         "media": [
+          {
+           "path": "media/照片1.png",
+           "video": false
+          },
+          {
+           "path": "media/照片1.png",
+           "video": false
+          },
+          {
+           "path": "media/照片3.png",
+           "video": false
+          },
+          {
+           "path": "media/门头.png",
+           "video": false
+          },
+          {
+           "path": "media/走一圈.mp4",
+           "video": true,
+           "secs": 6
+          },
+          {
+           "path": "media/照片1.png",
+           "video": false
+          },
+          {
+           "path": "media/照片2.png",
+           "video": false
+          },
+          {
+           "path": "media/照片3.png",
+           "video": false
+          },
+          {
+           "path": "media/门头.png",
+           "video": false
+          }
+         ],
+         "texts": {
+          "p1.1": "改字2号"
+         },
+         "theme": 0
+        }
+       },
+       "duration": 12500000
+      }
+     }
+    }
+   ]
+  },
+  {
+   "template": "menu",
+   "picks": [
+    "media/照片1.png",
+    "",
+    "media/照片3.png",
+    "media/门头.png",
+    "media/走一圈.mp4"
+   ],
+   "fill": {
+    "media": [
+     {
+      "path": "media/照片1.png",
+      "video": false
+     },
+     {
+      "path": "media/照片1.png",
+      "video": false
+     },
+     {
+      "path": "media/照片3.png",
+      "video": false
+     },
+     {
+      "path": "media/门头.png",
+      "video": false
+     },
+     {
+      "path": "media/走一圈.mp4",
+      "video": true,
+      "secs": 6
+     }
+    ],
+    "texts": {
+     "p1.1": "改字2号"
+    },
+    "theme": 0
+   },
+   "ops": [
+    {
+     "op": "insert_clip",
+     "track": "tM",
+     "at": 60000000,
+     "clip": {
+      "name": "招牌三道菜",
+      "start": 60000000,
+      "src_in": 0,
+      "src_out": 15428000,
+      "source": {
+       "type": "template",
+       "template": "menu",
+       "params": {
+        "fill": {
+         "media": [
+          {
+           "path": "media/照片1.png",
+           "video": false
+          },
+          {
+           "path": "media/照片1.png",
+           "video": false
+          },
+          {
+           "path": "media/照片3.png",
+           "video": false
+          },
+          {
+           "path": "media/门头.png",
+           "video": false
+          },
+          {
+           "path": "media/走一圈.mp4",
+           "video": true,
+           "secs": 6
+          }
+         ],
+         "texts": {
+          "p1.1": "改字2号"
+         },
+         "theme": 0
+        }
+       },
+       "duration": 15428000
+      }
+     }
+    }
+   ]
+  },
+  {
+   "template": "nail",
+   "picks": [
+    "media/照片1.png",
+    "",
+    "media/照片3.png",
+    "media/门头.png",
+    "media/走一圈.mp4",
+    "media/照片1.png",
+    "media/照片2.png"
+   ],
+   "fill": {
+    "media": [
+     {
+      "path": "media/照片1.png",
+      "video": false
+     },
+     {
+      "path": "media/照片1.png",
+      "video": false
+     },
+     {
+      "path": "media/照片3.png",
+      "video": false
+     },
+     {
+      "path": "media/门头.png",
+      "video": false
+     },
+     {
+      "path": "media/走一圈.mp4",
+      "video": true,
+      "secs": 6
+     },
+     {
+      "path": "media/照片1.png",
+      "video": false
+     },
+     {
+      "path": "media/照片2.png",
+      "video": false
+     }
+    ],
+    "texts": {
+     "p1.1": "改字2号"
+    },
+    "theme": 0
+   },
+   "ops": [
+    {
+     "op": "insert_clip",
+     "track": "tM",
+     "at": 80000000,
+     "clip": {
+      "name": "指尖上新",
+      "start": 80000000,
+      "src_in": 0,
+      "src_out": 14783000,
+      "source": {
+       "type": "template",
+       "template": "nail",
+       "params": {
+        "fill": {
+         "media": [
+          {
+           "path": "media/照片1.png",
+           "video": false
+          },
+          {
+           "path": "media/照片1.png",
+           "video": false
+          },
+          {
+           "path": "media/照片3.png",
+           "video": false
+          },
+          {
+           "path": "media/门头.png",
+           "video": false
+          },
+          {
+           "path": "media/走一圈.mp4",
+           "video": true,
+           "secs": 6
+          },
+          {
+           "path": "media/照片1.png",
+           "video": false
+          },
+          {
+           "path": "media/照片2.png",
+           "video": false
+          }
+         ],
+         "texts": {
+          "p1.1": "改字2号"
+         },
+         "theme": 0
+        }
+       },
+       "duration": 14783000
+      }
+     }
+    }
+   ]
+  },
+  {
+   "template": "text:rail",
+   "fill": null,
+   "ops": [
+    {
+     "op": "add_track",
+     "kind": "text",
+     "id": "newText"
+    },
+    {
+     "op": "add_clip",
+     "track": "newText",
+     "clip": {
+      "name": "竖条标题",
+      "start": 200000000,
+      "src_in": 0,
+      "src_out": 4000000,
+      "source": {
+       "type": "template",
+       "template": "text:rail",
+       "params": {
+        "secs": 4
+       },
+       "duration": 4000000
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "word_art": [
+  {
+   "ref": "outline",
+   "ops": [
+    {
+     "op": "add_track",
+     "kind": "text",
+     "id": "newArt0"
+    },
+    {
+     "op": "add_clip",
+     "track": "newArt0",
+     "clip": {
+      "name": "白字黑边",
+      "start": 300000000,
+      "src_in": 0,
+      "src_out": 3000000,
+      "source": {
+       "type": "text",
+       "text": "默认文本",
+       "word_art": "outline"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "ref": "pop",
+   "ops": [
+    {
+     "op": "add_track",
+     "kind": "text",
+     "id": "newArt1"
+    },
+    {
+     "op": "add_clip",
+     "track": "newArt1",
+     "clip": {
+      "name": "黄字黑边",
+      "start": 310000000,
+      "src_in": 0,
+      "src_out": 3000000,
+      "source": {
+       "type": "text",
+       "text": "默认文本",
+       "word_art": "pop"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "ref": "tag-red",
+   "ops": [
+    {
+     "op": "add_track",
+     "kind": "text",
+     "id": "newArt2"
+    },
+    {
+     "op": "add_clip",
+     "track": "newArt2",
+     "clip": {
+      "name": "红底白字",
+      "start": 320000000,
+      "src_in": 0,
+      "src_out": 3000000,
+      "source": {
+       "type": "text",
+       "text": "默认文本",
+       "word_art": "tag-red"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "ref": "tag-yellow",
+   "ops": [
+    {
+     "op": "add_track",
+     "kind": "text",
+     "id": "newArt3"
+    },
+    {
+     "op": "add_clip",
+     "track": "newArt3",
+     "clip": {
+      "name": "黄底黑字",
+      "start": 330000000,
+      "src_in": 0,
+      "src_out": 3000000,
+      "source": {
+       "type": "text",
+       "text": "默认文本",
+       "word_art": "tag-yellow"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "ref": "tag-leaf",
+   "ops": [
+    {
+     "op": "add_track",
+     "kind": "text",
+     "id": "newArt4"
+    },
+    {
+     "op": "add_clip",
+     "track": "newArt4",
+     "clip": {
+      "name": "叶绿招牌",
+      "start": 340000000,
+      "src_in": 0,
+      "src_out": 3000000,
+      "source": {
+       "type": "text",
+       "text": "默认文本",
+       "word_art": "tag-leaf"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "ref": "marker",
+   "ops": [
+    {
+     "op": "add_track",
+     "kind": "text",
+     "id": "newArt5"
+    },
+    {
+     "op": "add_clip",
+     "track": "newArt5",
+     "clip": {
+      "name": "荧光笔",
+      "start": 350000000,
+      "src_in": 0,
+      "src_out": 3000000,
+      "source": {
+       "type": "text",
+       "text": "默认文本",
+       "word_art": "marker"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "ref": "gold",
+   "ops": [
+    {
+     "op": "add_track",
+     "kind": "text",
+     "id": "newArt6"
+    },
+    {
+     "op": "add_clip",
+     "track": "newArt6",
+     "clip": {
+      "name": "鎏金",
+      "start": 360000000,
+      "src_in": 0,
+      "src_out": 3000000,
+      "source": {
+       "type": "text",
+       "text": "默认文本",
+       "word_art": "gold"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "ref": "chrome",
+   "ops": [
+    {
+     "op": "add_track",
+     "kind": "text",
+     "id": "newArt7"
+    },
+    {
+     "op": "add_clip",
+     "track": "newArt7",
+     "clip": {
+      "name": "银亮",
+      "start": 370000000,
+      "src_in": 0,
+      "src_out": 3000000,
+      "source": {
+       "type": "text",
+       "text": "默认文本",
+       "word_art": "chrome"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "ref": "sunset",
+   "ops": [
+    {
+     "op": "add_track",
+     "kind": "text",
+     "id": "newArt8"
+    },
+    {
+     "op": "add_clip",
+     "track": "newArt8",
+     "clip": {
+      "name": "晚霞",
+      "start": 380000000,
+      "src_in": 0,
+      "src_out": 3000000,
+      "source": {
+       "type": "text",
+       "text": "默认文本",
+       "word_art": "sunset"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "ref": "lagoon",
+   "ops": [
+    {
+     "op": "add_track",
+     "kind": "text",
+     "id": "newArt9"
+    },
+    {
+     "op": "add_clip",
+     "track": "newArt9",
+     "clip": {
+      "name": "海水",
+      "start": 390000000,
+      "src_in": 0,
+      "src_out": 3000000,
+      "source": {
+       "type": "text",
+       "text": "默认文本",
+       "word_art": "lagoon"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "ref": "neon-pink",
+   "ops": [
+    {
+     "op": "add_track",
+     "kind": "text",
+     "id": "newArt10"
+    },
+    {
+     "op": "add_clip",
+     "track": "newArt10",
+     "clip": {
+      "name": "霓虹粉",
+      "start": 400000000,
+      "src_in": 0,
+      "src_out": 3000000,
+      "source": {
+       "type": "text",
+       "text": "默认文本",
+       "word_art": "neon-pink"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "ref": "neon-green",
+   "ops": [
+    {
+     "op": "add_track",
+     "kind": "text",
+     "id": "newArt11"
+    },
+    {
+     "op": "add_clip",
+     "track": "newArt11",
+     "clip": {
+      "name": "霓虹绿",
+      "start": 410000000,
+      "src_in": 0,
+      "src_out": 3000000,
+      "source": {
+       "type": "text",
+       "text": "默认文本",
+       "word_art": "neon-green"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "ref": "block-red",
+   "ops": [
+    {
+     "op": "add_track",
+     "kind": "text",
+     "id": "newArt12"
+    },
+    {
+     "op": "add_clip",
+     "track": "newArt12",
+     "clip": {
+      "name": "立体红",
+      "start": 420000000,
+      "src_in": 0,
+      "src_out": 3000000,
+      "source": {
+       "type": "text",
+       "text": "默认文本",
+       "word_art": "block-red"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "ref": "block-blue",
+   "ops": [
+    {
+     "op": "add_track",
+     "kind": "text",
+     "id": "newArt13"
+    },
+    {
+     "op": "add_clip",
+     "track": "newArt13",
+     "clip": {
+      "name": "立体蓝",
+      "start": 430000000,
+      "src_in": 0,
+      "src_out": 3000000,
+      "source": {
+       "type": "text",
+       "text": "默认文本",
+       "word_art": "block-blue"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "ref": "shift",
+   "ops": [
+    {
+     "op": "add_track",
+     "kind": "text",
+     "id": "newArt14"
+    },
+    {
+     "op": "add_clip",
+     "track": "newArt14",
+     "clip": {
+      "name": "错位",
+      "start": 440000000,
+      "src_in": 0,
+      "src_out": 3000000,
+      "source": {
+       "type": "text",
+       "text": "默认文本",
+       "word_art": "shift"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "ref": "hollow",
+   "ops": [
+    {
+     "op": "add_track",
+     "kind": "text",
+     "id": "newArt15"
+    },
+    {
+     "op": "add_clip",
+     "track": "newArt15",
+     "clip": {
+      "name": "空心字",
+      "start": 450000000,
+      "src_in": 0,
+      "src_out": 3000000,
+      "source": {
+       "type": "text",
+       "text": "默认文本",
+       "word_art": "hollow"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "ref": "cute",
+   "ops": [
+    {
+     "op": "add_track",
+     "kind": "text",
+     "id": "newArt16"
+    },
+    {
+     "op": "add_clip",
+     "track": "newArt16",
+     "clip": {
+      "name": "奶糖",
+      "start": 460000000,
+      "src_in": 0,
+      "src_out": 3000000,
+      "source": {
+       "type": "text",
+       "text": "默认文本",
+       "word_art": "cute"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "ref": "paper",
+   "ops": [
+    {
+     "op": "add_track",
+     "kind": "text",
+     "id": "newArt17"
+    },
+    {
+     "op": "add_clip",
+     "track": "newArt17",
+     "clip": {
+      "name": "报纸",
+      "start": 470000000,
+      "src_in": 0,
+      "src_out": 3000000,
+      "source": {
+       "type": "text",
+       "text": "默认文本",
+       "word_art": "paper"
+      }
+     }
+    }
+   ]
+  }
+ ]
+}
