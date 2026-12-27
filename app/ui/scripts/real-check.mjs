@@ -3796,9 +3796,34 @@ await check('0.6.1-创作实操 素材动态试看：视频悬停静音，用滤
   const card = `[...document.querySelectorAll('[data-media-path]')].find(el => el.dataset.mediaPath.endsWith(${JSON.stringify(path.basename(file))}))`;
   await until(`return !!(${card})`);
   const reduced = await run(`return matchMedia('(prefers-reduced-motion: reduce)').matches`);
-  await hover(card, true);
-  if (!reduced) await until(`const video = (${card})?.querySelector('video'); return video?.muted && video.playsInline && video.readyState >= 2 && video.currentTime > 0`);
-  else ok(await run(`return !(${card})?.querySelector('video')`), '减少动态效果时仍开始视频悬停播放');
+  if (reduced) {
+    await hover(card, true);
+    ok(await run(`return !(${card})?.querySelector('video')`), '减少动态效果时仍开始视频悬停播放');
+  } else {
+    const playback = await run(`
+      const card = ${card};
+      if (!card) throw Error('找不到要悬停的卡片');
+      card.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+      return await new Promise(resolve => {
+        const events = ['loadstart', 'loadeddata', 'playing', 'timeupdate', 'ended', 'error'];
+        let last = { event: 'waiting' };
+        const finish = () => {
+          clearTimeout(timer);
+          for (const name of events) card.removeEventListener(name, observe, true);
+          resolve({ ...last, connected: card.isConnected, hidden: document.hidden });
+        };
+        const observe = ({ target: v, type }) => {
+          if (!(v instanceof HTMLVideoElement)) return;
+          last = { event: type, muted: v.muted, inline: v.playsInline, state: v.readyState, time: v.currentTime, error: v.error?.code };
+          if (v.muted && v.playsInline && v.readyState >= 2 && v.currentTime > 0) finish();
+        };
+        const timer = setTimeout(finish, 20000);
+        for (const name of events) card.addEventListener(name, observe, true);
+        card.dispatchEvent(new MouseEvent('mouseover', { bubbles: true, relatedTarget: null }));
+      })`, 25);
+    ok(playback.muted && playback.inline && playback.state >= 2 && playback.time > 0 && !playback.error,
+      '悬停视频没有静音内联出画并推进：' + JSON.stringify(playback));
+  }
   await hover(card, false);
   await until(`return !(${card})?.querySelector('video')`);
 
