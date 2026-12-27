@@ -2,13 +2,22 @@
 
 # 帧穗 SpicaCut
 
+<p align="center">
+  <a href="https://github.com/XX888QM/SpicaCut/releases/latest/download/SpicaCut-macOS-arm64.dmg"><img src="assets/download-en.svg" alt="Download latest · macOS arm64" height="40"></a>
+  <a href="https://github.com/XX888QM/SpicaCut/releases/latest/download/SpicaCut-macOS-arm64.dmg"><img src="assets/download-zh.svg" alt="下载最新版 · macOS arm64" height="40"></a>
+  <a href="https://github.com/XX888QM/SpicaCut/releases/latest/download/SpicaCut-macOS-arm64.dmg"><img src="assets/download-ja.svg" alt="最新版をダウンロード · macOS arm64" height="40"></a>
+  <a href="https://github.com/XX888QM/SpicaCut/releases/latest/download/SpicaCut-macOS-arm64.dmg"><img src="assets/download-es.svg" alt="Descargar última versión · macOS arm64" height="40"></a>
+</p>
+
+<p align="center"><strong>macOS 15+ · Apple silicon · DMG</strong> · <a href="https://github.com/XX888QM/SpicaCut/releases/latest">Installation / 安装说明 / インストール / Instalación</a></p>
+
 [English](#english) · [简体中文](#中文) · [日本語](#日本語) · [Español](#español) · [Build](#build)
 
 **A local video editor for Apple silicon Macs.** Edit one clip by hand, ask an assistant to make a change, or turn a table and a set of folders into a batch of editable drafts.
 
 **给一张报价表和几组素材，先试剪第一条。** 确认画面、商品和价格对得上，再继续剪其余视频。每条都能回到时间线修改。
 
-macOS · Apple silicon · Rust + Tauri · GPL-3.0-only · 0.6.12
+Rust + Tauri · GPL-3.0-only
 
 ![SpicaCut editing a travel video with the timeline and MCP edit history visible](assets/editor.png)
 
@@ -17,6 +26,8 @@ macOS · Apple silicon · Rust + Tauri · GPL-3.0-only · 0.6.12
 *右侧记录了外部助手的三步实际操作，包括添加五条字幕、两个标记和片尾标题。*
 
 ## English
+
+[Download the latest Mac app](https://github.com/XX888QM/SpicaCut/releases/latest/download/SpicaCut-macOS-arm64.dmg) · Apple silicon, macOS 15 or later. Open the DMG and drag SpicaCut into Applications. [First launch and signature details](https://github.com/XX888QM/SpicaCut/releases/latest)
 
 **Try two short videos without an API key.** Start with two folders of footage, one per product. Open the batch editor and paste a table in reverse order. Use the same product names in the folders and table, and include a unit in each price. Check the proposed matches, preview the first item, then confirm the rest. Each result has an editable timeline. Review the exported files in the task center.
 
@@ -28,6 +39,8 @@ Local editing needs no account or activation. Optional speech recognition and vi
 
 ## 中文
 
+[下载最新版 Mac 应用](https://github.com/XX888QM/SpicaCut/releases/latest/download/SpicaCut-macOS-arm64.dmg) · 适用于搭载 Apple 芯片、运行 macOS 15 或更高版本的 Mac。打开 DMG，将「帧穗 SpicaCut」拖到「应用程序」。[首次打开与签名说明](https://github.com/XX888QM/SpicaCut/releases/latest)
+
 **不用密钥也能试剪。** 准备两个素材文件夹，每个商品一个文件夹。打开批量成片，按相反顺序粘贴两行资料，商品名和文件夹名保持一致，价格写清单位。先核对每组匹配结果，试剪第一条，确认后继续。每条都有可编辑的时间线，导出后可在任务中心逐条检查。
 
 - **手动剪辑**　裁剪、分割、多轨编排、变速、标题和字幕都能直接编辑。同一份草稿可以另存成不同比例的版本。
@@ -38,6 +51,8 @@ Local editing needs no account or activation. Optional speech recognition and vi
 
 ## 日本語
 
+[Mac 版の最新版をダウンロード](https://github.com/XX888QM/SpicaCut/releases/latest/download/SpicaCut-macOS-arm64.dmg) · Apple シリコン搭載の Mac、macOS 15 以降に対応。DMG を開き、SpicaCut を「アプリケーション」にドラッグしてください。[初回起動と署名について](https://github.com/XX888QM/SpicaCut/releases/latest)
+
 **API キーなしで 2 本の動画を試せます。** 商品ごとに素材フォルダを用意し、一括編集画面に逆の順番で 2 行の表を貼り付けます。商品名をフォルダ名とそろえ、金額には単位を付けてください。対応を確認したら、まず 1 本だけ試作します。残りを作成した後も、各動画のタイムラインを編集できます。
 
 - クリップの分割、速度調整、字幕やタイトルの編集、縦横比の異なるバージョンの作成に対応しています。
@@ -47,6 +62,8 @@ Local editing needs no account or activation. Optional speech recognition and vi
 ローカル編集に登録やライセンス認証は不要です。文字起こしや一部の画像処理には別途データが必要です。画面表示は中国語と英語です。[ビルド](#build)と[データの扱い](#data-and-permissions)をご覧ください。
 
 ## Español
+
+[Descargar la última versión para Mac](https://github.com/XX888QM/SpicaCut/releases/latest/download/SpicaCut-macOS-arm64.dmg) · Requiere un Mac con chip de Apple y macOS 15 o posterior. Abre el DMG y arrastra SpicaCut a Aplicaciones. [Primer inicio y firma](https://github.com/XX888QM/SpicaCut/releases/latest)
 
 **Prueba dos vídeos sin clave de API.** Prepara una carpeta de material por producto. Abre el editor por lotes y pega las dos filas de la tabla en orden inverso. Usa los mismos nombres para los productos y las carpetas e incluye la unidad en cada precio. Revisa las coincidencias, prueba el primer montaje y confirma el resto. Podrás editar cada resultado en su propia línea de tiempo.
 
