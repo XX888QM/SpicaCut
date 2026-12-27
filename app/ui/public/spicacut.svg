@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 128 128" role="img" aria-label="SpicaCut">
+  <defs>
+    <linearGradient id="tile" x2="0.25" y2="1">
+      <stop stop-color="#334338"/>
+      <stop offset=".56" stop-color="#16231f"/>
+      <stop offset="1" stop-color="#0e1716"/>
+    </linearGradient>
+    <linearGradient id="rim" x2="0" y2="1">
+      <stop stop-color="#607061"/>
+      <stop offset="1" stop-color="#131d1a"/>
+    </linearGradient>
+    <linearGradient id="grain" x1=".12" y1="0" x2=".6" y2="1">
+      <stop stop-color="#e2ff90"/>
+      <stop offset=".55" stop-color="#b9ec39"/>
+      <stop offset="1" stop-color="#96cf23"/>
+    </linearGradient>
+  </defs>
+  <path fill="url(#tile)" stroke="url(#rim)" stroke-width=".75" d="M48 13H80C93 13 99 14 105 18.5Q115 26 115 44V84Q115 102 105 109.5C99 114 93 115 80 115H48C35 115 29 114 23 109.5Q13 102 13 84V44Q13 26 23 18.5C29 14 35 13 48 13Z"/>
+  <g transform="translate(33 28)">
+    <path fill="url(#grain)" d="M3 2Q17 -1 31 7L53 20L33 32L16 22Q3 15 3 2ZM3 70Q17 73 31 65L63 46C71 41 71 31 63 26L60 24L16 50Q3 57 3 70Z"/>
+    <path fill="#f7ffed" d="M3 26Q3 24 5 25L24 36L5 47Q3 48 3 46Z"/>
+  </g>
+</svg>

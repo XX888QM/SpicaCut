@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>帧穗 SpicaCut</title>
+    <script>
+      (function () {
+        var t = 'dark', l = 'zh';
+        try { t = localStorage.getItem('yx.theme') || 'dark'; l = localStorage.getItem('yx.lang') || 'zh'; } catch (e) {}
+        if (t === 'system') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        if (l === 'system') l = /^zh/i.test((navigator.languages || [navigator.language]).filter(function (x) { return /^(zh|en)/i.test(x); })[0] || 'en') ? 'zh' : 'en';
+        document.documentElement.dataset.theme = t === 'light' ? 'light' : 'dark';
+        document.documentElement.lang = l === 'en' ? 'en-US' : 'zh-CN';
+      })();
+    </script>
+    <link rel="icon" type="image/svg+xml" href="/spicacut.svg" />
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
