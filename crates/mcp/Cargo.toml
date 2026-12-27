@@ -1,0 +1,45 @@
+[package]
+name = "yunxin-mcp"
+version = "0.1.0"
+edition = "2021"
+description = "帧穗 SpicaCut 的 MCP 服务与本机桥"
+license = "MIT"
+publish = false
+
+[workspace]
+
+[lib]
+name = "yunxin_mcp"
+
+[[bin]]
+name = "yunxin-mcp"
+path = "src/bin/yunxin-mcp.rs"
+
+[profile.dev]
+debug = 0
+
+[profile.test]
+debug = 0
+
+[features]
+agent = ["dep:yunxin-ai"]
+
+[dependencies]
+yunxin-core = { path = "../core" }
+# 软件自带的智能体（A07）用同一套工具时才开
+yunxin-ai = { path = "../ai", optional = true }
+rmcp = { version = "3.13.0", features = ["server", "transport-io"] }
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "time", "sync", "io-std"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1", features = ["preserve_order"] }
+base64 = "0.22"
+getrandom = "0.4"
+
+# Windows 的本机桥用命名管道（未在 Windows 上测过）
+[target.'cfg(windows)'.dependencies]
+tokio = { version = "1", features = ["net"] }
+tokio-util = { version = "0.7", features = ["io-util"] }
+
+[dev-dependencies]
+rmcp = { version = "3.13.0", features = ["server", "client", "transport-io"] }
+tempfile = "3"
