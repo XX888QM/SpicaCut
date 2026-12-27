@@ -43,19 +43,10 @@ name = "preview"
 path = "tools/preview_main.rs"
 
 # 一键成片自查：每套每个配色每页几个时刻，CPU 和 GPU 各画一张拼成对照图
-[[example]]
-name = "make_check"
-path = "tools/make_check.rs"
-required-features = ["gpu"]
-
 [profile.dev]
 debug = 0
 
-[profile.test]
-debug = 0
-
 # resvg 在 debug 下太慢，依赖开优化
-
 # resvg 在 debug 下太慢，这几个依赖开优化（不能用 package."*"：会把 render-text 依赖的过程宏 include-flate 弄坏）
 [profile.dev.package.resvg]
 opt-level = 2
@@ -73,7 +64,3 @@ opt-level = 2
 opt-level = 2
 [profile.dev.package.ttf-parser]
 opt-level = 2
-
-[[test]]
-name = "gpu"
-required-features = ["gpu"]

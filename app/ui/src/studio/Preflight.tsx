@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Captions, ChevronDown, Film, RefreshCw, ScanFace, ScanSearch } from 'lucide-react';
-import { call, fileSrc, on, toError, usingMock, type ExportJob } from '../api';
+import { call, fileSrc, on, toError, type ExportJob } from '../api';
 import { timecode } from '../editor/geom';
 import { useT, type Key } from '../i18n';
 import { readGlossary } from '../talk/glossary';
@@ -105,7 +105,7 @@ export function Preflight({ draftId, setBusy, job, onReport }: StudioProps & { j
     try {
       if (job) {
         const output = await call('preflight_output', { id: draftId, job: job.job, run });
-        if (current() && !usingMock) await call('preflight_verify', { id: draftId, job: job.job });
+        if (current()) await call('preflight_verify', { id: draftId, job: job.job });
         if (current()) report(output);
         return;
       }
@@ -193,7 +193,7 @@ export function Preflight({ draftId, setBusy, job, onReport }: StudioProps & { j
       {result ? (
         <div data-preflight="result" className="space-y-3">
           <p className="text-cap leading-relaxed text-muted">{t(job ? 'preflight.outputCoverage' : 'preflight.coverage', { frames: result.samples, vision: result.visionSamples ?? 0 })}</p>
-          {job && !usingMock && enabled && (previewFailed
+          {job && enabled && (previewFailed
             ? <p role="alert" className="text-cap text-warn">{t('preflight.noPreview')}</p>
             : <video ref={player} src={fileSrc(job.output)} preload="metadata" aria-label={t('preflight.outputPlayer')} playsInline controls
                 className="h-48 w-full rounded-md bg-well object-contain"
@@ -209,7 +209,7 @@ export function Preflight({ draftId, setBusy, job, onReport }: StudioProps & { j
                 titles: count('title'), prices: count('price'), contacts: count('contact', 'phone'),
               })}</p>}
               {rows.map(({ kind, list }) => <FindingRow key={kind} kind={kind} list={list} fps={result.fps} aspect={result.aspect}
-                jump={job && (previewFailed || usingMock) ? undefined : (at) => jump(at, kind)} />)}
+                jump={job && previewFailed ? undefined : (at) => jump(at, kind)} />)}
             </section>;
           })}
         </div>

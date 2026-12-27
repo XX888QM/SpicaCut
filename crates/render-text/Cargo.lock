@@ -856,7 +856,6 @@ dependencies = [
  "cosmic-text",
  "jieba-rs",
  "serde",
- "serde_json",
  "swash",
  "tiny-skia",
  "unicode-script",

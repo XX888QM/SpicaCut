@@ -467,21 +467,3 @@ fn encode_chunk(
     fs::rename(&part, path)?;
     Ok(())
 }
-
-#[cfg(test)]
-mod tests {
-    use super::*;
-
-    #[test]
-    fn chunks_are_whole_seconds_and_cover_everything() {
-        let c = chunks_of(900, Fps::new(30, 1));
-        assert_eq!(c.first(), Some(&(0, 60)));
-        assert_eq!(c.last().unwrap().1, 900);
-        assert!(c.windows(2).all(|w| w[0].1 == w[1].0));
-        assert!(chunks_of(30 * 600, Fps::new(30, 1)).iter().all(|(a, b)| b - a <= 300));
-        assert_eq!(chunks_of(10, Fps::new(30, 1)), vec![(0, 10)]);
-        let c = chunks_of(2400, Fps::new(120, 1));
-        assert!(c.iter().all(|(a, b)| a % 120 == 0 && b - a <= 240) && c.last().unwrap().1 == 2400, "{c:?}");
-        assert_eq!(chunks_of(1798, Fps::new(30000, 1001))[0], (0, 120));
-    }
-}

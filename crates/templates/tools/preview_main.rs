@@ -4,7 +4,6 @@ mod preview;
 use preview::{raster, src_root, template_svg, Fonts};
 use std::fmt::Write as _;
 use std::path::{Path, PathBuf};
-use std::process::Command;
 
 fn png(t: &yunxin_templates::Template, secs: f64, fonts: &Fonts, w: u32, h: u32, out: &Path) {
     let svg = template_svg(t, secs, fonts, w, h);
@@ -43,8 +42,6 @@ fn main() {
             let cells = dir.join("cells");
             std::fs::create_dir_all(&cells).unwrap();
             let mut mid = Vec::new();
-            let mut cmp_mid = Vec::new();
-            let mut cmp_cover = Vec::new();
             for t in &all {
                 let total = t.beats * t.music.beat;
                 let half = total / 2.0;
@@ -53,21 +50,10 @@ fn main() {
                 let new_cover = cells.join(format!("{}-cover.png", t.id));
                 png(t, half, &fonts, 360, 640, &new_mid);
                 png(t, cover, &fonts, 360, 640, &new_cover);
-                let old_mid = cells.join(format!("{}-old-mid.png", t.id));
-                let video = preview::test_media::reference(&t.id, false);
-                assert!(Command::new("ffmpeg").args(["-y", "-v", "error", "-ss", &format!("{half}"), "-i"]).arg(&video).args(["-frames:v", "1", "-vf", "scale=360:640"]).arg(&old_mid).status().unwrap().success() && old_mid.is_file(), "无法读取模板参考图 {}", t.id);
-                let old_cover = cells.join(format!("{}-old-cover.png", t.id));
-                assert!(Command::new("ffmpeg").args(["-y", "-v", "error", "-i"]).arg(preview::test_media::reference(&t.id, true)).args(["-vf", "scale=360:640"]).arg(&old_cover).status().unwrap().success() && old_cover.is_file(), "无法读取模板参考图 {}", t.id);
-                mid.push((new_mid.clone(), format!("{} {}", t.id, t.name)));
-                cmp_mid.push((old_mid, format!("现 {}", t.name)));
-                cmp_mid.push((new_mid, "新".to_string()));
-                cmp_cover.push((old_cover, format!("现 {}", t.name)));
-                cmp_cover.push((new_cover, "新".to_string()));
+                mid.push((new_mid, format!("{} {}", t.id, t.name)));
                 println!("{} {}", t.id, t.name);
             }
             grid(&mid, 10, 360, 640, &dir.join("模板中点总览.png"), &fonts, "slice");
-            grid(&cmp_mid, 10, 270, 480, &dir.join("中点对比-现版vs新版.png"), &fonts, "slice");
-            grid(&cmp_cover, 10, 270, 480, &dir.join("封面对比-现版vs新版.png"), &fonts, "slice");
             println!("写好了：{}", dir.display());
         }
         Some("shelf") => {

@@ -38,9 +38,6 @@ objc2-core-graphics = "0.3"
 [profile.dev]
 debug = 0
 
-[profile.test]
-debug = 0
-
 # 模板里的 resvg 在 debug 下太慢：这几个依赖开优化（照 templates 的写法；不能用 package."*"，会弄坏 render-text 的过程宏）
 [profile.dev.package.resvg]
 opt-level = 2
@@ -58,6 +55,3 @@ opt-level = 2
 opt-level = 2
 [profile.dev.package.ttf-parser]
 opt-level = 2
-
-[dev-dependencies]
-serde_json = "1"

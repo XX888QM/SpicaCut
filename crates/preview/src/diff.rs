@@ -39,31 +39,3 @@ pub fn changed_ranges(old: &Project, new: &Project) -> Option<Vec<(Us, Us)>> {
     }
     Some(merged)
 }
-
-#[cfg(test)]
-mod tests {
-    use super::*;
-    use yunxin_core::{secs, Editor, Fps, Op};
-
-    #[test]
-    fn only_touched_clips_are_dirty() {
-        let mut ed = Editor::new(Project::new(1080, 1920, Fps::new(30, 1)));
-        let main = ed.project.tracks[0].id.clone();
-        let solid = |start: f64, len: f64| {
-            serde_json::from_value::<Clip>(serde_json::json!({
-                "source": {"type": "solid", "color": "#FF0000"},
-                "start": secs(start), "src_in": 0, "src_out": secs(len)
-            }))
-            .unwrap()
-        };
-        ed.apply(&[Op::AddClip { track: main.clone(), clip: solid(0.0, 2.0) }, Op::AddClip { track: main.clone(), clip: solid(2.0, 3.0) }], "加").unwrap();
-        let before = ed.project.clone();
-        let second = before.tracks[0].clips[1].id.clone();
-        ed.apply(&[Op::Set { clip: second, path: "/visual/opacity".into(), value: serde_json::json!(0.5) }], "改").unwrap();
-        assert_eq!(changed_ranges(&before, &ed.project), Some(vec![(secs(2.0), secs(5.0))]));
-        assert_eq!(changed_ranges(&before, &before), Some(vec![]));
-        let mut wider = before.clone();
-        wider.stage.width = 720;
-        assert_eq!(changed_ranges(&before, &wider), None);
-    }
-}

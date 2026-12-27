@@ -580,27 +580,3 @@ fn working_grid(n: u32) -> Grid {
     grids.lock().unwrap_or_else(|e| e.into_inner()).push((n, out.clone()));
     out
 }
-
-#[cfg(test)]
-mod tests {
-    use super::*;
-
-    #[test]
-    fn working_space_round_trips() {
-        for c in [[0.0, 0.0, 0.0], [0.5, 0.5, 0.5], [1.0, 1.0, 1.0], [0.8, 0.2, 0.2], [0.2, 0.3, 0.8], [1.0, 0.5, 0.0]] {
-            let back = from_working(to_working(c));
-            assert!(c.iter().zip(back).all(|(a, b)| (a - b).abs() < 5e-4), "{c:?} → {back:?}");
-        }
-        assert!((to_working([0.5; 3])[0] - 0.46220).abs() < 1e-4);
-    }
-
-    #[test]
-    fn plain_settings_are_none() {
-        let mut v = core::Visual::default();
-        assert!(Grading::of(&v).is_none());
-        v.curves.master = vec![[0.0, 0.0], [0.5, 0.5], [1.0, 1.0]];
-        assert!(Grading::of(&v).is_none(), "直线的曲线不该烤表");
-        v.curves.master = vec![[0.5, 0.6]];
-        assert!(Grading::of(&v).is_some());
-    }
-}

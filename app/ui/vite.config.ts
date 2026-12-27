@@ -10,6 +10,6 @@ export default defineConfig({
   clearScreen: false,
   resolve: { dedupe: ['react', 'react-dom', 'lucide-react', '@tauri-apps/api'] },
   optimizeDeps: { entries: ['index.html'] },
-  server: { port, strictPort: true, watch: { ignored: ['**/src/editor/harness/**'] } },
+  server: { port, strictPort: true },
   build: { target: 'safari16', outDir: 'dist' },
 });

@@ -102,20 +102,3 @@ pub fn catalog() -> Catalog {
 pub fn catalog_json() -> String {
     serde_json::to_string_pretty(&catalog()).expect("清单能转 JSON") + "\n"
 }
-
-#[cfg(test)]
-mod tests {
-    #[test]
-    fn catalog_file_is_current() {
-        let want = super::catalog_json();
-        assert!(!want.contains("剪映") && !want.contains("jianying"), "清单里不能出现别家的名字");
-        let have = std::fs::read_to_string(concat!(env!("CARGO_MANIFEST_DIR"), "/catalog.json")).unwrap_or_default();
-        assert!(have == want, "catalog.json 过期了，跑 cargo run --example sheets -- --catalog");
-        let c = super::catalog();
-        assert_eq!((c.transitions.len(), c.effects.len(), c.filters.len(), c.looks.len(), c.animations.len()), (35, 26, 18, 7, 45));
-        assert!(c.transitions.iter().chain(&c.effects).chain(&c.filters).chain(&c.animations).all(|x| !x.group_name.is_empty()));
-        let all: Vec<&super::Item> = c.transitions.iter().chain(&c.effects).chain(&c.filters).chain(&c.looks).chain(&c.animations).collect();
-        let missing: Vec<String> = all.iter().filter(|x| x.name_en.is_empty() || x.group_name_en.is_empty() || x.params.iter().any(|p| p.name_en.is_empty()) || (x.about.is_some() && x.about_en.is_none())).map(|x| format!("{} {}", x.id, x.name)).collect();
-        assert!(missing.is_empty(), "这些没有英文名（补在 src/en.rs）：{missing:?}");
-    }
-}

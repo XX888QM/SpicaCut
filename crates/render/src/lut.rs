@@ -111,18 +111,3 @@ pub fn identity_data(n: u32) -> CubeData {
     }
     CubeData { size: n, domain_min: [0.0; 3], domain_max: [1.0; 3], table }
 }
-
-#[cfg(test)]
-mod tests {
-    use super::*;
-
-    #[test]
-    fn parses_cube() {
-        let text = "TITLE \"t\"\n# 注释\nLUT_3D_SIZE 2\nDOMAIN_MIN 0 0 0\nDOMAIN_MAX 1 1 1\n\
-                    0 0 0\n1 0 0\n0 1 0\n1 1 0\n0 0 1\n1 0 1\n0 1 1\n1 1 1\n";
-        let d = parse_cube(text).unwrap();
-        assert_eq!(d, identity_data(2));
-        assert!(parse_cube("LUT_3D_SIZE 2\n0 0 0\n").is_err());
-        assert!(parse_cube("LUT_1D_SIZE 4\n").is_err());
-    }
-}

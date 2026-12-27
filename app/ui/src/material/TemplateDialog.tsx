@@ -85,7 +85,6 @@ export function TemplateDialog({ it, draftId, media, videoSecs, onMedia, onUse, 
       else if (f.kind === 'photo') { if (files[f.id]?.[0]) input[f.id] = files[f.id]![0]; }
       else if (texts[f.id]?.trim()) input[f.id] = texts[f.id]!.trim();
     }
-    if (import.meta.env.DEV) console.info('[make-film] input', input);
     const off = on('feature:progress', (p) => { if (p.id === draftId) setBusy(p.total ? t('material.tpl.progressPct', { what: p.message || p.task, pct: Math.round((p.done / p.total) * 100) }) : t('material.tpl.progress', { what: p.message || p.task })); });
     try {
       const r = await call('feature_run', { id: draftId, name: 'yunxin.make-film', input });

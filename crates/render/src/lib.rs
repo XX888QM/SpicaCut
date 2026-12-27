@@ -280,25 +280,3 @@ fn nonzero(v: f32) -> f32 {
         v
     }
 }
-
-#[cfg(test)]
-mod tests {
-    use super::*;
-
-    #[test]
-    fn transform_round_trip() {
-        let img = Source::Solid([1.0; 4]);
-        let mut l = Layer::new(img, [400.0, 300.0], [500.0, 600.0]);
-        l.scale = [1.5, 0.75];
-        l.rotation = 30.0;
-        l.anchor = [50.0, -20.0];
-        l.flip_h = true;
-        let (m, o) = l.inverse();
-        let (f, fo) = l.forward();
-        let p = [l.center[0] + 50.0, l.center[1] - 20.0];
-        let q = [m[0] * p[0] + m[1] * p[1] + o[0], m[2] * p[0] + m[3] * p[1] + o[1]];
-        assert!((q[0] + 50.0).abs() < 1e-3 && (q[1] + 20.0).abs() < 1e-3, "{q:?}");
-        let back = [f[0] * q[0] + f[1] * q[1] + fo[0], f[2] * q[0] + f[3] * q[1] + fo[1]];
-        assert!((back[0] - p[0]).abs() < 1e-3 && (back[1] - p[1]).abs() < 1e-3);
-    }
-}

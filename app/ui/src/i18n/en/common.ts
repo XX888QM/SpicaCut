@@ -1,6 +1,7 @@
 import type zh from '../zh/common.ts';
 
 export default {
+  'common.desktopRequired': 'Open the SpicaCut desktop app to edit videos.',
   'common.ok': 'OK',
   'common.cancel': 'Cancel',
   'common.close': 'Close',

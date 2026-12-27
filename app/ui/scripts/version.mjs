@@ -26,7 +26,6 @@ const plans = [
   ['src-tauri/Cargo.lock', /(name = "yunxin-jianji-rs"\r?\nversion = ")([^"]+)/g, 1],
   ['ui/package.json', /(^  "version": ")([^"]+)/gm, 1],
   ['ui/package-lock.json', /("name": "spicacut-ui",\r?\n\s+"version": ")([^"]+)/g, 2],
-  ['ui/src/api/mock.ts', /((?:app_info|app_check_update): .*?(?:version|current): ')([^']+)/g, 2],
 ];
 const changes = plans.map(([file, pattern, count]) => {
   const original = read(file);

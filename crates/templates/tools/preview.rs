@@ -1,9 +1,6 @@
 
 #![allow(dead_code)]
 
-#[path = "test_media.rs"]
-pub mod test_media;
-
 use resvg::tiny_skia;
 use resvg::usvg;
 use std::collections::HashMap;
@@ -132,11 +129,7 @@ impl Measure for Fonts {
 
 
 pub fn src_root() -> PathBuf {
-    test_media::app_root()
-}
-
-pub fn sample_media(t: &Template) -> Vec<serde_json::Value> {
-    (0..t.samples.len()).map(|i| serde_json::json!({ "path": test_media::photo(i) })).collect()
+    Path::new(env!("CARGO_MANIFEST_DIR")).join("../../app")
 }
 
 pub fn template_svg(t: &Template, secs: f64, fonts: &Fonts, out_w: u32, out_h: u32) -> String {
@@ -147,9 +140,10 @@ pub fn template_svg(t: &Template, secs: f64, fonts: &Fonts, out_w: u32, out_h: u
     live.sort_by_key(|c| (std::cmp::Reverse(c.track), c.start));
     let mut svg = Svg::new(fonts);
     svg.placeholder = t.placeholder.iter().filter_map(|c| c.rgba()).collect();
+    let thumbs = src_root().join("src-tauri/library/thumbs/templates");
     for (i, _) in t.slots.iter().enumerate() {
         if !t.samples.is_empty() {
-            svg.media.insert(i, test_media::photo(i % t.samples.len()).to_string_lossy().into_owned());
+            svg.media.insert(i, thumbs.join(["road.jpg", "visit.jpg", "film.jpg", "diary.jpg"][i % 4]).to_string_lossy().into_owned());
         }
     }
     let font = inst.vars.get("font").cloned().unwrap_or_else(|| "hei".into());

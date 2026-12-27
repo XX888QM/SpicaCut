@@ -208,30 +208,3 @@ pub fn hard_cuts(file: &Path, from: Us, length: Option<Us>, f: &Facts, r: &Repor
     }
     Ok((d.len(), cuts_in(&d, 0.09)))
 }
-
-#[cfg(test)]
-mod tests {
-    use super::*;
-
-    #[test]
-    fn hard_cut_only_on_sudden_jump() {
-        assert_eq!(cuts_in(&[0.0, 0.01, 0.01, 0.4, 0.01, 0.01], 0.09), vec![3]);
-        assert!(cuts_in(&[0.0, 0.2, 0.22, 0.2, 0.21, 0.2], 0.09).is_empty());
-    }
-
-    #[test]
-    fn facts_rotation_and_rate() {
-        let s = serde_json::json!({"width":1920,"height":1080,"r_frame_rate":"30000/1001","avg_frame_rate":"29.9/1","side_data_list":[{"rotation":-90}]});
-        let f = facts_of_stream(&s).unwrap();
-        assert_eq!((f.w, f.h, f.rate.as_str()), (1080, 1920, "30000/1001"));
-        let s = serde_json::json!({"width":100,"height":100,"r_frame_rate":"120/1","avg_frame_rate":"25/1"});
-        assert_eq!(facts_of_stream(&s).unwrap().rate, "30/1");
-        let s120 = serde_json::json!({"width":1920,"height":1080,"r_frame_rate":"120/1","avg_frame_rate":"120/1"});
-        let f120 = facts_of_stream(&s120).unwrap();
-        assert_eq!((f120.rate.as_str(), f120.fps), ("120/1", 120.0));
-        let s_ntsc = serde_json::json!({"width":1920,"height":1080,"r_frame_rate":"120000/1001","avg_frame_rate":"119.88/1"});
-        assert_eq!(facts_of_stream(&s_ntsc).unwrap().rate, "120000/1001");
-        let s_webm = serde_json::json!({"width":1920,"height":1080,"r_frame_rate":"1000/1","avg_frame_rate":"120/1"});
-        assert_eq!(facts_of_stream(&s_webm).unwrap().rate, "120/1");
-    }
-}

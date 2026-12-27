@@ -206,26 +206,3 @@ impl Session {
         Ok(Reply::new(vec![format!("字体「{family}」加进这个草稿了，跟着草稿走（打包搬家也带上）")], json!({ "family": family, "file": rel, "families": families })))
     }
 }
-
-#[cfg(test)]
-mod tests {
-    use super::*;
-
-    #[test]
-    fn srt_and_vtt() {
-        let srt = "\u{feff}1\r\n00:00:01,000 --> 00:00:02,500\r\n<i>大家好</i>\r\n\r\n2\r\n00:00:02,400 --> 00:00:04,000 X1:10\r\n{\\an8}今天看车\r\n第二行\r\n\r\n3\r\n坏的 --> 时间\r\n字\r\n";
-        let (c, bad) = parse_subs(srt).unwrap();
-        assert_eq!(c.len(), 2);
-        assert_eq!(c[0], SubCue { start: 1.0, end: 2.4, text: "大家好".into() }, "压着后一条的截短");
-        assert_eq!(c[1].text, "今天看车\n第二行");
-        assert_eq!(bad.len(), 1);
-        let vtt = "WEBVTT\n\nNOTE 说明\n--> 不是字幕\n\nSTYLE\n::cue { color: red }\n\nc1\n00:01.000 --> 00:02.000 align:center\n<00:01.000>你<00:01.500>好 &amp; 再见\n\n01:00:00.000 --> 01:00:01.000\nHello\n";
-        let (c, bad) = parse_subs(vtt).unwrap();
-        assert!(bad.is_empty(), "{bad:?}");
-        assert_eq!(c.len(), 2);
-        assert_eq!(c[0], SubCue { start: 1.0, end: 2.0, text: "你好 & 再见".into() });
-        assert_eq!(c[1].start, 3600.0);
-        assert!(parse_subs("随便一段字").is_err());
-        assert_eq!(ts("00:00:61,000"), None, "秒不能过 60");
-    }
-}

@@ -2716,7 +2716,6 @@ dependencies = [
  "pollster",
  "rtrb",
  "serde",
- "serde_json",
  "wgpu",
  "yunxin-audio",
  "yunxin-core",

@@ -19,12 +19,6 @@ yunxin-media = { path = "../media" }
 # 接不住的层画成带透明的视频（跟导出成片同一套画法）
 yunxin-export = { path = "../export" }
 
-[dev-dependencies]
 # 测试里把写出来的 XML 读回来逐项比（已在别的模块的依赖树里，不新下载）
-roxmltree = "0.21"
-
 [profile.dev]
-debug = 0
-
-[profile.test]
 debug = 0

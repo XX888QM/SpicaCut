@@ -342,7 +342,6 @@ dependencies = [
  "ebur128",
  "nnnoiseless",
  "rustfft",
- "serde_json",
  "yunxin-core",
 ]
 

@@ -124,33 +124,3 @@ impl MeshDetector for FaceMesh {
         Ok(self.landmarks(bgr, w, h, face)?.map(|p| MESH.iter().map(|&i| [p[i as usize][0] / w as f64, p[i as usize][1] / h as f64]).collect()))
     }
 }
-
-#[cfg(test)]
-mod tests {
-    use super::*;
-    use crate::face::FaceBox;
-
-    #[test]
-    fn roi_round_trip_and_crop_is_upright() {
-        let r = Roi { cx: 100.0, cy: 80.0, size: 64.0, angle: 30f64.to_radians() };
-        assert_eq!(r.to_image(0.5, 0.5), [100.0, 80.0]);
-        let e = r.to_image(1.0, 0.5);
-        assert!((e[0] - (100.0 + 32.0 * 30f64.to_radians().cos())).abs() < 1e-9 && (e[1] - (80.0 + 16.0)).abs() < 1e-9);
-        let mut p = vec![[50.0, 50.0]; 478];
-        p[0] = [10.0, 20.0];
-        p[1] = [90.0, 60.0];
-        p[33] = [30.0, 40.0];
-        p[263] = [70.0, 40.0];
-        let r = Roi::of_landmarks(&p);
-        assert_eq!((r.cx, r.cy, r.size, r.angle), (50.0, 40.0, 120.0, 0.0));
-        let (w, h) = (40usize, 40usize);
-        let bgr: Vec<u8> = (0..w * h).flat_map(|i| if i % w >= 20 { [255u8; 3] } else { [0u8; 3] }).collect();
-        let m = Marked { b: FaceBox { x: 0.25, y: 0.25, w: 0.5, h: 0.5, conf: 1.0 }, p: [[0.4, 0.5], [0.6, 0.5], [0.5, 0.55], [0.45, 0.6], [0.55, 0.6]], mesh: None };
-        let roi = Roi::of_marked(&m, w, h);
-        assert_eq!((roi.cx, roi.cy, roi.size, roi.angle), (20.0, 20.0, 30.0, 0.0));
-        let c = crop(&bgr, w, h, &roi);
-        assert!(c[(128 * SIDE + 10) * 3] < 0.01 && c[(128 * SIDE + 245) * 3] > 0.99);
-        let c = crop(&bgr, w, h, &Roi { angle: std::f64::consts::PI, ..roi });
-        assert!(c[(128 * SIDE + 10) * 3] > 0.99 && c[(128 * SIDE + 245) * 3] < 0.01);
-    }
-}

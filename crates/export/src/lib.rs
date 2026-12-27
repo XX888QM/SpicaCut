@@ -6,7 +6,6 @@ mod job;
 mod proc;
 mod project;
 mod settings;
-pub mod testkit;
 mod verify;
 
 pub use audio::{export_audio, AudioFormat, AudioSettings, SAMPLE_RATE};

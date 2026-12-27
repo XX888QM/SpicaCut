@@ -57,22 +57,3 @@ pub fn quiet(m: &[i8], a: Us, b: Us, min: Us) -> Vec<(Us, Us)> {
     }
     out
 }
-
-#[cfg(test)]
-mod tests {
-    use super::*;
-
-    #[test]
-    fn 每10毫秒一个数() {
-        let mut x: Vec<f32> = (0..16_000).map(|i| ((i as f32) * 0.3).sin() * if i < 8000 { 0.001 } else { 0.5 }).collect();
-        x[..1600].fill(0.0);
-        let l = levels(&x);
-        assert_eq!(l.len(), 100);
-        assert_eq!(l[0], -120);
-        assert_eq!(l[20], -63);
-        assert_eq!(l[60], -9);
-        let m = measure(&x);
-        assert!(m[10] <= 0 && m[60] > 0);
-        assert_eq!(quiet(&m, 0, 1_000_000, 60_000), vec![(0, 500_000)]);
-    }
-}

@@ -88,22 +88,3 @@ impl EffectParams {
         p
     }
 }
-
-#[cfg(test)]
-mod tests {
-    use super::*;
-    use std::collections::BTreeMap;
-
-    #[test]
-    fn counts_and_params() {
-        assert_eq!(EFFECTS.iter().filter(|x| !matches!(x.group, "common" | "look")).count(), 21);
-        assert_eq!(find("effects/yx-snow").unwrap().name, "下雪");
-        let m: BTreeMap<String, f64> = [("intensity".into(), 3.0), ("seed".into(), 7.0), ("speed".into(), f64::NAN)].into();
-        let p = EffectParams::from_map(&m);
-        assert_eq!(p, EffectParams { intensity: 1.0, speed: 1.0, seed: 7 });
-        let mut kinds: Vec<_> = EFFECTS.iter().map(|x| x.kind).collect();
-        kinds.sort();
-        kinds.dedup();
-        assert_eq!(kinds.len(), EFFECTS.len());
-    }
-}

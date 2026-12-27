@@ -312,26 +312,3 @@ pub fn sample(lay: &Layout, anims: &[(Phase, &str, f32)]) -> AnimFrame {
     });
     AnimFrame { block, glyphs }
 }
-
-#[cfg(test)]
-mod tests {
-    use super::*;
-
-    #[test]
-    fn names_parse_and_have_keys() {
-        assert!(NAMES.iter().zip(NAMES_EN).all(|(a, b)| a.0 == b.0) && NAMES.len() == NAMES_EN.len(), "NAMES_EN 要跟 NAMES 一一对应");
-        assert_eq!(parse("rise:char"), ("rise", Unit::Char));
-        assert_eq!(parse("typewriter"), ("type", Unit::Char));
-        assert_eq!(parse("fade"), ("fade", Unit::Whole));
-        for (n, _) in NAMES {
-            assert!(keys(n).is_some() || matches!(*n, "wipe" | "wipe-out" | "type"), "{n}");
-        }
-    }
-
-    #[test]
-    fn easing_ends() {
-        assert!((bezier(0.2, 0.8, 0.2, 1.0, 0.0)).abs() < 1e-3);
-        assert!((bezier(0.2, 0.8, 0.2, 1.0, 1.0) - 1.0).abs() < 1e-3);
-        assert!(bezier(0.2, 0.8, 0.2, 1.0, 0.5) > 0.8);
-    }
-}

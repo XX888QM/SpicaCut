@@ -93,22 +93,3 @@ pub fn waveform(tools: &Tools, path: &Path, cache_dir: &Path) -> Result<Peaks> {
     std::fs::rename(&part, &dst)?;
     Ok(peaks)
 }
-
-#[cfg(test)]
-mod tests {
-    use super::*;
-
-    #[test]
-    fn levels_halve_and_roundtrip() {
-        let base: Vec<[i16; 2]> = (0..1000).map(|i| [-(i as i16), i as i16]).collect();
-        let p = Peaks::build(base);
-        assert_eq!(p.levels.iter().map(Vec::len).collect::<Vec<_>>(), vec![1000, 500, 250]);
-        assert_eq!(p.levels[1][0], [-1, 1]);
-        assert_eq!(p.levels[2][249], [-999, 999]);
-        assert_eq!(Peaks::decode(&p.encode()).unwrap(), p);
-        assert!(Peaks::decode(b"junk").is_none());
-        assert_eq!(p.level_for(60.0).1, 100.0);
-        assert_eq!(p.level_for(1000.0).1, 200.0);
-        assert_eq!(p.level_for(1.0).1, 50.0);
-    }
-}

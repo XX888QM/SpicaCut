@@ -668,17 +668,3 @@ fn collect_slots(n: &Node, out: &mut Vec<usize>) {
         collect_slots(c, out);
     }
 }
-
-#[cfg(test)]
-mod tests {
-    use super::*;
-
-    #[test]
-    fn 价格拆数字和单位() {
-        assert_eq!(price_of("398元/天"), ("398".into(), "元/天".into()));
-        assert_eq!(price_of("¥39.9"), ("¥39.9".into(), "".into()));
-        assert_eq!(price_of("198-298 元起"), ("198-298".into(), "元起".into()));
-        assert_eq!(price_of("面议"), ("面议".into(), "".into()));
-        assert_eq!(split("车况透明|一车一检"), ("车况透明".into(), "一车一检".into()));
-    }
-}

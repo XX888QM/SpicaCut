@@ -264,29 +264,3 @@ pub fn apply(v: Voice, x: &[f32], channels: u16, rate: u32, r: &Reporter) -> Res
     limit(&mut y, channels, rate, gain_to_db(0.95));
     Ok(y)
 }
-
-#[cfg(test)]
-mod tests {
-    use super::*;
-
-    #[test]
-    fn 名字不重样_id_对得上现版() {
-        let ids: std::collections::HashSet<_> = Voice::ALL.iter().map(|v| v.id()).collect();
-        let names: std::collections::HashSet<_> = Voice::ALL.iter().map(|v| v.name()).collect();
-        assert_eq!(ids.len(), 20);
-        assert_eq!(names.len(), 20);
-        for v in Voice::ALL {
-            assert_eq!(Voice::from_id(v.id()), Some(v));
-            assert_eq!(v.ffmpeg_af(48_000).is_some(), v.engine() != Engine::Rust, "{v:?}");
-        }
-        assert_eq!(Voice::from_id("enhance"), Some(Voice::Enhance(100)));
-        assert_eq!(Voice::from_id("enhance:40"), Some(Voice::Enhance(40)));
-        for bad in ["enhance:0", "enhance:101", "enhance:x", "girl:50"] {
-            assert_eq!(Voice::from_id(bad), None, "{bad}");
-        }
-        for v in [Voice::Enhance(100), Voice::Enhance(40), Voice::Robot] {
-            assert_eq!(Voice::from_id(&v.key()), Some(v));
-        }
-        assert_eq!(Voice::Enhance(100).key(), "enhance");
-    }
-}

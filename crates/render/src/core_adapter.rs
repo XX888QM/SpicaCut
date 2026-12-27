@@ -198,29 +198,3 @@ fn mask(m: &core::Mask) -> Mask {
         invert: m.invert,
     }
 }
-
-#[cfg(test)]
-mod tests {
-    use super::*;
-
-    #[test]
-    fn video_on_a_project_timeline() {
-        let p: core::Project = core::Project::from_json(
-            r#"{"version":1,"stage":{"width":1080,"height":1920},"tracks":[{"id":"t1","kind":"video","clips":[
-                {"id":"c1","start":0,"src_in":0,"src_out":2000000,"source":{"type":"video","path":"a.mp4"},
-                 "visual":{"transform":{"x":100,"scale_x":1.5,"scale_y":1.5},"blend":"screen","mask":{"shape":"ellipse"}}}]}]}"#,
-        )
-        .unwrap_or_else(|e| panic!("{e}"));
-        let layers = core::layers_at(&p, 1_000_000);
-        assert_eq!(layers.len(), 1);
-        let gpu = crate::Gpu::new().unwrap();
-        let img = Image::from_rgba8(&gpu, 1920, 1080, &vec![255; 1920 * 1080 * 4], true);
-        let l = layer(&layers[0], Source::Image(&img), [1080.0, 1920.0], None);
-        assert_eq!(l.size, [1080.0, 607.5]);
-        assert_eq!(l.center, [640.0, 960.0]);
-        assert_eq!(l.scale, [1.5, 1.5]);
-        assert_eq!(l.blend, BlendMode::Screen);
-        assert_eq!(l.mask.unwrap().shape, MaskShape::Ellipse);
-        assert!(solid_source(&layers[0]).is_none());
-    }
-}

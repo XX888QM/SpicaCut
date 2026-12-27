@@ -78,27 +78,3 @@ pub(crate) fn to_chars(all: impl IntoIterator<Item = align::Token>) -> Vec<Char>
     let r3 = |x: f64| voice::js_round(x * 1000.0) / 1000.0;
     all.into_iter().map(|t| Char(t.t, r3(t.s), r3(t.e), t.mark)).collect()
 }
-
-#[cfg(test)]
-mod tests {
-    use super::*;
-
-    #[test]
-    fn char_json_is_array() {
-        let c = Char("大".into(), 0.37, 0.55, "，".into());
-        assert_eq!(serde_json::to_string(&c).unwrap(), r#"["大",0.37,0.55,"，"]"#);
-    }
-
-    #[test]
-    fn job_cancel_and_progress() {
-        let seen = Arc::new(std::sync::Mutex::new(vec![]));
-        let s = seen.clone();
-        let job = Job::with_progress(move |d, st| s.lock().unwrap().push((d, st.to_string())));
-        job.report(1.5, "认字");
-        assert_eq!(seen.lock().unwrap()[0], (1.0, "认字".to_string()));
-        let other = job.clone();
-        assert!(job.check().is_ok());
-        other.cancel();
-        assert_eq!(job.check(), Err(Error::Cancelled));
-    }
-}

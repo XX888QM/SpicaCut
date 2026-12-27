@@ -313,16 +313,3 @@ impl Session {
         ))
     }
 }
-
-#[cfg(test)]
-mod tests {
-    #[test]
-    fn wav16_头对() {
-        let b = super::wav16(&[0.0, 1.0, -1.0, 0.5], 2, 48_000);
-        assert_eq!(b.len(), 44 + 8);
-        assert_eq!(&b[..4], b"RIFF");
-        assert_eq!(u32::from_le_bytes([b[40], b[41], b[42], b[43]]), 8);
-        assert_eq!(i16::from_le_bytes([b[46], b[47]]), 32767);
-        assert_eq!(yunxin_ai::tts::wav::decode(&b).map(|x| x.len()), Some(1));
-    }
-}

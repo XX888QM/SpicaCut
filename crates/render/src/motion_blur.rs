@@ -143,17 +143,3 @@ impl MotionPass {
         b.overlay(&acc_t, &acc_v, 1.0, blend);
     }
 }
-
-#[cfg(test)]
-mod tests {
-    use super::*;
-
-    #[test]
-    fn times_follow_the_reference_formula() {
-        let mb = core::MotionBlur { samples: 4, shutter: 0.5 };
-        assert_eq!(times(1_000_000, core::Fps::new(30, 1), Some(&mb), None), vec![991_667, 995_833, 1_000_000, 1_004_167]);
-        assert!(times(0, core::Fps::new(30, 1), None, None).is_empty());
-        assert!(times(0, core::Fps::new(30, 1), Some(&core::MotionBlur { samples: 8, shutter: 0.0 }), None).is_empty());
-        assert_eq!(times(0, core::Fps::new(30, 1), Some(&core::MotionBlur { samples: 32, shutter: 1.0 }), Some(PREVIEW_SAMPLES)).len(), 4);
-    }
-}

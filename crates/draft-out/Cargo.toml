@@ -23,6 +23,3 @@ yunxin-export = { path = "../export" }
 
 [profile.dev]
 debug = 0
-
-[profile.test]
-debug = 0

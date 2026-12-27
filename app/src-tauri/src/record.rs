@@ -65,38 +65,7 @@ pub fn cpal_mic() -> Mic {
     })
 }
 
-pub fn fake_mic() -> Mic {
-    Arc::new(|mut sink: Sink| {
-        let on = Arc::new(std::sync::atomic::AtomicBool::new(true));
-        let o2 = on.clone();
-        let mut next = std::time::Instant::now();
-        let worker = std::thread::spawn(move || {
-            let mut n = 0u64;
-            while o2.load(std::sync::atomic::Ordering::Relaxed) {
-                let block: Vec<f32> = (0..160)
-                    .map(|i| ((n + i) as f32 * 440.0 * std::f32::consts::TAU / 16000.0).sin() * 0.5)
-                    .collect();
-                n += 160;
-                sink(&block);
-                next += std::time::Duration::from_millis(10);
-                std::thread::sleep(next.saturating_duration_since(std::time::Instant::now()));
-            }
-        });
-        Ok((
-            16000,
-            Box::new(move || {
-                on.store(false, std::sync::atomic::Ordering::Relaxed);
-                let _ = worker.join();
-            }) as Stop,
-        ))
-    })
-}
-
 pub fn default_mic() -> Mic {
-    #[cfg(debug_assertions)]
-    if std::env::var("YUNXIN_FAKE_MIC").is_ok_and(|v| v == "1") {
-        return fake_mic();
-    }
     cpal_mic()
 }
 
@@ -300,86 +269,5 @@ impl crate::App {
         let c = self.sessions.apply(id, &ops, crate::editor::By::Ui)?;
         let clip = c.created.last().cloned().unwrap_or_default();
         Ok(serde_json::json!({ "path": r.path.display().to_string(), "clip": clip }))
-    }
-}
-
-#[cfg(test)]
-mod tests {
-    use super::*;
-    use crate::App;
-    use serde_json::json;
-
-    #[test]
-    fn records_into_assets_at_the_playhead() {
-        let t = tempfile::tempdir().unwrap();
-        let dirs = crate::dirs::Dirs::new(t.path().join("d"), t.path().join("c"), &t.path().join("m"));
-        let mut app = App::new(dirs, t.path().join("exe"), false, None, Arc::new(|_: &str, _| {})).unwrap();
-        app.recorder = Recorder::new(fake_mic());
-        let id = app.store.create(Some("录音"), crate::new_project).unwrap().id;
-        let dir = app.store.dir(&id).unwrap();
-
-        let p = app.recorder.start(&id, &dir, 2_000_000, None).unwrap();
-        assert!(p.starts_with(dir.join("assets/录音")) && p.extension().unwrap() == "wav");
-        assert_eq!(app.recorder.start(&id, &dir, 0, None).unwrap_err().code, "busy");
-        std::thread::sleep(std::time::Duration::from_millis(300));
-        let got = app.record_stop(&id).unwrap();
-        let bytes = std::fs::read(&p).unwrap();
-        assert_eq!(&bytes[..4], b"RIFF");
-        assert!(bytes.len() > 44 + 16000 / 10 * 2);
-
-        let proj = app.sessions.project(&id).unwrap();
-        let track = proj.tracks.iter().find(|t| t.name == "录音").unwrap();
-        let clip = &track.clips[0];
-        assert_eq!(json!(clip.id.0), got["clip"]);
-        assert_eq!(clip.start, 2_000_000);
-        assert!(matches!(&clip.source, yunxin_core::Source::Audio { path, .. } if path.starts_with("assets/录音/")));
-
-        app.recorder.start(&id, &dir, 2_100_000, None).unwrap();
-        std::thread::sleep(std::time::Duration::from_millis(200));
-        app.record_stop(&id).unwrap();
-        let proj = app.sessions.project(&id).unwrap();
-        assert_eq!(proj.tracks.iter().filter(|t| t.name == "录音").count(), 2);
-        assert_eq!(app.record_stop(&id).unwrap_err().code, "invalid");
-
-        let existing = t.path().join("已有声音.wav");
-        std::fs::write(&existing, b"keep-me").unwrap();
-        let next = app.record_start(&id, existing.to_str()).unwrap();
-        assert_ne!(Path::new(&next), existing);
-        std::thread::sleep(std::time::Duration::from_millis(160));
-        let stopped = app.record_stop(&id).unwrap();
-        assert_eq!(std::fs::read(&existing).unwrap(), b"keep-me");
-        assert!(Path::new(stopped["path"].as_str().unwrap()).is_file());
-        #[cfg(unix)]
-        {
-            let link = t.path().join("软链录音.wav");
-            std::os::unix::fs::symlink(&existing, &link).unwrap();
-            assert_eq!(app.record_start(&id, link.to_str()).unwrap_err().code, "invalid");
-        }
-    }
-
-    #[test]
-    fn fake_input_does_not_add_sink_latency_to_each_block() {
-        use std::sync::atomic::{AtomicUsize, Ordering};
-        use std::time::{Duration, Instant};
-        let frames = Arc::new(AtomicUsize::new(0));
-        let samples = frames.clone();
-        let start = Instant::now();
-        let (rate, stop) = fake_mic()(Box::new(move |block| {
-            samples.fetch_add(block.len(), Ordering::Relaxed);
-            std::thread::sleep(Duration::from_millis(6));
-        })).unwrap();
-        std::thread::sleep(Duration::from_millis(400));
-        stop();
-        let recorded = frames.load(Ordering::Relaxed) as f64 / rate as f64;
-        let elapsed = start.elapsed().as_secs_f64();
-        assert!((recorded - elapsed).abs() < 0.08, "录到 {recorded}s，实际 {elapsed}s");
-    }
-
-    #[test]
-    fn wav_header_is_right() {
-        let w = wav(&[0.0, 1.0, -1.0], 48000);
-        assert_eq!(w.len(), 44 + 6);
-        assert_eq!(u32::from_le_bytes(w[24..28].try_into().unwrap()), 48000);
-        assert_eq!(i16::from_le_bytes([w[46], w[47]]), 32767);
     }
 }

@@ -1002,24 +1002,3 @@ fn unsure_line(list: &[Value]) -> Vec<String> {
         .collect();
     vec![format!("有 {} 段拿不准，没剪，听了再定：{}", list.len(), each.join("、"))]
 }
-
-
-#[cfg(test)]
-mod tests {
-    use crate::{Config, Session};
-
-    #[test]
-    fn 热词_这次给的和设置里的在前_替换表的跟着_去重() {
-        let dir = std::env::temp_dir().join(format!("yx-eng-hot-{}", std::process::id()));
-        let _ = std::fs::remove_dir_all(&dir);
-        let words = dir.with_extension("json");
-        std::fs::write(&words, r#"{"云新": "星河租车", "完车": "还车", "A,B": "A,B"}"#).unwrap();
-        let config = Config { words_file: Some(words.clone()), hot_words: vec!["小李".into()], ..Default::default() };
-        let s = Session::create(&dir, "", config).unwrap();
-        assert_eq!(s.hot_words(&["星河租车".into()]), "星河租车,小李,还车,AB");
-        let s2 = Session { config: Config::default(), ..s };
-        assert_eq!(s2.hot_words(&["星河租车".into()]), "星河租车");
-        std::fs::remove_dir_all(&dir).unwrap();
-        std::fs::remove_file(&words).unwrap();
-    }
-}

@@ -10,19 +10,6 @@ export { tauriBackend } from './backend-tauri';
 export { EditorStore, useStore, useEd, setModelsOpener, type EditorAction, type ClipRef } from './store';
 export type * from './types';
 
-if (import.meta.env.DEV) {
-  let ran = false;
-  const check = () => {
-    const m = /[?&]a19test=([^&]+)/.exec(location.hash);
-    const url = m ? decodeURIComponent(m[1]!) : '';
-    if (ran || !/^http:\/\/(127\.0\.0\.1|localhost):\d+\//.test(url)) return;
-    ran = true;
-    void fetch(url).then((r) => r.text()).then((code) => new Function(code)());
-  };
-  check();
-  addEventListener('hashchange', check);
-}
-
 export function EditorProvider({ backend, onAction, children, store: given }: { backend: EditorBackend; onAction?: (a: EditorAction) => void; children: React.ReactNode; store?: EditorStore }) {
   const store = React.useMemo(() => given ?? new EditorStore(backend), [backend, given]);
   store.onAction = onAction ?? (() => {});

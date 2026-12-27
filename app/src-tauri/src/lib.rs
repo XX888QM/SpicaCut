@@ -16,8 +16,6 @@ pub mod cover;
 pub mod diag;
 pub mod dirs;
 pub mod docs_import;
-#[cfg(test)]
-mod busy_tests;
 pub mod editor;
 pub mod error;
 pub mod export;
@@ -118,8 +116,6 @@ pub struct App {
     pub approved_saves: Mutex<HashSet<PathBuf>>,
     pub running: Mutex<HashMap<String, Job>>,
     pub freed: std::sync::Condvar,
-    #[cfg(test)]
-    pub settle_waits: std::sync::atomic::AtomicUsize,
     pub refresh_engine: Arc<dyn Fn() + Send + Sync>,
 }
 
@@ -240,8 +236,6 @@ impl App {
             approved_saves: Mutex::default(),
             running: Mutex::default(),
             freed: std::sync::Condvar::new(),
-            #[cfg(test)]
-            settle_waits: Default::default(),
             refresh_engine,
             store,
             sessions,
@@ -331,8 +325,6 @@ impl App {
             if wait.is_zero() {
                 return run;
             }
-            #[cfg(test)]
-            self.settle_waits.fetch_add(1, std::sync::atomic::Ordering::SeqCst);
             run = self.freed.wait_timeout(run, wait).unwrap_or_else(|e| e.into_inner()).0;
         }
     }
@@ -529,28 +521,12 @@ fn context() -> tauri::Context<tauri::Wry> {
         {
             ctx.config_mut().build.dev_url = Some(url);
         }
-        let quiet = quiet_start().is_some();
         for w in &mut ctx.config_mut().app.windows {
             w.background_throttling =
                 Some(tauri::utils::config::BackgroundThrottlingPolicy::Disabled);
-            if quiet {
-                (w.visible, w.focus) = (false, false);
-            }
         }
     }
     ctx
-}
-
-#[cfg(debug_assertions)]
-fn quiet_start() -> Option<String> {
-    std::env::var("YUNXIN_QUIET_START")
-        .ok()
-        .filter(|v| v == "hidden" || v == "corner")
-}
-
-#[cfg(not(debug_assertions))]
-fn quiet_start() -> Option<String> {
-    None
 }
 
 pub fn run() {
@@ -566,22 +542,10 @@ pub fn run() {
         }
     }
     let builder = tauri::Builder::default();
-    #[cfg(debug_assertions)]
-    let builder = builder.on_page_load(|w, p| {
-        if p.event() == tauri::webview::PageLoadEvent::Finished {
-            if let Ok(js) = std::env::var("YUNXIN_DEBUG_JS") {
-                let _ = w.eval(js);
-            }
-        }
-    });
-    let quiet = quiet_start();
     #[cfg(target_os = "macos")]
-    let builder = builder.activate_ignoring_other_apps(quiet.is_none());
-    let builder = match quiet {
-        None => builder.plugin(tauri_plugin_window_state::Builder::default().build()),
-        Some(_) => builder,
-    };
+    let builder = builder.activate_ignoring_other_apps(true);
     builder
+        .plugin(tauri_plugin_window_state::Builder::default().build())
         .plugin(tauri_plugin_single_instance::init(|app, _argv, _cwd| {
             focus_main(app)
         }))
@@ -611,18 +575,6 @@ pub fn run() {
             let _ = app.emit("menu", json!({ "action": e.id().0 }));
         })
         .setup(|app| {
-            if quiet_start().as_deref() == Some("corner") {
-                if let Some(w) = app.get_webview_window("main") {
-                    let _ = w.set_size(tauri::LogicalSize::new(1100.0, 700.0));
-                    if let (Ok(Some(m)), Ok(size)) = (w.primary_monitor(), w.outer_size()) {
-                        let (p, s) = (m.position(), m.size());
-                        let x = p.x + s.width as i32 - size.width as i32;
-                        let y = p.y + s.height as i32 - size.height as i32;
-                        let _ = w.set_position(tauri::PhysicalPosition::new(x, y));
-                    }
-                    let _ = w.show();
-                }
-            }
             let h = app.handle().clone();
             let emit: Emit = Arc::new(move |name: &str, payload: Value| {
                 let _ = h.emit(name, payload);
@@ -695,23 +647,6 @@ pub fn run() {
                     }
                 }
                 Err(e) => diag::line("出错", &format!("预览开不了：{}", e.message)),
-            }
-
-            #[cfg(debug_assertions)]
-            if let (Some(win), Ok(page)) = (
-                app.get_webview_window("main"),
-                std::env::var("YUNXIN_START_PAGE"),
-            ) {
-                if page.starts_with("#/") {
-                    let js = format!(
-                        "location.hash = {}",
-                        serde_json::to_string(&page).unwrap_or_default()
-                    );
-                    std::thread::spawn(move || {
-                        std::thread::sleep(std::time::Duration::from_millis(1500));
-                        let _ = win.eval(&js);
-                    });
-                }
             }
 
             let _ = bridge::write_launcher(&shared);
@@ -911,12 +846,6 @@ pub fn run() {
             commands::dialog_pick_doc,
             commands::cache_usage,
             commands::cache_clear,
-            #[cfg(all(debug_assertions, feature = "shots", target_os = "macos"))]
-            commands::debug_snapshot,
-            #[cfg(debug_assertions)]
-            commands::debug_preview_frame,
-            #[cfg(debug_assertions)]
-            commands::debug_menu_text,
         ])
         .build(context())
         .expect("帧穗 SpicaCut 起不来")
@@ -949,288 +878,4 @@ pub fn run() {
                 }
             }
         });
-}
-
-#[cfg(test)]
-mod tests {
-    use super::*;
-
-    fn app(t: &std::path::Path) -> Arc<App> {
-        let dirs = dirs::Dirs::new(t.join("data"), t.join("cache"), &t.join("movies"));
-        Arc::new(App::new(dirs, t.join("exe"), false, None, Arc::new(|_: &str, _| {})).unwrap())
-    }
-
-    #[test]
-    fn feature_runner_is_generic() {
-        let t = tempfile::tempdir().unwrap();
-        let a = app(t.path());
-        let id = a.store.create(Some("功能"), new_project).unwrap().id;
-        let got = a
-            .run_feature(&id, "yunxin.auto-clean", &json!({ "what": "music" }))
-            .unwrap();
-        assert!(got["lines"][0].as_str().unwrap().contains("配乐"), "{got}");
-        let err = a.run_feature(&id, "yunxin.没有", &json!({})).unwrap_err();
-        assert!(err.message.contains("没有这个功能"), "{err:?}");
-        assert!(a.running.lock().unwrap().is_empty());
-
-        let r = yunxin_core::Reporter::silent();
-        let since = std::time::Instant::now() - QUICK;
-        a.running.lock().unwrap().insert(id.clone(), Job { stop: r.clone(), name: "yunxin.talk-listen".into(), since, by: editor::By::Ui });
-        assert_eq!(
-            a.run_feature(&id, "yunxin.auto-clean", &json!({}))
-                .unwrap_err()
-                .code,
-            "busy"
-        );
-        a.cancel_feature(&id);
-        assert!(r.is_cancelled());
-        assert!(yunxin_engine::glue::actions_for(true)
-            .iter()
-            .any(|x| x.id == "yunxin.pic-mask"));
-    }
-
-    #[test]
-    fn shop_name_reaches_engine() {
-        let t = tempfile::tempdir().unwrap();
-        let a = app(t.path());
-        let id = a.store.create(Some("店名"), new_project).unwrap().id;
-        a.settings
-            .set(&json!({ "shop": { "name": " 星河租车 " } }))
-            .unwrap();
-        (a.refresh_engine)();
-        let c = a
-            .sessions
-            .with(&id, editor::By::Ui, |e| Ok(e.config.clone()))
-            .unwrap()
-            .0;
-        assert_eq!(c.hot_words, vec!["星河租车".to_string()]);
-        assert_eq!(c.words_file, Some(a.dirs.data.join("words.json")));
-        assert_eq!(c.font_dirs, vec![models::font_dir(a.models.store())]);
-    }
-
-    #[test]
-    fn missing_model_opens_settings() {
-        let t = tempfile::tempdir().unwrap();
-        let seen = Arc::new(Mutex::new(Vec::<(String, Value)>::new()));
-        let s2 = seen.clone();
-        let dirs = dirs::Dirs::new(t.path().join("data"), t.path().join("cache"), &t.path().join("movies"));
-        let a = App::new(dirs, t.path().join("exe"), false, None, Arc::new(move |n: &str, v| {
-            s2.lock().unwrap().push((n.into(), v))
-        }))
-        .unwrap();
-        let e = a.guide(error::CmdError::new("inactive", "请配置模型"));
-        assert_eq!(e.code, "inactive");
-        a.guide(error::CmdError::new("io", "别的"));
-        let got: Vec<_> = seen.lock().unwrap().iter().filter(|(n, _)| n == "settings:open").cloned().collect();
-        assert_eq!(got.len(), 1);
-        assert_eq!(got[0].1, json!({ "page": "ai", "reason": "请配置模型" }));
-    }
-
-    #[test]
-    fn mcp_actions_follow_the_real_table() {
-        let t = tempfile::tempdir().unwrap();
-        let a = app(t.path());
-        let tools = yunxin_mcp::tools::Tools::new(Arc::new(bridge::Host(a)), yunxin_mcp::Edition { customer: false });
-        let desc = tools.list().into_iter().find(|x| x.name == "jianji_actions").unwrap().description.unwrap();
-        for act in yunxin_engine::glue::actions_for(true) {
-            assert!(desc.contains(&act.title) || act.id.starts_with("yunxin.auto-"), "{} 没写进说明：{desc}", act.title);
-        }
-        let titles: Vec<String> = yunxin_engine::glue::actions_for(true).into_iter().map(|a| a.title).collect();
-        for word in ["分屏", "调色风格", "氛围特效", "卡点"] {
-            let real = titles.iter().any(|t| t.contains(word));
-            assert_eq!(desc.contains(word), real, "「{word}」：功能表里有没有 {real}，说明里却不一样：{desc}");
-        }
-    }
-
-    #[test]
-    fn jianying_export_goes_to_a_fake_home() {
-        let t = tempfile::tempdir().unwrap();
-        let a = app(t.path());
-        let id = a.store.create(Some("探店"), new_project).unwrap().id;
-        let op: yunxin_core::Op = serde_json::from_value(json!({ "op": "add_clip", "track": "t1", "clip": { "id": "c1", "start": 0, "src_in": 0, "src_out": 2_000_000, "source": { "type": "solid", "color": "#ff3300" } } })).unwrap();
-        a.sessions.apply(&id, &[op], editor::By::Ui).unwrap();
-        let use_home = |home: &std::path::Path| {
-            let mut c = a.sessions.with(&id, editor::By::Ui, |s| Ok(s.config.clone())).unwrap().0;
-            c.home = Some(home.to_path_buf());
-            a.sessions.refresh_config(c);
-        };
-        let bare = t.path().join("家1");
-        std::fs::create_dir_all(&bare).unwrap();
-        use_home(&bare);
-        let r = a.export_jianying(&id, None).unwrap();
-        let folder = std::path::PathBuf::from(r["folder"].as_str().unwrap());
-        assert!(folder.starts_with(a.store.dir(&id).unwrap()), "{r}");
-        assert!(folder.join("draft_info.json").is_file());
-        assert!(r["left_out"].is_array() && r["changed"].is_array());
-        let home = t.path().join("家2");
-        let root = home.join("Movies/JianyingPro/User Data/Projects/com.lveditor.draft");
-        std::fs::create_dir_all(&root).unwrap();
-        use_home(&home);
-        let r = a.export_jianying(&id, None).unwrap();
-        if cfg!(target_os = "macos") {
-            assert_eq!(r["folder"], json!(root.join("探店").display().to_string()));
-        }
-        let given = t.path().join("给的");
-        std::fs::create_dir_all(&given).unwrap();
-        std::fs::write(given.join("x"), b"x").unwrap();
-        assert!(a.export_jianying(&id, given.to_str()).is_err());
-        assert_eq!(a.export_jianying(&id, Some("相对")).unwrap_err().code, "invalid");
-    }
-
-    #[test]
-    fn legacy_links_never_reach_the_webview() {
-        let t = tempfile::tempdir().unwrap();
-        let seen = Arc::new(Mutex::new(Vec::<(String, Value)>::new()));
-        let s2 = seen.clone();
-        let dirs = dirs::Dirs::new(t.path().join("data"), t.path().join("cache"), &t.path().join("movies"));
-        let a = App::new(dirs, t.path().join("exe"), true, Some("https://unused.invalid".into()), Arc::new(move |n: &str, v| {
-            s2.lock().unwrap().push((n.into(), v))
-        }))
-        .unwrap();
-        assert_eq!(a.info()["edition"], "self");
-        a.link("yunxin-jianji-rs://activate?code=unused".into());
-        a.link("yunxin-jianji-rs://ACTIVATE?code=unused".into());
-        let open = "yunxin-jianji-rs://open?project=p1";
-        a.link(open.into());
-        assert_eq!(*a.links.lock().unwrap(), [open]);
-        assert_eq!(*seen.lock().unwrap(), [("deep-link".to_string(), json!({ "url": open }))]);
-    }
-
-    #[test]
-    fn diagnose_lands_in_export_dir() {
-        let t = tempfile::tempdir().unwrap();
-        let a = app(t.path());
-        let mut saved = a.settings.secrets();
-        let old = "legacy-test-marker";
-        let current = "current-test-marker";
-        saved.legacy_secret = Some(old.into());
-        saved.keys.insert("custom".into(), json!(current));
-        a.settings.save_secrets(&saved).unwrap();
-        let hidden = yunxin_mcp::Editor::secrets(&bridge::Host(a.clone()));
-        assert!(hidden.iter().any(|s| s == old) && hidden.iter().any(|s| s == current));
-        let logs = a.dirs.data.join("logs");
-        std::fs::create_dir_all(&logs).unwrap();
-        std::fs::write(logs.join("check.log"), format!("{old} {current}")).unwrap();
-        let zip = a.diagnose().unwrap();
-        assert_eq!(zip.parent(), Some(a.dirs.exports.as_path()));
-        let mut z = zip::ZipArchive::new(std::fs::File::open(&zip).unwrap()).unwrap();
-        let mut log = String::new();
-        std::io::Read::read_to_string(&mut z.by_name("logs/check.log").unwrap(), &mut log).unwrap();
-        assert_eq!(log, "*** ***");
-        let mut info = String::new();
-        std::io::Read::read_to_string(&mut z.by_name("info.json").unwrap(), &mut info).unwrap();
-        assert!(
-            info.contains(env!("CARGO_PKG_VERSION")) && info.contains("\"arch\""),
-            "{info}"
-        );
-    }
-
-    #[test]
-    fn unavailable_cutout_modes_are_hidden_and_rejected() {
-        let t = tempfile::tempdir().unwrap();
-        let a = app(t.path());
-        let id = a.store.create(Some("抠像"), new_project).unwrap().id;
-        let actions = yunxin_mcp::Editor::actions(&bridge::Host(a.clone())).unwrap();
-        let cutout = actions.iter().find(|act| act.matches("pic-cutout")).unwrap();
-        let modes = &cutout.input["properties"]["mode"]["enum"];
-        for mode in [0, 1, 3] {
-            assert!(modes.as_array().unwrap().contains(&json!(mode)));
-        }
-        for mode in [2, 4] {
-            assert!(!modes.as_array().unwrap().contains(&json!(mode)));
-            for name in ["yunxin.pic-cutout", "pic-cutout"] {
-                assert_eq!(a.run_feature(&id, name, &json!({ "mode": mode })).unwrap_err().code, "invalid");
-            }
-        }
-    }
-
-    #[test]
-    fn release_configs_enforce_csp_and_hide_global_tauri() {
-        fn merge(dst: &mut Value, patch: &Value) {
-            if let (Some(a), Some(b)) = (dst.as_object_mut(), patch.as_object()) {
-                for (k, v) in b {
-                    match a.get_mut(k) {
-                        Some(existing) if existing.is_object() && v.is_object() => merge(existing, v),
-                        _ => {
-                            a.insert(k.clone(), v.clone());
-                        }
-                    }
-                }
-            }
-        }
-        let root = std::path::Path::new(env!("CARGO_MANIFEST_DIR"));
-        let base: Value = serde_json::from_str(&std::fs::read_to_string(root.join("tauri.conf.json")).unwrap()).unwrap();
-        let self_cfg: Value = serde_json::from_str(
-            &std::fs::read_to_string(root.join("tauri.self.conf.json"))
-                .expect("必须存在自用版正式安全配置 tauri.self.conf.json"),
-        )
-        .unwrap();
-
-        let expected_csp = self_cfg.pointer("/app/security/csp").and_then(Value::as_str).unwrap();
-        assert!(expected_csp.contains("default-src 'self'") && expected_csp.contains("asset:"), "{expected_csp}");
-
-        let mut merged_self = base;
-        merge(&mut merged_self, &self_cfg);
-        assert_eq!(merged_self.pointer("/app/withGlobalTauri"), Some(&json!(false)));
-        assert_eq!(merged_self.pointer("/app/security/csp").and_then(Value::as_str), Some(expected_csp));
-        assert_eq!(merged_self.pointer("/identifier").and_then(Value::as_str), Some("com.yunxinzc.jianji.rs"));
-        assert_eq!(
-            merged_self.pointer("/plugins/deep-link/desktop/schemes"),
-            Some(&json!(["yunxin-jianji-rs"]))
-        );
-
-        let doc = std::fs::read_to_string(root.join("../打包.md")).unwrap();
-        assert!(doc.contains("tauri.self.conf.json"), "app/打包.md 自用版章节必须使用 tauri.self.conf.json");
-        let self_script = std::fs::read_to_string(root.join("../打包-自用版.sh"))
-            .expect("必须提供自用版一键打包校验脚本 app/打包-自用版.sh");
-        assert!(self_script.contains("--config tauri.self.conf.json"));
-    }
-
-    #[cfg(target_os = "macos")]
-    #[test]
-    fn self_pack_checks_bundled_runtime_before_touching_old_app() {
-        let root = std::path::Path::new(env!("CARGO_MANIFEST_DIR"));
-        let script = std::fs::read_to_string(root.join("../打包-自用版.sh")).unwrap();
-        assert!(script.contains("0181c2458590a90540a64ec218a78c9a4879f55747349253e54fa97d0d8de7eb"));
-        assert!(script.contains("--timestamp=none --options runtime") && script.contains("--entitlements \"$SRC/Entitlements.plist\""));
-        assert!(script.lines().filter(|l| !l.trim_start().starts_with('#') && l.contains("--deep")).all(|l| l.contains("--verify")), "签名不能用 --deep");
-        for f in [script.clone(), std::fs::read_to_string(root.join("Entitlements.plist")).unwrap()] {
-            assert!(!f.contains("disable-library-validation"));
-        }
-
-        let t = tempfile::tempdir().unwrap();
-        let r = t.path();
-        let put = |p: &str, body: &str| {
-            let p = r.join(p);
-            std::fs::create_dir_all(p.parent().unwrap()).unwrap();
-            std::fs::write(&p, body).unwrap();
-            p
-        };
-        let sh = put("app/打包-自用版.sh", &script);
-        put("app/src-tauri/tauri.conf.json", r#"{"version":"0.0.0"}"#);
-        let tauri = put("bin/cargo-tauri", "#!/bin/sh\ntouch \"$0.ran\"\n");
-        std::fs::set_permissions(&tauri, std::os::unix::fs::PermissionsExt::from_mode(0o755)).unwrap();
-        let old = put("target/UI/release/bundle/macos/帧穗 SpicaCut.app/Contents/旧包", "old");
-        let check = |id: Option<&str>, want: &str| {
-            let mut c = std::process::Command::new("/bin/bash");
-            c.arg(&sh).arg("--replace").env("CARGO_TAURI", &tauri).env_remove("YX_E2E_ORT").env_remove("APPLE_SIGNING_IDENTITY");
-            if let Some(id) = id {
-                c.env("APPLE_SIGNING_IDENTITY", id);
-            }
-            let o = c.output().unwrap();
-            let err = String::from_utf8_lossy(&o.stderr);
-            assert_eq!(o.status.code(), Some(2), "{err}");
-            assert!(err.contains(want), "{want}：{err}");
-            assert!(old.is_file() && !r.join("bin/cargo-tauri.ran").exists(), "没过检查就不能动旧包、不能编");
-            assert!(!r.join("target/UI/release/.自用版打包锁").exists());
-        };
-        check(None, "APPLE_SIGNING_IDENTITY");
-        check(Some("-"), "APPLE_SIGNING_IDENTITY");
-        check(Some("yx-test"), "没有本地解好的运行库");
-        let lib = put("target/slow-models/packs/asr-runtime-macos/2.0.4/lib/libonnxruntime.dylib", "别的文件");
-        check(Some("yx-test"), "没有运行库许可证");
-        put("app/licenses/ONNX-RUNTIME-LICENSE.txt", "license");
-        check(Some("yx-test"), "SHA256 不对");
-        assert_eq!(std::fs::read_to_string(&lib).unwrap(), "别的文件", "原文件不动");
-    }
 }

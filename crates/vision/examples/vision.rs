@@ -138,34 +138,6 @@ fn main() -> Result<()> {
             paint(&file, from, len, &plan, &out)?;
             println!("{}\n格子 {}，用时 {:.1} 秒", serde_json::to_string(&rep).unwrap(), plan.cell, t0.elapsed().as_secs_f64());
         }
-        Some("bench") => {
-            use yunxin_vision::face::FaceDetector;
-            let file = PathBuf::from(&a[1]);
-            let f = facts(&file)?;
-            let (w, h) = yunxin_vision::face::look_size(f.w, f.h);
-            let frames: Vec<Vec<u8>> = Frames::video(&file, 0, Some(1_000_000), &f, w as u32, h as u32, "bgr24")?.collect::<Result<_>>()?;
-            let t = std::time::Instant::now();
-            let _: Vec<Vec<u8>> = Frames::video(&file, 0, Some(1_000_000), &f, w as u32, h as u32, "bgr24")?.collect::<Result<_>>()?;
-            println!("解码 {} 帧 {:.1} 毫秒/帧", frames.len(), t.elapsed().as_secs_f64() * 1e3 / frames.len() as f64);
-            let env = |k: &str| std::env::var(k).unwrap();
-            let sizes: Vec<(usize, usize)> = std::env::var("YX_SESS").ok().map(|s| s.split(',').filter_map(|p| p.split_once('x').and_then(|(a, b)| Some((a.parse().ok()?, b.parse().ok()?)))).collect()).unwrap_or(vec![(1, 1), (8, 1)]);
-            let gpu = std::env::var("YX_CPU").is_err();
-            for (n, th) in sizes {
-                let t = std::time::Instant::now();
-                let mut d = YuNet::with_sessions(Path::new(&env("YUNXIN_YUNET")), Path::new(&env("YUNXIN_ORT")), n, th, gpu)?;
-                println!("{} 加载 {:.2} 秒", if gpu { "显卡" } else { "CPU" }, t.elapsed().as_secs_f64());
-                println!("输入 {:?}", d.input_size());
-                let mut ms = vec![];
-                for mode in 0..3 {
-                    let t = std::time::Instant::now();
-                    for fr in &frames[..10] {
-                        if mode == 2 { d.detect_turned(fr, w, h)?; } else { d.detect(fr, w, h, mode == 1)?; }
-                    }
-                    ms.push(t.elapsed().as_secs_f64() * 1e3 / 10.0);
-                }
-                println!("{n} 个会话 × {th} 线程：普通 {:.1}，凑近 {:.1}，转过来 {:.1} 毫秒/帧", ms[0], ms[1], ms[2]);
-            }
-        }
         Some("jitter") => {
             let (x, y) = jitter(Path::new(&a[1]))?;
             println!("横向抖动 {x:.2}，竖向 {y:.2}（1080 宽的像素/帧）");

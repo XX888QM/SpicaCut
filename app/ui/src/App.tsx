@@ -5,7 +5,7 @@ import { EditorPage } from './shell/EditorPage';
 import { SettingsDialog, type SettingsSection } from './settings/SettingsDialog';
 import { useToast } from './ui/kit';
 import { call, on, toError } from './api';
-import { askInstallPack, openMissingModels, PackPrompt } from './settings/askInstallPack';
+import { openMissingModels, PackPrompt } from './settings/askInstallPack';
 import { setModelsOpener } from './editor';
 import { ExportNotice } from './shell/ExportNotice';
 import { HelpDialog } from './shell/HelpDialog';
@@ -15,8 +15,6 @@ import { actionFor } from './editor/timeline/keymap';
 import { t, useLang } from './i18n';
 import { Studio } from './studio/Studio';
 import { configureBrandScope, loadBrands } from './studio/brandKit';
-
-if (import.meta.env.DEV) Object.assign(window, { __yx: { askInstallPack, openMissingModels } });
 
 export async function newDraft(query = ''): Promise<string> {
   const p = await call('project_create', { temporary: true });

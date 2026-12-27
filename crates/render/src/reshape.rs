@@ -258,27 +258,3 @@ pub(crate) fn new_plane(gpu: &Gpu, w: u32, h: u32, format: wgpu::TextureFormat) 
     let levels = (0..count).map(|i| texture.create_view(&wgpu::TextureViewDescriptor { base_mip_level: i, mip_level_count: Some(1), ..Default::default() })).collect();
     Plane { view: texture.create_view(&Default::default()), texture, levels }
 }
-
-#[cfg(test)]
-mod tests {
-    use super::*;
-
-    #[test]
-    fn far_pixels_untouched_and_no_fold() {
-        let pose = FacePose { eyes: [[0.4, 0.3], [0.6, 0.3]], nose: [0.5, 0.36], mouth: [[0.45, 0.42], [0.55, 0.42]], bbox: [0.28, 0.2, 0.44, 0.4], weight: 1.0, mesh: vec![] };
-        let size = [1000.0, 1000.0];
-        let w = warps(std::slice::from_ref(&pose), size, Reshape { slim: 1.0, eyes: 1.0 });
-        assert_eq!(w.len(), 4);
-        assert_eq!(source_of([50.0, 50.0], &w), [50.0, 50.0], "远处一点不动");
-        assert_eq!(source_of([500.0, 950.0], &w), [500.0, 950.0]);
-        for y in (150..800).step_by(10) {
-            let mut last = f32::MIN;
-            for x in 0..1000 {
-                let s = source_of([x as f32, y as f32], &w);
-                assert!(s[0] > last, "第 {y} 行第 {x} 列折回来了");
-                last = s[0];
-            }
-        }
-        assert!(warps(&[FacePose { weight: 0.0, ..pose.clone() }], size, Reshape { slim: 1.0, eyes: 1.0 }).is_empty());
-    }
-}

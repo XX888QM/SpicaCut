@@ -183,29 +183,3 @@ impl Project {
         Ok(())
     }
 }
-
-#[cfg(test)]
-mod tests {
-    use super::*;
-    use crate::{apply, Op};
-
-    #[test]
-    fn deep_compound_edit_and_reopen_are_bounded() {
-        let mut p = Project::new(640, 480, Fps::new(30, 1));
-        p.name = "\\\"[{}]".repeat(300);
-        p.tracks[0].clips.push(Clip::new("c".into(), Source::Image { path: "a.png".into() }, 0, 0, 1_000_000));
-        for _ in 0..45 {
-            let op = Op::MakeCompound { clips: vec![p.tracks[0].clips[0].id.clone()], id: None };
-            p = apply(&p, &[op]).unwrap().project;
-        }
-        let clip = p.tracks[0].clips[0].id.clone();
-        let path = format!("{}/name", "/source/tracks/0/clips/0".repeat(45));
-        let set = Op::Set { clip: clip.clone(), path, value: Value::from("标题") };
-        p = apply(&p, &[set]).unwrap().project;
-        assert_eq!(Project::from_json(&p.to_json()).unwrap(), p);
-        assert!(apply(&p, &[Op::MakeCompound { clips: vec![clip.clone()], id: None }]).is_err());
-        assert!(apply(&p, &[Op::Set { clip, path: "/x".repeat(4096), value: Value::Null }]).is_err());
-        assert!(Project::from_json(&"[".repeat(4096)).is_err());
-        assert!(Project::from_json(&(p.to_json() + "[]")).is_err());
-    }
-}

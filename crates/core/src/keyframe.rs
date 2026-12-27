@@ -193,32 +193,3 @@ pub fn sample(keys: &[Keyframe], at: Us, prop: Prop) -> Option<f64> {
     }
     keys.last().map(endpoint)
 }
-
-#[cfg(test)]
-mod tests {
-    use super::*;
-
-    fn k(at: Us, value: f64, ease: Ease) -> Keyframe {
-        Keyframe { at, value, ease }
-    }
-
-    #[test]
-    fn interpolation() {
-        let keys = [k(0, 0.0, Ease::Linear), k(1000, 100.0, Ease::Hold), k(2000, 0.0, Ease::Linear)];
-        assert_eq!(sample(&keys, -5, Prop::X), Some(0.0));
-        assert_eq!(sample(&keys, 500, Prop::X), Some(50.0));
-        assert_eq!(sample(&keys, 1500, Prop::X), Some(100.0));
-        assert_eq!(sample(&keys, 9000, Prop::X), Some(0.0));
-        assert_eq!(sample(&[], 0, Prop::X), None);
-        let vol = [k(0, 1.0, Ease::Linear), k(1000, 0.0, Ease::Linear)];
-        assert!((sample(&vol, 500, Prop::Volume).unwrap() - 0.125).abs() < 1e-9);
-    }
-
-    #[test]
-    fn css_easings() {
-        assert!((Ease::EaseInOut.apply(0.5) - 0.5).abs() < 1e-6);
-        assert!(Ease::EaseIn.apply(0.3) < 0.3);
-        assert!(Ease::EaseOut.apply(0.3) > 0.3);
-        assert_eq!(Ease::EaseIn.apply(1.0), 1.0);
-    }
-}

@@ -18,9 +18,6 @@ path = "src/bin/yunxin-mcp.rs"
 [profile.dev]
 debug = 0
 
-[profile.test]
-debug = 0
-
 [features]
 agent = ["dep:yunxin-ai"]
 
@@ -39,7 +36,3 @@ getrandom = "0.4"
 [target.'cfg(windows)'.dependencies]
 tokio = { version = "1", features = ["net"] }
 tokio-util = { version = "0.7", features = ["io-util"] }
-
-[dev-dependencies]
-rmcp = { version = "3.13.0", features = ["server", "client", "transport-io"] }
-tempfile = "3"

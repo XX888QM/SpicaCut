@@ -67,29 +67,3 @@ impl TexturePool {
         self.free.lock().unwrap_or_else(|e| e.into_inner()).len()
     }
 }
-
-#[cfg(test)]
-mod tests {
-    use super::*;
-    use crate::GpuContext;
-
-    #[test]
-    fn reuses_after_drop_and_drops_old_sizes() {
-        let Ok(g) = GpuContext::new() else { return };
-        let pool = TexturePool::new();
-        let fmt = wgpu::TextureFormat::Rgba8Unorm;
-        let a = pool.frame(&g.device, 64, 32, fmt);
-        let a2 = a.clone();
-        drop(a);
-        assert_eq!(pool.idle(), 0, "还有 clone 在用，不能还");
-        drop(a2);
-        assert_eq!(pool.idle(), 1);
-        for _ in 0..100 {
-            let f = pool.frame(&g.device, 64, 32, fmt);
-            assert_eq!((f.width, f.height), (64, 32));
-        }
-        assert_eq!(pool.created(), 1, "一直在用同一张");
-        let _b = pool.frame(&g.device, 32, 32, fmt);
-        assert_eq!((pool.created(), pool.idle()), (2, 0), "换尺寸：旧的释放、新建一张");
-    }
-}

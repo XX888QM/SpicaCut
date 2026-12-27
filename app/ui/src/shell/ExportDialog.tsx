@@ -1,6 +1,6 @@
 import React from 'react';
 import { CircleAlert, CircleCheck, ClipboardCheck, FolderOpen, ListVideo, Ratio, TextQuote, TriangleAlert } from 'lucide-react';
-import { call, commandExists, on, toError, usingMock, type AlphaFormat, type Commands, type EditorProjectResult, type ExportJob, type VideoCodec, type JianyingResult, type ProjectInfo, type SlidesExported, type SlidesFormat } from '../api';
+import { call, commandExists, on, toError, type AlphaFormat, type Commands, type EditorProjectResult, type ExportJob, type VideoCodec, type JianyingResult, type ProjectInfo, type SlidesExported, type SlidesFormat } from '../api';
 import { DraftPoster } from '../home/DraftPoster';
 import { useLang, useT, type Key } from '../i18n';
 import { exportDialogOpened, Warnings } from './ExportNotice';
@@ -140,7 +140,7 @@ export function ExportDialog({ info, onClose }: { info: ProjectInfo; onClose: ()
     call('app_info').then((a) => {
       if (!alive) return;
       setDir((d) => d || a.exportsDir);
-      setUnavailable(!usingMock && a.modules.export !== 'ready');
+      setUnavailable(a.modules.export !== 'ready');
     }, (e) => { if (alive) setTrouble(toError(e).message); });
     const closed = exportDialogOpened(info.id);
     const upd = (j: ExportJob, snapshot = false) => {

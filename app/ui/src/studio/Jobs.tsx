@@ -1,6 +1,6 @@
 import React from 'react';
 import { CircleAlert, CircleCheck, Clock3, FolderOpen, ListVideo, RefreshCw, RotateCcw, Square } from 'lucide-react';
-import { call, on, toError, usingMock, type ExportJob, type ProjectInfo } from '../api';
+import { call, on, toError, type ExportJob, type ProjectInfo } from '../api';
 import { useT } from '../i18n';
 import { eta, RESOLUTIONS, usDuration, when, type Resolution } from '../lib/format';
 import { PlayBtn } from '../shell/ExportDialogParts';
@@ -59,7 +59,7 @@ export function Jobs({ draftIds, setBusy, inspect }: StudioProps & { inspect: (d
     try {
       const [projects, app] = await Promise.all([call('project_list', { covers: false }), call('app_info')]);
       setDrafts(projects);
-      setUnavailable(!usingMock && app.modules.export !== 'ready');
+      setUnavailable(app.modules.export !== 'ready');
       setSettings((s) => ({ ...s, folder: s.folder || app.exportsDir }));
     } catch (e) { setError(toError(e).message); }
   }, []);
@@ -223,7 +223,6 @@ export function Jobs({ draftIds, setBusy, inspect }: StudioProps & { inspect: (d
           </div>
         </fieldset>
         {unavailable && <span role="alert" className="text-err-text">{t('jobs.unavailable')}</span>}
-        {usingMock && <span className="text-cap text-muted">{t('jobs.mock')}</span>}
         <div className="flex flex-wrap items-center justify-between gap-2 border-t border-line pt-3">
           <div inert={!!busy}><Check2 on={settings.audio} onChange={(audio) => patch({ audio })}>{t('shell.export.sound')}</Check2></div>
           {!!progress.total && !busy && <Btn onClick={() => setShowJobs(true)}>{t('jobs.center')}</Btn>}

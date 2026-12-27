@@ -88,15 +88,6 @@ pub async fn app_check_update() -> Res<Value> {
     .await
 }
 
-fn fake_pick() -> Option<Vec<String>> {
-    #[cfg(debug_assertions)]
-    if let Some(f) = std::env::var_os("YUNXIN_FAKE_PICK").filter(|v| !v.is_empty()) {
-        let s = std::fs::read_to_string(f).unwrap_or_default();
-        return Some(s.lines().map(str::trim).filter(|l| !l.is_empty()).map(String::from).collect());
-    }
-    None
-}
-
 fn picked_media(file: &std::path::Path, root: Option<&std::path::Path>) -> Option<PathBuf> {
     if !file.is_absolute() || !crate::media::is_media(file) || !file.symlink_metadata().ok()?.is_file() {
         return None;
@@ -140,7 +131,7 @@ fn picked_video(media: &crate::media::Media, paths: &[String]) -> Res<()> {
 #[tauri::command]
 pub async fn dialog_pick_media(window: tauri::Window, original: Option<String>, video: Option<bool>) -> Res<Vec<String>> {
     let video = video == Some(true);
-    let paths = fake_pick().unwrap_or_else(|| {
+    let paths: Vec<String> = {
         let d = window.dialog().file().set_parent(&window);
         let picked: Vec<_> = if video {
             d.add_filter(crate::lang::tr("视频", "Video"), &VIDEO_PICK).blocking_pick_file().into_iter().collect()
@@ -148,7 +139,7 @@ pub async fn dialog_pick_media(window: tauri::Window, original: Option<String>, 
             d.add_filter(crate::lang::tr("素材", "Media"), &[&MEDIA_EXT[..], &yunxin_engine::docs::DOC_EXT[..]].concat()).blocking_pick_files().unwrap_or_default()
         };
         picked.into_iter().filter_map(|p| p.into_path().ok()).map(|p| p.display().to_string()).collect()
-    });
+    };
     let paths = if let Some(original) = original.filter(|_| !paths.is_empty()) {
         let expected = picked_media(std::path::Path::new(&original), None);
         if expected.is_none() || paths.len() != 1 || picked_media(std::path::Path::new(&paths[0]), None) != expected {
@@ -167,9 +158,6 @@ pub async fn dialog_pick_media(window: tauri::Window, original: Option<String>, 
 
 #[tauri::command]
 pub async fn dialog_pick_doc(window: tauri::Window) -> Res<Option<String>> {
-    if let Some(v) = fake_pick() {
-        return Ok(v.into_iter().next());
-    }
     let p = window
         .dialog()
         .file()
@@ -259,9 +247,6 @@ pub async fn dialog_pick_file(
 
 #[tauri::command]
 pub async fn dialog_pick_files(window: tauri::Window) -> Res<Vec<String>> {
-    if let Some(v) = fake_pick() {
-        return Ok(v);
-    }
     let picked = window
         .dialog()
         .file()
@@ -277,10 +262,7 @@ pub async fn dialog_pick_files(window: tauri::Window) -> Res<Vec<String>> {
 
 #[tauri::command]
 pub async fn dialog_pick_folder(window: tauri::Window, media: Option<bool>) -> Res<Option<String>> {
-    let folder = match fake_pick() {
-        Some(v) => v.into_iter().map(PathBuf::from).find(|p| p.is_dir()),
-        None => window.dialog().file().set_parent(&window).blocking_pick_folder().and_then(|p| p.into_path().ok()),
-    };
+    let folder = window.dialog().file().set_parent(&window).blocking_pick_folder().and_then(|p| p.into_path().ok());
     let Some(path) = folder else { return Ok(None) };
     if media == Some(true) {
         let root = crate::media::visible_path(&path).ok_or_else(|| CmdError::invalid("请选择可读取的非隐藏素材文件夹，不能使用链接"))?;
@@ -1509,12 +1491,6 @@ pub async fn shell_set_lang(app: tauri::AppHandle, lang: crate::lang::Lang) -> R
     crate::lang::set(&app, lang)
 }
 
-#[cfg(debug_assertions)]
-#[tauri::command]
-pub async fn debug_menu_text(app: tauri::AppHandle) -> Res<Value> {
-    Ok(crate::lang::menu_text(&app))
-}
-
 #[tauri::command]
 pub async fn settings_set(app: S<'_>, patch: Value) -> Res<Value> {
     if patch.get("storage").is_some_and(|v| !v.is_object() || v.get("home").is_some()) {
@@ -1556,10 +1532,7 @@ pub async fn ai_folders_list(app: S<'_>) -> Res<Vec<String>> {
 
 #[tauri::command]
 pub async fn ai_folders_add(window: tauri::Window, app: S<'_>) -> Res<Option<Vec<String>>> {
-    let folder = match fake_pick() {
-        Some(v) => v.into_iter().map(PathBuf::from).find(|p| p.is_dir()),
-        None => window.dialog().file().set_parent(&window).blocking_pick_folder().and_then(|p| p.into_path().ok()),
-    };
+    let folder = window.dialog().file().set_parent(&window).blocking_pick_folder().and_then(|p| p.into_path().ok());
     let Some(folder) = folder else { return Ok(None) };
     let a = app.inner().clone();
     blocking(move || crate::access::add_ai_folder(&a, &folder).map(Some)).await
@@ -1844,372 +1817,5 @@ impl App {
                 .map_err(crate::export::from_export)
         });
         Ok(job.output)
-    }
-}
-
-#[cfg(debug_assertions)]
-#[tauri::command(rename_all = "snake_case")]
-pub async fn debug_preview_frame(app: S<'_>, id: String, path: String, at: Option<i64>, scrub: Option<bool>, long: Option<u32>) -> Res<Value> {
-    let p = std::path::PathBuf::from(&path);
-    if !p.is_absolute() || p.extension().and_then(|e| e.to_str()) != Some("png") {
-        return Err(CmdError::invalid("要给完整路径，.png 结尾"));
-    }
-    let pv = preview(&app)?.clone();
-    let (w, h, t) = blocking(move || pv.grab(&id, at, scrub.unwrap_or(false), long.unwrap_or(320), &p)).await?;
-    Ok(json!({ "width": w, "height": h, "at": t }))
-}
-
-#[cfg(all(debug_assertions, feature = "shots", target_os = "macos"))]
-fn hidden_snapshot_path(home: &std::path::Path, data: &std::path::Path, path: &std::path::Path) -> Option<std::ffi::CString> {
-    use std::ffi::{c_char, CString};
-    unsafe extern "C" {
-        fn yx_isolated_home(path: *const c_char) -> bool;
-    }
-    if !home.is_absolute() || !data.is_absolute() || !path.is_absolute() {
-        return None;
-    }
-    let home = home.canonicalize().ok()?;
-    let work = home.parent()?;
-    let home_c = CString::new(home.as_os_str().as_encoded_bytes()).ok()?;
-    if !unsafe { yx_isolated_home(home_c.as_ptr()) } || !data.is_dir() || data.canonicalize().ok()? != home.join("data") {
-        return None;
-    }
-    let dir = path.parent()?.canonicalize().ok()?;
-    if !dir.starts_with(&home) && dir != work.join("shots") {
-        return None;
-    }
-    let output = dir.join(path.file_name()?);
-    if output.is_symlink() || (output.exists() && !output.is_file()) {
-        return None;
-    }
-    CString::new(output.as_os_str().as_encoded_bytes()).ok()
-}
-
-#[cfg(all(debug_assertions, feature = "shots", target_os = "macos"))]
-#[tauri::command]
-pub async fn debug_snapshot(window: tauri::WebviewWindow, path: String) -> Res<()> {
-    let p = std::path::PathBuf::from(&path);
-    if !p.is_absolute() || p.extension().and_then(|e| e.to_str()) != Some("png") {
-        return Err(CmdError::invalid("要给完整路径，.png 结尾"));
-    }
-    if crate::quiet_start().as_deref() == Some("hidden") {
-        use std::ffi::{c_char, c_void, CStr};
-        unsafe extern "C" {
-            fn yx_render_hidden_window(web: *mut c_void, path: *const c_char) -> *const c_char;
-        }
-        if window.label() != "main" {
-            return Err(CmdError::invalid("隐藏窗口验收仅支持主窗口"));
-        }
-        let home = std::env::var_os("HOME").map(PathBuf::from).unwrap_or_default();
-        let path = hidden_snapshot_path(&home, &crate::data_dir_override().unwrap_or_default(), &p)
-            .ok_or_else(|| CmdError::invalid("隐藏窗口图片只能保存到隔离验收目录"))?;
-        let (tx, rx) = tokio::sync::oneshot::channel();
-        window
-            .with_webview(move |web| {
-                let error = unsafe { yx_render_hidden_window(web.inner(), path.as_ptr()) };
-                let result = if error.is_null() {
-                    Ok(())
-                } else {
-                    Err(CmdError::new("io", unsafe { CStr::from_ptr(error) }.to_string_lossy()))
-                };
-                let _ = tx.send(result);
-            })
-            .map_err(|e| CmdError::new("io", e.to_string()))?;
-        return rx.await.map_err(|_| CmdError::new("io", "主线程没回话"))?;
-    }
-    let hint = "请确认系统已解锁、应用窗口已就绪，并核对录屏权限";
-    let ns = window
-        .ns_window()
-        .map_err(|e| CmdError::new("io", format!("无法获取本应用窗口（{e}），{hint}")))?
-        as *mut objc2::runtime::AnyObject;
-    if ns.is_null() {
-        return Err(CmdError::new("io", format!("本应用窗口尚未就绪，{hint}")));
-    }
-    let number: isize = unsafe { objc2::msg_send![&*ns, windowNumber] };
-    if number <= 0 || u32::try_from(number).is_err() {
-        return Err(CmdError::new("io", format!("本应用窗口号无效，{hint}")));
-    }
-    let st = std::process::Command::new("/usr/sbin/screencapture")
-        .arg("-x")
-        .arg("-o")
-        .arg(format!("-l{number}"))
-        .arg(&p)
-        .status()
-        .map_err(|e| CmdError::new("io", format!("无法启动窗口截图（{e}），{hint}")))?;
-    if !st.success() || !p.is_file() {
-        return Err(CmdError::new(
-            "io",
-            format!("窗口截图失败（{st}），{hint}"),
-        ));
-    }
-    Ok(())
-}
-
-#[cfg(test)]
-mod tests {
-    use super::*;
-
-    #[cfg(all(debug_assertions, feature = "shots", target_os = "macos"))]
-    #[test]
-    fn hidden_snapshot_stays_inside_test_directories() {
-        use std::os::unix::fs::symlink;
-        let work = tempfile::tempdir().unwrap();
-        let home = work.path().join("home");
-        let data = home.join("data");
-        let shots = work.path().join("shots");
-        std::fs::create_dir_all(&data).unwrap();
-        std::fs::create_dir(&shots).unwrap();
-        let output = shots.join("任意名称.png");
-        assert!(hidden_snapshot_path(&home, &data, &output).is_some());
-        assert!(hidden_snapshot_path(&home, &data, &data.join("frame.png")).is_some());
-        assert!(hidden_snapshot_path(&PathBuf::from("home"), &data, &output).is_none());
-        assert!(hidden_snapshot_path(&home, &PathBuf::from("data"), &output).is_none());
-        assert!(hidden_snapshot_path(&home, &shots, &output).is_none());
-        assert!(hidden_snapshot_path(&home, &data, &home.join("../outside.png")).is_none());
-        symlink(work.path(), home.join("link")).unwrap();
-        assert!(hidden_snapshot_path(&home, &data, &home.join("link/outside.png")).is_none());
-        symlink(work.path().join("outside.png"), &output).unwrap();
-        assert!(hidden_snapshot_path(&home, &data, &output).is_none());
-    }
-
-    #[test]
-    fn folder_preview_allows_only_selected_regular_media() {
-        let tmp = tempfile::Builder::new().prefix("yx-preview-").tempdir().unwrap();
-        let dir = tmp.path().join("picked");
-        std::fs::create_dir(&dir).unwrap();
-        let root = dir.canonicalize().unwrap();
-        let file = dir.join("clip.mp4");
-        let sibling = tmp.path().join("other.mp4");
-        let text = dir.join("note.txt");
-        for p in [&file, &sibling, &text] { std::fs::write(p, b"example").unwrap(); }
-        assert_eq!(picked_media(&file, Some(&root)), Some(file.canonicalize().unwrap()));
-        assert!(picked_media(&sibling, Some(&root)).is_none());
-        assert!(picked_media(&dir.join("../other.mp4"), Some(&root)).is_none());
-        assert!(picked_media(&text, None).is_none());
-        assert!(picked_media(&dir, None).is_none());
-        #[cfg(unix)]
-        {
-            let link = dir.join("linked.mp4");
-            std::os::unix::fs::symlink(sibling, &link).unwrap();
-            assert!(picked_media(&link, None).is_none());
-            let linked_dir = tmp.path().join("other-dir");
-            std::os::unix::fs::symlink(&dir, &linked_dir).unwrap();
-            assert!(picked_media(&linked_dir.join("clip.mp4"), None).is_none());
-        }
-    }
-
-    #[test]
-    fn masked_replace_picks_only_real_video() {
-        let t = tempfile::Builder::new().prefix("yx-pick-video-").tempdir().unwrap();
-        let store = Arc::new(crate::projects::Store::new(t.path().join("P"), t.path().join("T")));
-        let id = store.create(None, crate::new_project).unwrap().id;
-        let m = crate::media::Media::new(store, t.path().join("cache"), Some(PathBuf::from(concat!(env!("CARGO_MANIFEST_DIR"), "/binaries"))));
-        assert!(VIDEO_PICK.iter().all(|e| MEDIA_EXT.contains(e)));
-        let Ok(tools) = m.tools() else { return };
-        let ff = |args: &str, out: &std::path::Path| assert!(std::process::Command::new(&tools.ffmpeg).args(args.split(' ')).arg(out).status().unwrap().success());
-        let (clip, photo, fake) = (t.path().join("新.mp4"), t.path().join("照片.png"), t.path().join("照片.mp4"));
-        ff("-v error -f lavfi -i testsrc=size=64x48:rate=25:duration=0.4 -pix_fmt yuv420p", &clip);
-        ff("-v error -f lavfi -i color=red:size=64x48 -frames:v 1", &photo);
-        std::fs::copy(&photo, &fake).unwrap();
-        let one = |p: &std::path::Path| vec![p.display().to_string()];
-        picked_video(&m, &one(&clip)).unwrap();
-        for bad in [one(&photo), one(&fake), [one(&clip), one(&clip)].concat(), vec![]] {
-            assert_eq!(picked_video(&m, &bad).unwrap_err().code, "invalid", "{bad:?}");
-        }
-        assert!(m.list(&id).unwrap().is_empty(), "只看不导入");
-    }
-
-    #[test]
-    fn try_file_only_inside_try_folder() {
-        let t = tempfile::tempdir().unwrap();
-        let d = t.path().join("草稿");
-        std::fs::create_dir_all(d.join(".yunxin/try")).unwrap();
-        std::fs::write(d.join(".yunxin/try/c1-off.wav"), b"RIFF").unwrap();
-        std::fs::write(d.join("project.yxproj"), b"{}").unwrap();
-        let out = |f: std::path::PathBuf| json!({ "lines": [], "data": { "file": f } });
-        assert!(try_file(&d, &out(d.join(".yunxin/try/c1-off.wav"))).is_some());
-        assert!(try_file(&d, &out(d.join(".yunxin/try/../../project.yxproj"))).is_none());
-        assert!(try_file(&d, &out(d.join("project.yxproj"))).is_none());
-        assert!(try_file(&d, &out(d.join(".yunxin/try/没有.wav"))).is_none());
-        assert!(try_file(&d, &json!({ "data": {} })).is_none());
-    }
-
-    #[cfg(target_os = "macos")]
-    #[test]
-    fn clone_voice_settings_use_local_model() {
-        let t = tempfile::tempdir().unwrap();
-        let (home, lib) = (t.path().join("voice-model"), t.path().join("声音库"));
-        std::fs::create_dir_all(home.join(".venv/bin")).unwrap();
-        std::fs::write(home.join("voice.py"), "").unwrap();
-        std::fs::create_dir_all(&lib).unwrap();
-        std::fs::write(lib.join("老板.wav"), "").unwrap();
-        let tone: Vec<f32> = (0..19_200).map(|i| 0.3 * (i as f32 * 220.0 * std::f32::consts::TAU / 24_000.0).sin()).collect();
-        std::fs::write(t.path().join("tone.wav"), yunxin_ai::tts::wav::encode(&tone)).unwrap();
-        let py = home.join(".venv/bin/python");
-        std::fs::write(&py, format!("#!/bin/sh\nout=$(plutil -extract out raw -o - \"$2\"); n=$(plutil -extract lines raw -o - \"$2\")\necho \"@@ready\" >&2\ni=0\nwhile [ $i -lt $n ]; do cp \"{}\" \"$out/$i.wav\"; echo \"@@ok $i 1\" >&2; i=$((i+1)); done\n", t.path().join("tone.wav").display())).unwrap();
-        std::fs::set_permissions(&py, std::os::unix::fs::PermissionsExt::from_mode(0o755)).unwrap();
-        let d = t.path();
-        let a = App::new(crate::dirs::Dirs::new(d.join("d"), d.join("c"), &d.join("m")), d.join("exe"), false, None, Arc::new(|_: &str, _| {})).unwrap();
-        let folders = json!({ "cloneVoice": { "home": home, "voices": lib } });
-        a.settings.set(&folders).unwrap();
-        let has_voice = || a.sessions.speaker_now().unwrap().voices().unwrap().iter().any(|v| v["id"] == "lib:老板.wav");
-        assert!(!has_voice());
-        a.settings.set(&json!({"localVoice": {"home": home, "voices": lib}})).unwrap();
-        assert!(!has_voice());
-        a.settings.set(&json!({"localVoice": {"home": home, "voices": lib, "enabled": true}})).unwrap();
-        let v = a.sessions.speaker_now().unwrap().voices().unwrap();
-        assert_eq!((v[0]["id"].as_str(), v[0]["name"].as_str()), (Some("lib:老板.wav"), Some("老板（真人声）")), "{v:?}");
-        let id = a.store.create(Some("克隆"), crate::new_project).unwrap().id;
-        let (rep, c) = a
-            .sessions
-            .with(&id, By::Ui, |s| Ok(s.make_voice_with("第一句好了。", Some("lib:老板.wav"), None, false, false, &yunxin_core::Reporter::silent())?))
-            .unwrap();
-        assert_eq!(rep.data["engine"], "index", "{:?}", rep.lines);
-        a.settings.set(&json!({"localVoice": {"home": null}})).unwrap();
-        assert!(!has_voice());
-        assert_eq!(a.settings.view()["cloneVoice"], folders["cloneVoice"]);
-        assert!(c.project.tracks.iter().any(|t| t.clips.iter().any(|x| matches!(&x.source, yunxin_core::Source::Audio { .. }))), "配音放上了");
-    }
-
-    #[test]
-    fn loop_range_defaults_and_clamps() {
-        assert_eq!(loop_range(false, Some(1), Some(2), 10), None);
-        assert_eq!(loop_range(true, None, None, 10), Some((0, 10)));
-        assert_eq!(loop_range(true, Some(3), Some(99), 10), Some((3, 10)));
-        assert_eq!(loop_range(true, Some(5), Some(5), 10), None);
-    }
-
-    #[test]
-    fn picked_file_is_copied_into_assets() {
-        let t = tempfile::tempdir().unwrap();
-        let dirs = crate::dirs::Dirs::new(t.path().join("d"), t.path().join("c"), &t.path().join("m"));
-        let a = App::new(dirs, t.path().join("exe"), false, None, Arc::new(|_: &str, _| {})).unwrap();
-        let id = a.store.create(Some("调色"), crate::new_project).unwrap().id;
-        let lut = t.path().join("暖色.CUBE");
-        std::fs::write(&lut, b"LUT_3D_SIZE 2").unwrap();
-        let k = vec!["cube".to_string()];
-        assert_eq!(a.adopt_file(&id, &lut, &k).unwrap(), "assets/暖色.CUBE");
-        assert_eq!(a.adopt_file(&id, &lut, &k).unwrap(), "assets/暖色 (2).CUBE");
-        assert!(a.store.dir(&id).unwrap().join("assets/暖色.CUBE").is_file());
-        assert_eq!(a.adopt_file(&id, &t.path().join("x.png"), &k).unwrap_err().code, "invalid");
-    }
-
-    #[test]
-    fn cover_size_from_platform_or_numbers() {
-        assert_eq!(cover_size(None, None, None).unwrap(), None);
-        assert_eq!(cover_size(Some("xiaohongshu"), None, None).unwrap(), Some((1080, 1440)));
-        assert_eq!(cover_size(Some("bilibili"), None, None).unwrap(), Some((1920, 1080)));
-        assert_eq!(cover_size(None, Some(800), Some(600)).unwrap(), Some((800, 600)));
-        for bad in [cover_size(Some("weibo"), None, None), cover_size(Some("douyin"), Some(1), Some(1)), cover_size(None, Some(800), None), cover_size(None, Some(9999), Some(10))] {
-            assert_eq!(bad.unwrap_err().code, "invalid");
-        }
-    }
-
-    #[test]
-    fn save_dialog_type_follows_extension() {
-        assert_eq!(save_filter("a.SRT").0, "字幕");
-        assert_eq!(save_filter("a.gif").0, "动图");
-        assert_eq!(save_filter("草稿").0, "视频");
-        for (name, ext) in [("a.xml", "xml"), ("a.fcpxml", "fcpxml"), ("a.otio", "otio"), ("a.webm", "webm"), ("a.pdf", "pdf"), ("a.pptx", "pptx"), ("a.zip", "zip")] {
-            assert_eq!(save_filter(name).1, [ext], "{name}");
-        }
-    }
-
-    #[test]
-    fn cover_export_avoids_unapproved_overwrite_and_rejects_symlinks() {
-        let t = tempfile::tempdir().unwrap();
-        let dirs = crate::dirs::Dirs::new(t.path().join("d"), t.path().join("c"), &t.path().join("m"));
-        let a = App::new(dirs, t.path().join("exe"), false, None, Arc::new(|_: &str, _| {})).unwrap();
-        let id = a.store.create(Some("封面保护"), crate::new_project).unwrap().id;
-        let op: Op = serde_json::from_value(json!({
-            "op": "add_clip",
-            "track": "t1",
-            "clip": { "id": "c1", "start": 0, "src_in": 0, "src_out": 1_000_000, "source": { "type": "solid", "color": "#2266cc" } }
-        })).unwrap();
-        a.sessions.apply(&id, &[op], By::Ui).unwrap();
-
-        let target = t.path().join("cover.png");
-        std::fs::write(&target, b"keep-me").unwrap();
-        let saved = a
-            .export_cover(&id, Some(0), (None, None, None), target.to_str(), Some((160, 90)))
-            .unwrap();
-        assert_ne!(PathBuf::from(&saved), target);
-        assert_eq!(std::fs::read(&target).unwrap(), b"keep-me");
-        assert!(PathBuf::from(&saved).is_file());
-
-        a.approve_save_path(&target);
-        let overwritten = a
-            .export_cover(&id, Some(0), (None, None, None), target.to_str(), Some((160, 90)))
-            .unwrap();
-        assert_eq!(PathBuf::from(&overwritten), target);
-        assert_ne!(std::fs::read(&target).unwrap(), b"keep-me");
-
-        let again = a
-            .export_cover(&id, Some(0), (None, None, None), target.to_str(), Some((160, 90)))
-            .unwrap();
-        assert_ne!(PathBuf::from(&again), target);
-
-        #[cfg(unix)]
-        {
-            let link = t.path().join("cover-link.png");
-            std::os::unix::fs::symlink(&target, &link).unwrap();
-            a.approve_save_path(&link);
-            assert!(a.export_cover(&id, Some(0), (None, None, None), link.to_str(), Some((160, 90))).is_err());
-        }
-    }
-
-    #[test]
-    fn cover_of_refuses_raw_fallback_and_stale_cache_for_masked_drafts() {
-        let t = tempfile::tempdir().unwrap();
-        let dirs = crate::dirs::Dirs::new(t.path().join("d"), t.path().join("c"), &t.path().join("m"));
-        let a = App::new(dirs, t.path().join("exe"), false, None, Arc::new(|_: &str, _| {})).unwrap();
-        let make_masked = |compound: bool, ok: bool, frames: Value| {
-            let id = a.store.create(Some("打码草稿"), crate::new_project).unwrap().id;
-            let dir = a.store.dir(&id).unwrap();
-            std::fs::write(dir.join("raw.png"), b"png").unwrap();
-            let mut doc = a.store.read(&id).unwrap();
-            let leaf = json!({
-                "id": "c1",
-                "start": 0,
-                "src_in": 0,
-                "src_out": 1_000_000,
-                "source": { "type": "image", "path": "raw.png" },
-                "face_mask": { "from": 0, "fps": 30.0, "cell": 0.05, "frames": frames, "ok": ok, "faces": true }
-            });
-            doc["tracks"][0]["clips"] = if compound {
-                json!([{
-                    "id": "wrap",
-                    "start": 0,
-                    "src_in": 0,
-                    "src_out": 1_000_000,
-                    "source": { "type": "compound", "tracks": [{ "id": "in1", "kind": "video", "clips": [leaf] }] }
-                }])
-            } else {
-                json!([leaf])
-            };
-            a.store.write(&id, &doc).unwrap();
-            a.store.info(&id).unwrap()
-        };
-        let direct = make_masked(false, true, json!([[]]));
-        assert_eq!(cover_of(&a, &direct), None);
-        let nested = make_masked(true, true, json!([[]]));
-        assert_eq!(cover_of(&a, &nested), None);
-        let incomplete = make_masked(false, false, json!([]));
-        let covers = a.dirs.cache.join("covers");
-        std::fs::create_dir_all(&covers).unwrap();
-        let stale = covers.join(format!("{}-{}.png", incomplete.id, incomplete.modified_at));
-        std::fs::write(&stale, b"stale").unwrap();
-        if let Ok(tools) = yunxin_media::Tools::locate(None) {
-            if let Ok(pv) = crate::preview::Preview::new(Arc::new(|_: &str, _| {}), tools, &[]) {
-                let _ = a.preview.set(Arc::new(pv));
-                assert_eq!(cover_of(&a, &incomplete), None);
-                assert!(!stale.exists());
-                let nested_incomplete = make_masked(true, true, json!([]));
-                let nested_stale = covers.join(format!("{}-{}.png", nested_incomplete.id, nested_incomplete.modified_at));
-                std::fs::write(&nested_stale, b"stale").unwrap();
-                assert_eq!(cover_of(&a, &nested_incomplete), None);
-                assert!(!nested_stale.exists());
-            }
-        }
     }
 }

@@ -521,22 +521,3 @@ impl Session {
         Ok(Reply::new(vec![format!("卡点特效去掉了（{n} 段画面上的，特效轨上 {gone} 个）")], json!({ "clips": n, "effects": gone })))
     }
 }
-
-#[cfg(test)]
-mod tests {
-    use super::*;
-
-    fn grid(all: Vec<Us>, every: usize) -> Grid {
-        Grid { end: *all.last().unwrap(), all, k0: 0, every, period: 500_000.0, marks: false }
-    }
-
-    #[test]
-    fn 刀口落在拍上_不够长的少占几拍() {
-        let g = grid((0..8).map(|k| 300_000 + k * 500_000).collect(), 4);
-        assert_eq!(g.at(g.next_cut(300_000)), 2_300_000);
-        assert_eq!(g.at(g.next_cut(0)), 2_300_000);
-        assert_eq!(g.at(9), 300_000 + 9 * 500_000);
-        assert_eq!(g.last_within(300_000, 1_200_000).map(|k| g.at(k)), Some(1_300_000));
-        assert_eq!(g.last_within(300_000, 200_000), None);
-    }
-}

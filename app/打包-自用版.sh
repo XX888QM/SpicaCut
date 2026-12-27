@@ -29,13 +29,13 @@ VER="$(/usr/bin/python3 -I -c 'import json,sys; print(json.load(open(sys.argv[1]
 ORT_SHA="0181c2458590a90540a64ec218a78c9a4879f55747349253e54fa97d0d8de7eb"
 ORT_ARM64_SHA="113dd6a1e2c28e74d2724320098733e72a393c354190016d0d66e3a41d4bb862"
 ORT_LICENSE="$R/app/licenses/ONNX-RUNTIME-LICENSE.txt"
-ORT_SRC="${YX_E2E_ORT:-}"
-for f in "$R/target/slow-models/packs/asr-runtime-macos/2.0.4/lib/libonnxruntime.dylib" "$R/tests-e2e/.models-cache/packs/asr-runtime-macos/2.0.4/lib/libonnxruntime.dylib"; do
-  [ -z "$ORT_SRC" ] && [ -f "$f" ] && { ORT_SRC="$f"; break; }
-done
+ORT_SRC="${YUNXIN_ORT:-${YX_E2E_ORT:-}}"
+if [ -z "$ORT_SRC" ]; then
+  ORT_SRC="$R/target/slow-models/packs/asr-runtime-macos/2.0.4/lib/libonnxruntime.dylib"
+fi
 TAURI="$(command -v "$TAURI")" && [ -f "$TAURI" ] && [ -x "$TAURI" ] || { echo "没有打包工具 cargo-tauri，请检查 CARGO_TAURI 或 PATH（见 app/打包.md）" >&2; exit 2; }
 [[ "$TAURI" = /* ]] || TAURI="$PWD/$TAURI"
-[ -f "$ORT_SRC" ] || { echo "没有本地解好的运行库，请用 YX_E2E_ORT 指定 libonnxruntime.dylib（见 app/打包.md）" >&2; exit 2; }
+[ -f "$ORT_SRC" ] || { echo "没有本地解好的运行库，请用 YUNXIN_ORT 指定 libonnxruntime.dylib（见 app/打包.md）" >&2; exit 2; }
 [ -f "$ORT_LICENSE" ] || { echo "没有运行库许可证：$ORT_LICENSE" >&2; exit 2; }
 for d in "$R/target" "$CARGO_TARGET_DIR" "$CARGO_TARGET_DIR/release" "$CARGO_TARGET_DIR/release/bundle" "$CARGO_TARGET_DIR/release/bundle/macos"; do
   [ ! -L "$d" ] || { echo "打包目录不能是符号链接：$d" >&2; exit 2; }
@@ -111,7 +111,7 @@ BEFORE="$STAGE/before"
 
 echo "打自用版 ${VER}（过程记在 ${LOG}）"
 T0=$(date +%s)
-(cd "$SRC" && env -u VITE_MOCK -u YUNXIN_DATA_DIR -u YUNXIN_UPDATE_URL \
+(cd "$SRC" && env -u YUNXIN_DATA_DIR -u YUNXIN_UPDATE_URL \
   APPLE_SIGNING_IDENTITY=- \
   "$TAURI" build --bundles app --config tauri.self.conf.json) > "$LOG" 2>&1
 BUILT=$?

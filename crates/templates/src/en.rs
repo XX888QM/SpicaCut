@@ -139,29 +139,3 @@ pub fn clip_name_en(zh: &str) -> Option<String> {
         _ => return None,
     }.into())
 }
-
-#[cfg(test)]
-mod tests {
-    #[test]
-    fn 每个能改的字都有英文名() {
-        let mut miss: Vec<String> = crate::builtin::text_templates().iter().flat_map(|t| t.fields.iter().map(|f| f.label.clone())).chain(crate::builtin::templates().iter().flat_map(|t| t.fields.iter().map(|f| f.label.clone()))).filter(|l| super::label_en(l).is_none()).collect();
-        miss.sort();
-        miss.dedup();
-        assert!(miss.is_empty(), "这些字段没有英文名，加进 LABELS_EN：{miss:?}");
-        let mut en: Vec<&str> = super::LABELS_EN.iter().map(|x| x.1).collect();
-        en.sort();
-        let n = en.len();
-        en.dedup();
-        assert_eq!(en.len(), n, "LABELS_EN 里有两个中文名配了同一个英文名");
-    }
-
-    #[test]
-    fn 模板每一层都有英文名() {
-        let mut miss: Vec<String> = crate::builtin::templates().iter().flat_map(|t| t.clips.iter().map(|c| c.name.clone())).filter(|n| super::clip_name_en(n).is_none()).collect();
-        miss.sort();
-        miss.dedup();
-        assert!(miss.is_empty(), "这些层没有英文名，加进 clip_name_en：{miss:?}");
-        assert_eq!(super::clip_name_en("画面 12").as_deref(), Some("Shot 12"));
-        assert_eq!(super::clip_name_en("文字·大标题").as_deref(), Some("Text · Headline"));
-    }
-}

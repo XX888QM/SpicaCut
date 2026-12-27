@@ -48,9 +48,6 @@ base64 = "0.23"
 [profile.dev]
 debug = 0
 
-[profile.test]
-debug = 0
-
 # 找脸、跟框、防抖是逐像素的活，不开优化调试版慢十几倍。只在 engine 自己是根工程时生效；
 # Tauri 外壳（app/src-tauri）是根工程时要在它自己的 Cargo.toml 里加同样一段。
 [profile.dev.package.yunxin-vision]

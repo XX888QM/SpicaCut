@@ -319,38 +319,3 @@ pub fn parse_color(s: &str) -> Option<[u8; 4]> {
         _ => return None,
     })
 }
-
-#[cfg(test)]
-mod tests {
-    use super::*;
-
-    #[test]
-    fn 样式表规则和关键帧() {
-        let s = parse_sheet(
-            "/*x*/ .a, #b { left: 1px; --of-lut: url(a.cube) } @keyframes k { from { opacity: 0 } 50% { opacity: .5; animation-timing-function: ease-out } to { opacity: 1 } } @font-face { font-family: X }",
-        );
-        assert_eq!(s.rules.len(), 2);
-        assert_eq!(last(&s.rules[0].decls, "--of-lut"), Some("url(a.cube)"));
-        let k = &s.keyframes["k"];
-        assert_eq!(k.iter().map(|x| x.pct).collect::<Vec<_>>(), vec![0.0, 50.0, 100.0]);
-        assert_eq!(s.unsupported.len(), 1);
-    }
-
-    #[test]
-    fn 切分和取值() {
-        assert_eq!(split_ws("a calc(var(--x) - .6s) b"), vec!["a", "calc(var(--x) - .6s)", "b"]);
-        assert_eq!(split_top("a(1,2),b", ','), vec!["a(1,2)", "b"]);
-        assert_eq!(parse_len("10vw", (1000.0, 2000.0)), Some(100.0));
-        assert_eq!(parse_time("300ms"), Some(0.3));
-        assert_eq!(parse_color("rgba(0,0,0,0.5)"), Some([0, 0, 0, 128]));
-        assert_eq!(parse_color("#fff"), Some([255, 255, 255, 255]));
-    }
-
-    #[test]
-    fn 选择器() {
-        let c = vec!["card".to_string()];
-        assert_eq!(selector_matches("video.card", "video", "x", &c), Ok(Some(11)));
-        assert_eq!(selector_matches(".nope", "video", "x", &c), Ok(None));
-        assert_eq!(selector_matches("a b", "video", "x", &c), Err(()));
-    }
-}

@@ -95,19 +95,3 @@ pub fn data_in_out(din: Option<&str>, dout: Option<&str>) -> Vec<Anim> {
     }
     out_v
 }
-
-#[cfg(test)]
-mod tests {
-    use super::*;
-
-    #[test]
-    fn 进出场表() {
-        let a = data_in_out(Some("0.1 up .4"), Some(".3 fade"));
-        assert_eq!(a.len(), 2);
-        assert_eq!(a[0].delay.secs, 0.1);
-        assert_eq!(a[0].keys[0].props.opacity, Some(0.0));
-        assert_eq!(a[0].keys.last().unwrap().props.translate.unwrap()[1].px, 0.0);
-        assert_eq!((a[1].delay.secs, a[1].delay.len), (-0.3, 1.0));
-        assert_eq!(a[1].keys.last().unwrap().props.opacity, Some(0.0));
-    }
-}

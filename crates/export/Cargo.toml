@@ -22,7 +22,3 @@ zip = { version = "2", default-features = false, features = ["deflate"] }
 [profile.dev]
 debug = 0
 opt-level = 1
-
-[profile.test]
-debug = 0
-opt-level = 2

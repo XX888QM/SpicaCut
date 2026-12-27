@@ -114,15 +114,17 @@ sh app/src-tauri/scripts/sidecars.sh
 ```
 
 ```sh
-npm run version:check --prefix app/ui
-npm run check --prefix app/ui
-npm test --prefix app/ui
-npm ci --prefix app/ui/src/editor/harness
+./check-all.sh
+./check-all.sh --bundle
 ```
 
-The browser suite also uses Chrome. The full [desktop regression suite](accept.sh) needs local test media, matching speech and face fixtures, local models and a signing identity. Personal media, model weights, signing credentials and test recordings containing private material are excluded from this repository. Please report reproducible issues with your macOS version, chip, steps and expected result. Remove identifying details from screenshots and logs.
+[Quick checks](check-all.sh) validate the version, bundled media, TypeScript and Cargo manifests. The `--bundle` option also builds the macOS app and checks its ad hoc signature and version. Run either command from the repository root after installing the dependencies above.
 
-完整的桌面回归还需要 Chrome、与样片匹配的听写和五官点位、本机模型及签名环境。提交问题时请附上系统版本、芯片、复现步骤和预期结果，隐去姓名、路径、密钥和私人素材。
+安装依赖后，在仓库根目录执行 `./check-all.sh` 检查版本、内置素材、前端类型和 Rust 清单。执行 `./check-all.sh --bundle` 还会编译 macOS 应用，核对临时签名和版本号。
+
+依存関係のインストール後、`./check-all.sh` でバージョン、素材、型、Cargo 設定を確認できます。`./check-all.sh --bundle` はアプリをビルドし、署名とバージョンも確認します。
+
+Tras instalar las dependencias, `./check-all.sh` comprueba la versión, los recursos, los tipos y los manifiestos de Cargo. `./check-all.sh --bundle` también compila la aplicación y verifica su firma y versión.
 
 ## Data and permissions
 

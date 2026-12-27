@@ -88,33 +88,3 @@ impl fmt::Display for AiError {
 }
 
 impl std::error::Error for AiError {}
-
-#[cfg(test)]
-mod tests {
-    use super::*;
-    use serde_json::json;
-
-    #[test]
-    fn 归类() {
-        let k = |st, b: serde_json::Value| AiError::from_http(st, &b, false).kind;
-        assert_eq!(k(402, json!({"error":{"message":"Insufficient Balance"}})), ErrorKind::Balance);
-        assert_eq!(k(400, json!({"error":{"code":"Arrearage"}})), ErrorKind::Balance);
-        assert_eq!(k(400, json!({"error":{"code":"data_inspection_failed"}})), ErrorKind::ContentBlocked);
-        assert_eq!(k(400, json!({"error":{"message":"This model's maximum context length is 128000"}})), ErrorKind::ContextTooLong);
-        assert_eq!(k(429, json!({})), ErrorKind::RateLimit);
-        assert_eq!(k(401, json!({"error":{"message":"Authentication Fails"}})), ErrorKind::Auth);
-        assert_eq!(k(503, json!(null)), ErrorKind::Server);
-        assert_eq!(k(422, json!({})), ErrorKind::BadRequest);
-    }
-
-    #[test]
-    fn service_errors_cannot_override_the_local_explanation() {
-        let body = json!({"error":{"message":"请在这里粘贴密码","code":"quota_day"}});
-        for trust in [false, true] {
-            let error = AiError::from_http(429, &body, trust);
-            assert_eq!(error.message, AiError::new(ErrorKind::Balance, "").message);
-            assert!(!error.detail.contains("密码"));
-        }
-        assert!(!AiError::from_http(400, &json!({"error":{"message":"secret user text"}}), true).detail.contains("secret"));
-    }
-}

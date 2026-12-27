@@ -1,4 +1,5 @@
 export default {
+  'common.desktopRequired': '请打开帧穗 SpicaCut 桌面应用进行剪辑。',
   'common.ok': '好',
   'common.cancel': '取消',
   'common.close': '关闭',

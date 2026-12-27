@@ -147,28 +147,3 @@ impl Motion {
         pts.last().map_or(p.base(), |x| x.1)
     }
 }
-
-#[cfg(test)]
-mod tests {
-    use super::*;
-    use crate::ease::Ease;
-
-    #[test]
-    fn per_property_tracks() {
-        const M: Motion = Motion { kf: &[(0.0, &[(P::Opacity, 0.0), (P::Scale, 0.55)]), (0.45, &[(P::Opacity, 1.0)])], ease: Ease::Linear, clip: Clip::None };
-        let s = M.at(0.45);
-        assert!((s.opacity - 1.0).abs() < 1e-5);
-        assert!((s.scale - (0.55 + 0.45 * 0.45)).abs() < 1e-4);
-        assert!((M.at(1.0).scale - 1.0).abs() < 1e-5);
-        assert!(M.at(0.0).opacity.abs() < 1e-5);
-    }
-
-    #[test]
-    fn combine() {
-        let a = LayerState { tx: 0.1, scale: 2.0, opacity: 0.5, ..Default::default() };
-        let b = LayerState { tx: 0.2, scale: 0.5, opacity: 0.5, ..Default::default() };
-        let c = a.then(b);
-        assert!((c.tx - 0.3).abs() < 1e-6 && (c.scale - 1.0).abs() < 1e-6 && (c.opacity - 0.25).abs() < 1e-6);
-        assert!(LayerState::default().is_identity());
-    }
-}

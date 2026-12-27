@@ -36,7 +36,6 @@ export default {
   'jobs.storage': 'Could not save this task. It may be unavailable after restart. {reason}',
   'jobs.summary': 'Active {active} · Done {done} · Unfinished {other}',
   'jobs.more': 'Show more',
-  'jobs.mock': 'Preview mode simulates progress without creating files.',
   'jobs.unavailable': 'Export unavailable. Reopen the app.',
   'jobs.pickFolder': 'Choose an export folder first.',
 };

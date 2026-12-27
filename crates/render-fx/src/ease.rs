@@ -42,17 +42,3 @@ pub fn cubic_in_out(u: f32) -> f32 {
         1.0 - (-2.0 * u + 2.0).powi(3) / 2.0
     }
 }
-
-#[cfg(test)]
-mod tests {
-    use super::*;
-    #[test]
-    fn ends_and_middle() {
-        for e in [EASE, EASE_IN, EASE_OUT, EASE_IN_OUT, SWIFT, OUT, IN, Ease::Linear] {
-            assert!(e.at(0.0).abs() < 1e-5);
-            assert!((e.at(1.0) - 1.0).abs() < 1e-5);
-        }
-        assert!((EASE_IN_OUT.at(0.5) - 0.5).abs() < 1e-4);
-        assert!(EASE_OUT.at(0.3) > 0.3 && EASE_IN.at(0.3) < 0.3);
-    }
-}

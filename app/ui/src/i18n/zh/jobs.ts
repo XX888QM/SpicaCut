@@ -36,7 +36,6 @@ export default {
   'jobs.storage': '任务记录未能保存，退出后可能无法恢复。{reason}',
   'jobs.summary': '进行中 {active} · 已完成 {done} · 未完成 {other}',
   'jobs.more': '显示更多记录',
-  'jobs.mock': '预览模式仅模拟导出进度，不会生成文件。',
   'jobs.unavailable': '导出模块不可用，请重新打开应用。',
   'jobs.pickFolder': '请先选择导出文件夹。',
 };

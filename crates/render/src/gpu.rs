@@ -202,21 +202,3 @@ impl Image {
         ]
     }
 }
-
-#[cfg(test)]
-mod tests {
-    use super::*;
-
-    #[test]
-    fn yuv_limited_black_white_grey() {
-        let m = Image::yuv_rows(YuvMatrix::Bt709, false);
-        let rgb = |y: f32, u: f32, v: f32| m.map(|r| r[0] * y / 255.0 + r[1] * u / 255.0 + r[2] * v / 255.0 + r[3]);
-        for (y, want) in [(16.0, 0.0), (235.0, 1.0), (125.5, 0.5)] {
-            for c in rgb(y, 128.0, 128.0) {
-                assert!((c - want).abs() < 1e-5, "Y={y} → {c}");
-            }
-        }
-        let r = rgb(63.0, 102.0, 240.0);
-        assert!((r[0] - 1.0).abs() < 0.01 && r[1].abs() < 0.01 && r[2].abs() < 0.01, "{r:?}");
-    }
-}

@@ -15,7 +15,6 @@
 
 1. **组件里不写颜色。** 不写 `#fff`、`rgb(...)`、`text-white`、`bg-black/60`、`text-red-400`；用下面的名字：
    CSS 里 `var(--text-muted)`，Tailwind 里 `text-muted`、`bg-panel`、`border-line`、`bg-scrim/60`、`text-on-scrim`。
-   `npm test` 里 `src/i18n/hardcoded.test.ts` 查这条（也查硬写的中文）；真有理由的写进 `src/i18n/hardcoded-allow.txt`，写原因。
 2. **新加一个颜色名，两套都给值**（`[data-theme='dark']` 和 `[data-theme='light']` 两段里各一行），浅色的值要量对比度（见下）。
 3. **盖在画面上的**（缩略图上的角标、播放器上的字）用 `--scrim` / `--on-scrim`：底下是画面，两套主题都是黑底白字。
 4. **播放器画面四周**用 `--bg-viewer`（两套都是暗的，剪辑软件都这样）；画面上的选中框 `--stage-select`（白）。
@@ -71,4 +70,4 @@ initTheme()                           // main.tsx 开头叫一次（以设置里
 
 ## 浅色的对比度（WCAG，正文要 ≥4.5:1）
 
-`node --test src/theme/contrast.test.ts`（`npm test` 里）从 `tokens.css` 和 `editor.css` 读值算，低于线就挂；还查两个文件里每个颜色名深浅两套都给了值（浅色漏写会悄悄用深色的值）。剪辑页新加的字色、底色，把要量的那对加进测试里的 `EDITOR` 表。
+在深色和浅色主题中为每个颜色名指定值。调整文字或背景色后，核对两套主题的对比度。

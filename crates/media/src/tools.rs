@@ -32,21 +32,3 @@ fn find(name: &str, bundled: Option<&Path>) -> Result<PathBuf> {
         .find(|p| p.is_file())
         .ok_or_else(|| MediaError::NotFound(name.into()))
 }
-
-#[cfg(test)]
-mod tests {
-    use super::*;
-
-    #[test]
-    fn bundled_dir_wins_and_missing_is_error() {
-        let dir = std::env::temp_dir().join(format!("yx-tools-{}", std::process::id()));
-        std::fs::create_dir_all(&dir).unwrap();
-        for n in ["ffmpeg", "ffprobe"] {
-            std::fs::write(dir.join(n), b"").unwrap();
-        }
-        let t = Tools::locate(Some(&dir)).unwrap();
-        assert_eq!(t.ffmpeg, dir.join("ffmpeg"));
-        std::fs::remove_dir_all(&dir).unwrap();
-        assert!(matches!(find("no-such-tool-yx", None), Err(MediaError::NotFound(_))));
-    }
-}

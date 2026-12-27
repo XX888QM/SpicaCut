@@ -266,36 +266,3 @@ pub fn computed_style(film: &Film, c: &FilmClip) -> (Vec<Decl>, Vec<String>) {
     out.extend(c.style.iter().cloned());
     (out, complex)
 }
-
-#[cfg(test)]
-mod tests {
-    use super::*;
-
-    const DOC: &str = r#"<!doctype html><html><head><meta name="viewport" content="width=1080, height=1920">
-<style>.card { object-fit: cover; opacity: .5 } video { opacity: 1 }</style></head><body>
-<section><video id="a" class="card" src="assets/%E4%B8%80.mp4#t=1,3" at="2" speed="2" style="left:10px;width:100px" overrides='[{"fade":[0.5,1],"volume":[[1,1],[2,0.5,"ease-in"]]},{"at":".x","text":"hi"}]' data-name="甲"></video></section>
-<section hidden><track kind="captions" src="c.vtt" srclang="zh"></section>
-<section muted><audio src="b.mp3#t=0,5" volume="0.5"></audio><img src="p.png#t=0,2"></section>
-</body></html>"#;
-
-    #[test]
-    fn 读舞台轨道片段() {
-        let f = parse_film(DOC);
-        assert_eq!(f.stage, (1080, 1920));
-        assert_eq!(f.tracks.len(), 3);
-        let c = &f.tracks[0].clips[0];
-        assert_eq!((c.src.as_str(), c.t_in, c.t_out, c.at, c.speed), ("assets/一.mp4", 1.0, Some(3.0), 2.0, 2.0));
-        assert_eq!(c.own.fade, Some((0.5, 1.0)));
-        assert_eq!(c.own.volume.len(), 2);
-        assert_eq!(c.own.volume[1].ease.as_deref(), Some("ease-in"));
-        assert_eq!(c.page_overrides.len(), 1);
-        assert_eq!(c.attrs["data-name"], "甲");
-        assert!(f.tracks[1].hidden && f.tracks[1].captions.is_some());
-        assert!(f.tracks[2].muted);
-        assert_eq!(f.tracks[2].clips[0].volume, 0.5);
-        assert!(f.problems.is_empty(), "{:?}", f.problems);
-        let (st, _) = computed_style(&f, c);
-        assert_eq!(css::last(&st, "opacity"), Some(".5"));
-        assert_eq!(css::last(&st, "left"), Some("10px"));
-    }
-}

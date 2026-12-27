@@ -1,6 +1,6 @@
 import React from 'react';
 import { Check, FilePlus2, History, House, Loader2, Redo2, Search, Settings, SlidersHorizontal, Sparkles, Undo2, Upload } from 'lucide-react';
-import { call, on, toError, usingMock, type RunningJob } from '../api';
+import { call, on, toError, type RunningJob } from '../api';
 import { useApp } from '../App';
 import { Properties, useEd, useStore } from '../editor';
 import { hint } from '../editor/timeline/keymap';
@@ -72,7 +72,7 @@ export function TopBar({ id, name, temporary, onRename, chatOpen, onChat, onExpo
       <div className="flex shrink-0 items-center gap-0.5">
         <IconBtn icon={Undo2} label={shortcut('undo')} disabled={!store.canUndo} onClick={() => void store.undo()} />
         <IconBtn icon={Redo2} label={shortcut('redo')} disabled={!store.canRedo} onClick={() => void store.redo()} />
-        {usingMock ? null : <IconBtn icon={History} label={t('shell.top.history')} active={history} onClick={() => setHistory(true)} />}
+        <IconBtn icon={History} label={t('shell.top.history')} active={history} onClick={() => setHistory(true)} />
         <span className="mx-1.5 h-4 w-px bg-line-strong" aria-hidden />
         {workspace}
         <IconBtn icon={Sparkles} label={chatOpen ? t('shell.top.chatHide') : t('shell.top.chatShow')} active={chatOpen} onClick={onChat} />
@@ -110,7 +110,6 @@ function OtherJob({ id }: { id: string }) {
   const [pct, setPct] = React.useState<number | null>(null);
   const [stopping, setStopping] = React.useState(false);
   React.useEffect(() => {
-    if (usingMock) return;
     let live = true;
     const ask = () => call('feature_running', { id }).then((j) => {
       if (!live) return;

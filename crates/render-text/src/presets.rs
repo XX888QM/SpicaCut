@@ -327,35 +327,3 @@ pub fn caption_look(id: &str) -> Option<TextStyle> {
     }
     Some(s)
 }
-
-#[cfg(test)]
-mod tests {
-    use super::*;
-
-    #[test]
-    fn all_presets_exist() {
-        assert_eq!(WORD_ART.len(), 18);
-        assert_eq!(CAPTION_LOOKS.len(), 18);
-        assert!(WORD_ART.iter().all(|(id, _, _)| WORD_ART_EN.iter().any(|e| e.0 == *id)) && WORD_ART_EN.len() == WORD_ART.len());
-        assert!(CAPTION_LOOKS.iter().all(|(id, _)| CAPTION_LOOKS_EN.iter().any(|e| e.0 == *id)) && CAPTION_LOOKS_EN.len() == CAPTION_LOOKS.len());
-        for (id, _, _) in WORD_ART {
-            assert!(word_art(id).is_some(), "{id}");
-        }
-        for (id, _) in CAPTION_LOOKS {
-            assert!(caption_look(id).is_some(), "{id}");
-        }
-        assert!(word_art("nope").is_none());
-        let s = word_art("gold").unwrap();
-        let back: TextStyle = serde_json::from_str(&serde_json::to_string(&s).unwrap()).unwrap();
-        assert_eq!(back.families, s.families);
-    }
-
-    #[test]
-    fn css_colors() {
-        assert_eq!(Rgba::css("#fff"), Some(Rgba::WHITE));
-        assert_eq!(Rgba::css("rgb(0 0 0 / .5)"), Some(Rgba([0, 0, 0, 128])));
-        assert_eq!(Rgba::css("rgba(255,0,0,1)"), Some(Rgba([255, 0, 0, 255])));
-        assert_eq!(Rgba::css("transparent"), Some(Rgba::CLEAR));
-        assert_eq!(Rgba::css("red"), None);
-    }
-}

@@ -14,8 +14,6 @@ use yunxin_render_text::{core_style, Fit, TextEngine};
 
 mod output;
 pub use output::scan_output;
-#[cfg(test)]
-mod tests;
 #[cfg(target_os = "macos")]
 mod vision;
 

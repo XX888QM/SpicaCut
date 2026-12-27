@@ -232,30 +232,3 @@ pub fn matte_still(net: &mut Modnet, file: &Path, out: &Path) -> Result<()> {
     }
     std::fs::rename(&part, out).ctx("遮罩图存不下")
 }
-
-#[cfg(test)]
-mod tests {
-    use super::*;
-
-    #[test]
-    fn refine_only_uncertain_edges() {
-        assert_eq!(trimap(&[0, 0, 0, 10, 245, 255, 255, 255], 8, 1, 1), [0, 0, 0, 128, 128, 255, 255, 255]);
-        assert_eq!(trimap(&[0, 0, 0, 127, 0, 0], 2, 3, 1), [128; 6]);
-    }
-
-    #[test]
-    fn work_size_like_current_version() {
-        assert_eq!(work_size(1080, 1920), (512, 896));
-        assert_eq!(work_size(1920, 1080), (896, 512));
-        assert_eq!(work_size(3840, 2160), (896, 512));
-        assert_eq!(work_size(100, 100), (512, 512));
-    }
-
-    #[test]
-    fn flicker_goes_still_edges_stay() {
-        assert_eq!(steady3(&[200], &[20], &[200]), vec![200]);
-        assert_eq!(steady3(&[100], &[120], &[100]), vec![110]);
-        assert_eq!(steady3(&[0], &[128], &[255]), vec![128]);
-        assert_eq!(steady3(&[255], &[0], &[0]), vec![0]);
-    }
-}

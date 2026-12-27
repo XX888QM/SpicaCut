@@ -3,7 +3,7 @@ import { getCurrentWebview } from '@tauri-apps/api/webview';
 import { call, inTauri, on, type ProjectInfo } from '../api';
 import { useApp } from '../App';
 import { ChatPanel } from '../chat/ChatPanel';
-import { EditorProvider, Player, Properties, Timeline, dropHitAt, dropMedia, dropTimeAt, useEd, useStore, type ClipRef, type EditorAction } from '../editor';
+import { EditorProvider, Player, Properties, Timeline, dropHitAt, dropMedia, dropTimeAt, tauriBackend, useEd, useStore, type ClipRef, type EditorAction } from '../editor';
 import type { LayoutKind } from '../editor/player/ViewerHeader';
 import { editorTakesDrop } from '../editor/drop';
 import { findClip } from '../editor/geom';
@@ -15,7 +15,6 @@ import { StudioBridge } from '../studio/Studio';
 import { fitWorkspace, readWorkspace, saveWorkspace, type Workspace } from '../theme/workspace';
 import { dropScale } from './interfaceZoom';
 import { syncDraftTabs, useDraftStage } from './DraftTabs';
-import { editorBackend } from './backend';
 import { ExportDialog } from './ExportDialog';
 import { isTextSource, mediaReveal, pinnedClip } from './panelState';
 import { TopBar } from './TopBar';
@@ -87,7 +86,7 @@ export function EditorPage({ draftId, params }: { draftId: string; params: URLSe
     return () => { imported(); edited(); };
   }, [draftId, info?.temporary]);
   React.useEffect(() => { if (info) document.title = `${info.name} - ${appName}`; }, [info?.name, appName]); // eslint-disable-line react-hooks/exhaustive-deps
-  const backend = React.useMemo(() => (info ? editorBackend(draftId, info.dir) : null), [draftId, info?.dir]); // eslint-disable-line react-hooks/exhaustive-deps
+  const backend = React.useMemo(() => (info ? tauriBackend(draftId, info.dir) : null), [draftId, info?.dir]); // eslint-disable-line react-hooks/exhaustive-deps
 
   if (missing) return (
     <div className="grid h-full place-items-center bg-app text-muted">

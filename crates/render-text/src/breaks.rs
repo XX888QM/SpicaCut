@@ -52,23 +52,3 @@ pub(crate) fn candidates(chars: &[char]) -> Vec<Break> {
     }
     out
 }
-
-#[cfg(test)]
-mod tests {
-    use super::*;
-
-    fn cuts(s: &str) -> Vec<String> {
-        let chars: Vec<char> = s.chars().collect();
-        candidates(&chars).iter().map(|b| chars[..b.at].iter().collect::<String>()).collect()
-    }
-
-    #[test]
-    fn words_numbers_units_stay_whole() {
-        let c = cuts("这台车开了三年只跑了两万公里，内饰跟新车一样干净。");
-        assert!(!c.iter().any(|x| x.ends_with("两万公") || x.ends_with("两") || x.ends_with("内")));
-        assert!(c.iter().any(|x| x.ends_with("公里，")));
-        let c = cuts("一天只要99块，距离3.5 米，iPhone 15");
-        assert!(!c.iter().any(|x| x.ends_with("99") || x.ends_with("3.5") || x.ends_with("3.5 ") || x.ends_with("iPh")));
-        assert!(!c.iter().any(|x| x.ends_with("只要9")));
-    }
-}

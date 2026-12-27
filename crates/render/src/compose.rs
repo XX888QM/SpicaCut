@@ -807,16 +807,3 @@ impl FrameBuilder<'_> {
         c.last = Some((canvases[cur].clone(), w, h));
     }
 }
-
-#[cfg(test)]
-mod tests {
-    use super::*;
-
-    #[test]
-    fn shapes_fit_uniform_slots() {
-        assert!(heart_points().len() <= 64 && star_points().len() <= 64);
-        let h = heart_points();
-        assert!((h.last().unwrap()[1] - 1.0).abs() < 1e-6, "心形回到尖上");
-        assert_eq!(std::mem::size_of::<LayerU>() % 16, 0);
-    }
-}

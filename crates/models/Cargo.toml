@@ -24,7 +24,3 @@ bzip2 = "0.5"
 zip = { version = "2", default-features = false, features = ["deflate"] }
 thiserror = "2"
 fs4 = "0.13"
-
-[dev-dependencies]
-tokio = { version = "1", features = ["net", "rt-multi-thread", "macros", "io-util", "time"] }
-tempfile = "3"

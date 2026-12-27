@@ -7872,7 +7872,6 @@ name = "yunxin-jianji-rs"
 version = "0.6.12"
 dependencies = [
  "base64 0.22.1",
- "cc",
  "chrono",
  "cpal",
  "fontdb",

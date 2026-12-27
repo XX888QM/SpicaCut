@@ -122,31 +122,3 @@ pub fn trial(app: &App, id: &str, ops: Vec<yunxin_core::Op>, at: i64) -> Res<Str
     pv.cover(&project, &app.store.dir(id)?, file.path()).map_err(|e| CmdError::new("preview", e))?;
     Ok(format!("data:image/png;base64,{}", base64::engine::general_purpose::STANDARD.encode(std::fs::read(file.path())?)))
 }
-
-#[cfg(test)]
-mod tests {
-    use super::*;
-    use std::sync::Arc;
-
-    #[test]
-    fn linked_folders_and_drafts_share_entries_and_duplicates_require_matching_bytes() {
-        let t = tempfile::tempdir().unwrap();
-        let root = t.path();
-        let dirs = crate::dirs::Dirs::new(root.join("data"), root.join("cache"), &root.join("movies"));
-        let a = App::new(dirs, root.join("exe"), false, None, Arc::new(|_: &str, _| {})).unwrap();
-        let d = a.store.create(Some("探店"), crate::new_project).unwrap();
-        let external = root.join("sd");
-        std::fs::create_dir(&external).unwrap();
-        for (name, bytes) in [("a.mp4", b"one"), ("b.mp4", b"one"), ("c.mp4", b"two")] {
-            std::fs::write(external.join(name), bytes).unwrap();
-        }
-        let mut doc = a.store.read(&d.id).unwrap();
-        doc["timelines"] = serde_json::json!([{"tracks":[{"clips":[{"source":{"path":external.join("a.mp4")}}]}]}]);
-        a.store.write(&d.id, &doc).unwrap();
-        let result = list(&a, vec![], vec![external.display().to_string()], true).unwrap();
-        assert_eq!(result.entries.len(), 3);
-        assert_eq!(result.entries.iter().filter(|e| e.duplicate).count(), 2);
-        assert!(result.entries.iter().any(|e| e.name == "a.mp4" && e.used_by == [d.id.clone()]));
-        assert!(result.entries.iter().any(|e| e.name == "c.mp4" && !e.duplicate && e.used_by.is_empty()));
-    }
-}

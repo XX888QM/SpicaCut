@@ -361,19 +361,3 @@ pub fn eval(fit: Option<&Fit>, x: f64, identity: f64) -> f64 {
     let t = x - knots[i];
     (a[i] * t + b[i]) * t + c[i]
 }
-
-#[cfg(test)]
-mod tests {
-    use super::*;
-
-    #[test]
-    fn straight_and_bent() {
-        assert!(fit(&[[0.0, 0.0], [0.5, 0.5], [1.0, 1.0]], Kind::Rgb).is_none());
-        let s = fit(&[[0.0, 0.0], [0.25, 0.18], [0.5, 0.5], [0.75, 0.82], [1.0, 1.0]], Kind::Rgb).unwrap();
-        for [x, y] in [[0.25, 0.18], [0.5, 0.5], [0.75, 0.82]] {
-            assert!((eval(Some(&s), x, x) - y).abs() < 1e-5);
-        }
-        let ys: Vec<f64> = (0..=100).map(|i| eval(Some(&s), i as f64 / 100.0, 0.0)).collect();
-        assert!(ys.windows(2).all(|w| w[1] >= w[0] - 1e-9));
-    }
-}

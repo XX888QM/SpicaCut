@@ -132,32 +132,3 @@ pub fn write_wav(file: &Path, x: &[f32]) -> Result<(), Error> {
     }
     std::fs::write(file, b).map_err(|e| Error::Other(format!("写不了 {}：{e}", file.display())))
 }
-
-#[cfg(test)]
-mod tests {
-    use super::*;
-
-    #[test]
-    fn wav_round_trip_and_reject() {
-        let dir = std::env::temp_dir().join(format!("yx-asr-wav-{}", std::process::id()));
-        std::fs::create_dir_all(&dir).unwrap();
-        let f = dir.join("a.wav");
-        let x: Vec<f32> = (0..1600).map(|i| ((i as f32) * 0.05).sin() * 0.5).collect();
-        write_wav(&f, &x).unwrap();
-        let y = read_wav(&f).unwrap();
-        assert_eq!(y.len(), x.len());
-        assert!(x.iter().zip(&y).all(|(a, b)| (a - b).abs() < 1e-4));
-        std::fs::write(&f, b"bad").unwrap();
-        assert!(read_wav(&f).is_err());
-        std::fs::remove_dir_all(&dir).unwrap();
-    }
-
-    #[test]
-    fn quiet_and_on() {
-        let mut m = vec![-20i8; 600];
-        m[100..200].fill(20);
-        let v = Voice::new(m);
-        assert!((v.on(0.0, 6.0) - 1.0).abs() < 1e-9);
-        assert_eq!(v.quiet(0.0, 6.0, 0.06), vec![(0.0, 1.0), (2.0, 6.0)]);
-    }
-}

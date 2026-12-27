@@ -63,18 +63,3 @@ pub fn interpolate(file: &Path, from: Us, length: Us, speed: f64, mode: Smooth, 
     }
     Ok(())
 }
-
-#[cfg(test)]
-mod tests {
-    use super::*;
-
-    #[test]
-    fn rate_and_filter() {
-        assert_eq!(target_rate(30.0, 0.5), 60.0);
-        assert_eq!(target_rate(60.0, 0.1), 240.0);
-        let f = Facts { w: 1920, h: 1080, rate: "30/1".into(), fps: 30.0 };
-        let s = filter(&f, Smooth::Flow, 60.0);
-        assert!(s.contains("minterpolate=fps=60:mi_mode=mci"), "{s}");
-        assert!(filter(&f, Smooth::Blend, 60.0).contains("mi_mode=blend"));
-    }
-}

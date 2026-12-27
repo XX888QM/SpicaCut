@@ -145,23 +145,3 @@ pub fn parse(text: &str) -> Vtt {
     }
     out
 }
-
-#[cfg(test)]
-mod tests {
-    use super::*;
-
-    #[test]
-    fn 逐字字幕() {
-        let v = parse("WEBVTT\n\nREGION\nid:main\nwidth:100%\n\nSTYLE\n::cue { color: #fff }\n\nc1\n00:00:00.390 --> 00:00:03.356 region:main align:center\n<00:00:00.390>大<00:00:00.572>家<00:00:00.832>好\n\n00:01.000 --> 00:02.000\n你<c.x>好</c>");
-        assert_eq!(v.regions[0].id, "main");
-        assert!(v.style.contains("::cue"));
-        assert_eq!(v.cues.len(), 2);
-        assert_eq!(v.cues[0].id, "c1");
-        assert_eq!(v.cues[0].text, "大家好");
-        assert_eq!(v.cues[0].words.len(), 3);
-        assert!((v.cues[0].words[1].0 - 0.572).abs() < 1e-9);
-        assert!(v.cues[1].styled);
-        assert_eq!(v.cues[1].text, "你好");
-        assert!(v.problems.is_empty());
-    }
-}

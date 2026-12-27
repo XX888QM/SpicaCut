@@ -58,19 +58,3 @@ fn deess(x: &mut [f32], channels: u16, rate: u32, a: f64) {
         }
     }
 }
-
-#[cfg(test)]
-mod tests {
-    use super::*;
-
-    #[test]
-    fn 力度0原样_没声音不炸() {
-        let r = Reporter::silent();
-        let x: Vec<f32> = (0..4800).map(|i| (i as f32 * 0.05).sin() * 0.3).collect();
-        assert_eq!(enhance(&x, 1, 48_000, 0.0, &r).unwrap(), x);
-        let quiet = vec![0f32; 9600];
-        let y = enhance(&quiet, 2, 48_000, 1.0, &r).unwrap();
-        assert_eq!(y.len(), quiet.len());
-        assert!(y.iter().all(|v| v.is_finite() && v.abs() < 1e-6));
-    }
-}

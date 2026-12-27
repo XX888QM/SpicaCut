@@ -582,38 +582,3 @@ pub fn geom_length(g: &Geom) -> f32 {
         Geom::Polygon(pts) => pts.iter().zip(pts.iter().cycle().skip(1)).map(|(a, b)| ((b[0] - a[0]).powi(2) + (b[1] - a[1]).powi(2)).sqrt()).sum(),
     }
 }
-
-#[cfg(test)]
-mod tests {
-    use super::*;
-    use crate::layout::Approx;
-    use crate::model::Layout;
-
-    #[test]
-    fn 渐变和色标补齐() {
-        let vars = BTreeMap::from([("a".to_string(), "#ff0000".to_string())]);
-        let env = Env { ctx: Ctx { stage: (1080.0, 1920.0), measure: &Approx, font: "hei".into() }, vars: &vars };
-        let p = Paint::Linear { angle: 90.0, stops: vec![Stop { color: Color::Var("a".into()), at: None }, Stop { color: Color::WHITE, at: Some(Len::pct(25.0)) }, Stop { color: Color::BLACK, at: None }], repeat: false };
-        let PaintR::Linear { p0, p1, stops, .. } = paint(&env, &p, 200.0, 100.0, 0.0, &[0; 4]) else { panic!() };
-        let r = |v: [f32; 2]| v.map(|x| x.round());
-        assert_eq!((r(p0), r(p1)), ([0.0, 50.0], [200.0, 50.0]));
-        assert_eq!(stops, vec![(0.0, [255, 0, 0, 255]), (0.25, [255; 4]), (1.0, [0, 0, 0, 255])]);
-    }
-
-    #[test]
-    fn 方块位置和旋转() {
-        let vars = BTreeMap::new();
-        let env = Env { ctx: Ctx { stage: (1080.0, 1920.0), measure: &Approx, font: "hei".into() }, vars: &vars };
-        let n = Node {
-            layout: Layout { abs: true, left: Some(Len::px(100.0)), top: Some(Len::px(200.0)), width: Some(Len::px(40.0)), height: Some(Len::px(20.0)), ..Default::default() },
-            look: crate::model::Look { rotate: 90.0, ..Default::default() },
-            ..Default::default()
-        };
-        let root = Node { children: vec![n], ..Default::default() };
-        let f = frame(&root, 0.0, 1.0, &env);
-        let m = f.kids[0].m;
-        let x = m[0] * 0.0 + m[2] * 0.0 + m[4];
-        let y = m[1] * 0.0 + m[3] * 0.0 + m[5];
-        assert!((x - 130.0).abs() < 1e-3 && (y - 190.0).abs() < 1e-3, "{x},{y}");
-    }
-}

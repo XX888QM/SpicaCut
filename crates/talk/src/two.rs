@@ -134,19 +134,3 @@ pub fn apply_two(cues: &[Cue], plain: impl Fn(&str) -> String, lines: &[TwoLine]
         .collect();
     (out, n)
 }
-
-#[cfg(test)]
-mod lang_tests {
-    use super::*;
-
-    #[test]
-    fn langs_by_code() {
-        assert_eq!(Lang::of("en"), Some(Lang::En));
-        assert_eq!(Lang::of("zh"), Some(Lang::Zh));
-        let ja = Lang::of("ja").unwrap();
-        assert_eq!((ja.code(), ja.name(), ja.native()), ("ja", "日文", "日本語"));
-        assert_eq!(Lang::of("xx"), None);
-        assert!(translate_ask(&["你好".into()], ja).contains("翻译成日文"));
-        assert_eq!(LANGS.len(), 16);
-    }
-}

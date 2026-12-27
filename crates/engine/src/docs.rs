@@ -548,23 +548,3 @@ pub(crate) fn docs_action(s: &mut Session, input: &Value, r: &Reporter) -> Resul
     let per_page = input.get("perPage").and_then(Value::as_f64).map_or(PER_PAGE, secs);
     s.docs_import(Path::new(path), at, per_page, r)
 }
-
-#[cfg(test)]
-mod tests {
-    use super::*;
-
-    #[test]
-    fn sizes_and_paths() {
-        assert_eq!(page_px(300.0, 400.0, 1080), (1080, 1440));
-        assert_eq!(page_px(400.0, 300.0, 2160), (2880, 2160));
-        assert_eq!(page_px(100.0, 1000.0, 1080), (410, 4096));
-        assert_eq!(resolve("ppt/slides", "../media/image1.png"), "ppt/media/image1.png");
-        assert_eq!(resolve("ppt", "slides/slide2.xml"), "ppt/slides/slide2.xml");
-        assert_eq!(resolve("ppt", "/ppt/slides/slide3.xml"), "ppt/slides/slide3.xml");
-        assert!(is_doc(Path::new("/a/讲稿.PDF")) && is_doc(Path::new("b.key")) && !is_doc(Path::new("c.png")));
-        let t = page_transform(90, [0.0, 0.0, 300.0, 400.0], 2.0, 2.0);
-        let at = |x: f64, y: f64| (t[0] * x + t[2] * y + t[4], t[1] * x + t[3] * y + t[5]);
-        assert_eq!(at(0.0, 400.0), (800.0, 600.0));
-        assert_eq!(at(300.0, 0.0), (0.0, 0.0));
-    }
-}

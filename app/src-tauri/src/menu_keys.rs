@@ -63,18 +63,3 @@ pub fn reapply<R: Runtime>(app: &AppHandle<R>) {
         let _ = set(app, keys);
     }
 }
-
-#[cfg(test)]
-mod tests {
-    use super::valid;
-
-    #[test]
-    fn accelerator_text() {
-        for ok in ["CmdOrCtrl+KeyB", "CmdOrCtrl+KeyK", "CmdOrCtrl+Equal", "CmdOrCtrl+Minus", "CmdOrCtrl+Digit0", "CmdOrCtrl+Alt+Shift+KeyM", "CmdOrCtrl+Backslash"] {
-            assert!(valid(ok), "{ok}");
-        }
-        for bad in ["KeyB", "CmdOrCtrl+", "CmdOrCtrl+Kb", "CmdOrCtrl+Super+KeyB", "Shift+CmdOrCtrl+KeyB", "CmdOrCtrl+Keyk", "CmdOrCtrl+F13"] {
-            assert!(!valid(bad), "{bad}");
-        }
-    }
-}

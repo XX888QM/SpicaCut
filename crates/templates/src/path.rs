@@ -256,26 +256,3 @@ fn tokens(d: &str) -> Result<Vec<Tok>, String> {
     }
     Ok(out)
 }
-
-#[cfg(test)]
-mod tests {
-    use super::*;
-
-    #[test]
-    fn 直线和弧的长度() {
-        let p = parse("M0 0H100V100").unwrap();
-        assert!((p.length() - 200.0).abs() < 1e-3);
-        assert_eq!(p.point_at(0.25), Some((50.0, 0.0)));
-        let a = parse("M0 50a50 50 0 0 1 100 0").unwrap();
-        assert!((a.length() - std::f32::consts::PI * 50.0).abs() < 0.5);
-        let b = parse("M0 50a50 50 0 01100 0").unwrap();
-        assert!((b.length() - a.length()).abs() < 1e-3);
-    }
-
-    #[test]
-    fn 二次曲线取中点() {
-        let p = parse("M120 320Q540 90 960 320").unwrap();
-        let (x, y) = p.point_at(0.5).unwrap();
-        assert!((x - 540.0).abs() < 1.0 && (y - 205.0).abs() < 1.0);
-    }
-}

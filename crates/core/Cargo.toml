@@ -17,6 +17,3 @@ serde_json = { version = "1", features = ["float_roundtrip", "unbounded_depth"] 
 
 [profile.dev]
 debug = 0
-
-[profile.test]
-debug = 0

@@ -31,32 +31,8 @@ yunxin-templates = { path = "../templates", optional = true }
 # 镜头页文件名里的 6 位指纹（sha1）：对得上才是一键做出来的原样
 sha1_smol = { version = "1", optional = true }
 
-[dev-dependencies]
 # tests/manifest.rs：迁移写的模板片段，模板模块认不认得；tests/make.rs：迁移出来的模板片段在合成器里真画一帧
-yunxin-templates = { path = "../templates", features = ["gpu"] }
-yunxin-render = { path = "../render" }
-yunxin-render-text = { path = "../render-text" }
-
 [profile.dev]
 debug = 0
 
-[profile.test]
-debug = 0
-
 # 测试里画模板帧：模板的静态图形用 resvg 烤，调试版不开优化太慢（跟 templates、engine 一样；不能用 package."*"）
-[profile.dev.package.resvg]
-opt-level = 2
-[profile.dev.package.usvg]
-opt-level = 2
-[profile.dev.package.tiny-skia]
-opt-level = 2
-[profile.dev.package.tiny-skia-path]
-opt-level = 2
-[profile.dev.package.zune-jpeg]
-opt-level = 2
-[profile.dev.package.png]
-opt-level = 2
-[profile.dev.package.fdeflate]
-opt-level = 2
-[profile.dev.package.ttf-parser]
-opt-level = 2

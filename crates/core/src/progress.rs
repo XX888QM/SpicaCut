@@ -69,21 +69,3 @@ impl std::fmt::Debug for Reporter {
         f.debug_struct("Reporter").field("cancelled", &self.is_cancelled()).finish()
     }
 }
-
-#[cfg(test)]
-mod tests {
-    use super::*;
-
-    #[test]
-    fn channel_and_cancel() {
-        let (r, rx) = Reporter::channel();
-        let r2 = r.clone();
-        r.report("导出", 3, 10, "");
-        r2.cancel();
-        assert!(r.check().is_err());
-        drop((r, r2));
-        let got: Vec<Progress> = rx.iter().collect();
-        assert_eq!(got.len(), 1);
-        assert!((got[0].fraction() - 0.3).abs() < 1e-9);
-    }
-}

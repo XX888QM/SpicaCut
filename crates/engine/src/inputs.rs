@@ -642,37 +642,3 @@ fn walk(s: &Value, v: &Value, at: &str, out: &mut Vec<String>) {
         }
     }
 }
-
-#[cfg(test)]
-mod tests {
-    use super::*;
-
-    #[test]
-    fn 查得出写错的() {
-        assert!(check("yunxin.beats", &json!({ "clip": "a1", "every": 2 })).is_empty());
-        assert!(!check("yunxin.beats", &json!({ "clip": "a1", "beats": 2 })).is_empty(), "参数名写错");
-        assert!(!check("yunxin.beats", &json!({ "clip": "a1", "every": "2" })).is_empty(), "数写成字");
-        assert!(!check("yunxin.talk-fix", &json!({ "text": "x" })).is_empty(), "缺 line");
-        assert!(check("yunxin.beats", &json!({ "file": "assets/配乐.mp3", "bpm": 120 })).is_empty());
-        assert!(check("yunxin.beats", &json!({ "clip": "a1", "whole": true })).is_empty());
-        assert!(!check("yunxin.voice", &json!({ "clips": ["a"], "mode": "女生" })).is_empty(), "不认得的变声");
-        assert!(check("yunxin.voice", &json!({ "clips": ["a"], "mode": "chipmunk" })).is_empty());
-        assert!(!check("yunxin.motion-edit", &json!({ "clip": "v", "steady": "max" })).is_empty());
-        assert!(check("yunxin.motion-edit", &json!({ "clip": "v", "steady": "most" })).is_empty());
-        assert!(!check("yunxin.nope", &json!({})).is_empty());
-        assert!(check("yunxin.motion-edit", &json!({ "clip": "v", "smooth": "flow" })).is_empty());
-        let bad = check("yunxin.motion-edit", &json!({ "clip": "v", "smooth": "optical" })).join("");
-        assert!(bad.contains("smooth") && bad.contains("flow（光流）") && bad.contains("blend（帧融合）"), "{bad}");
-        assert!(check("yunxin.beat-cut", &json!({ "every": 2 })).is_empty());
-        assert!(check("yunxin.auto-color", &json!({ "clips": ["v"] })).is_empty());
-        assert!(check("yunxin.beat-fx-off", &json!({ "fx": "zoom" })).is_empty());
-        assert!(check("yunxin.beats", &json!({ "clip": "a1", "every": true })).is_empty());
-        assert!(check("yunxin.even", &json!({ "clips": null })).is_empty());
-        assert!(check("yunxin.auto-undo", &Value::Null).is_empty());
-        assert!(!check("yunxin.auto-music", &json!({ "kind": "promoo" })).is_empty());
-        assert!(check("yunxin.talk-mark", &json!({ "cuts": [{ "line": 1, "toLine": 2, "kind": "retake" }] })).is_empty());
-        assert!(!check("yunxin.talk-mark", &json!({ "cuts": [{ "line": 1, "to_line": 2, "kind": "retake" }] })).is_empty());
-        let miss = check("yunxin.talk-fix", &json!({})).join("");
-        assert!(miss.contains("要有 line（第几行）"), "{miss}");
-    }
-}

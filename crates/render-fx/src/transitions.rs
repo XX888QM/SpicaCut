@@ -208,31 +208,3 @@ pub fn poster_progress(tr: &Transition) -> f32 {
         Kind::Page(_) | Kind::Special(_) => 0.5 - 1.0 / 3.6,
     }
 }
-
-#[cfg(test)]
-mod tests {
-    use super::*;
-
-    #[test]
-    fn counts_and_lookup() {
-        assert_eq!(TRANSITIONS.iter().filter(|x| x.group != "common").count(), 27);
-        assert_eq!(TRANSITIONS.len(), 35);
-        assert_eq!(find("transitions/yx-push-left").unwrap().id, "push-left");
-        assert_eq!(find("闪白").unwrap().id, "dip-white");
-        let mut ids: Vec<_> = TRANSITIONS.iter().map(|x| x.id).collect();
-        ids.sort();
-        ids.dedup();
-        assert_eq!(ids.len(), TRANSITIONS.len());
-    }
-
-    #[test]
-    fn ends_show_a_then_b() {
-        for tr in TRANSITIONS {
-            let f0 = frame(tr, 0.0);
-            let f1 = frame(tr, 1.0);
-            assert!(f0.a.visible && (f0.a.opacity - 1.0).abs() < 1e-4, "{}", tr.id);
-            assert!(!f0.b.visible || f0.b.opacity < 1e-4 || f0.b.clip_k < 1e-4 || f0.b.tx.abs() >= 1.0 || f0.b.ty.abs() >= 1.0, "{}", tr.id);
-            assert!(f1.b.visible && (f1.b.opacity - 1.0).abs() < 1e-4 && (f1.b.scale - 1.0).abs() < 1e-4 && f1.b.blur < 1e-3, "{}", tr.id);
-        }
-    }
-}

@@ -14,12 +14,7 @@ resolver = "3"
 [lib]
 name = "yunxin_app"
 
-[features]
-# 只给自动测试（A20 的 e2e）用：加 `debug_snapshot` 命令，把整个窗口（含网页底下的播放器图层）存成 PNG。正式包不开。
-shots = ["dep:cc"]
-
 [build-dependencies]
-cc = { version = "1", optional = true }
 tauri-build = { version = "2", features = [] }
 
 [dependencies]
@@ -67,9 +62,6 @@ fs4 = "0.13"
 tempfile = "3"
 
 [profile.dev]
-debug = 0
-
-[profile.test]
 debug = 0
 
 [profile.release]

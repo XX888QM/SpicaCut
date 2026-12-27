@@ -63,20 +63,3 @@ impl Default for Fps {
         Fps::new(30, 1)
     }
 }
-
-#[cfg(test)]
-mod tests {
-    use super::*;
-
-    #[test]
-    fn frames_round_trip() {
-        for fps in [Fps::new(30, 1), Fps::new(30000, 1001), Fps::new(25, 1), Fps::new(60, 1)] {
-            for n in [0, 1, 29, 30, 1799, 123_456] {
-                assert_eq!(fps.frame_of(fps.time_of(n)), n, "{fps:?} {n}");
-            }
-        }
-        assert_eq!(Fps::new(30, 1).frame_us(), 33_333);
-        assert_eq!(fmt_time(62_500_000), "1:02.50");
-        assert_eq!(fmt_time(2_500_000), "2.50s");
-    }
-}

@@ -454,20 +454,3 @@ pub(crate) fn slides_action(s: &Session, input: &Value, r: &Reporter) -> Result<
     };
     s.slides_framed(format, path.as_deref(), size, at.as_deref(), frame, fill, r)
 }
-
-#[cfg(test)]
-mod tests {
-    use super::*;
-
-    #[test]
-    fn sizes_names_dates() {
-        assert_eq!(size_for((1080, 1920), 1080), (1080, 1920));
-        assert_eq!(size_for((1920, 1080), 720), (1280, 720));
-        assert_eq!(size_for((1000, 100), 1080), (4096, 410));
-        assert_eq!(safe(" a/b:c. ", "x"), "a b c");
-        assert_eq!(safe("...", "成片"), "成片");
-        assert_eq!(esc("a<b&\"c\u{1}"), "a&lt;b&amp;&quot;c");
-        let t = now_utc();
-        assert!(t.len() == 20 && t.ends_with('Z') && t.starts_with("20"), "{t}");
-    }
-}

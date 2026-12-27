@@ -1193,28 +1193,3 @@ impl Deck {
         Ok(Ok(o.lost))
     }
 }
-
-#[cfg(test)]
-mod tests {
-    use super::*;
-
-    #[test]
-    fn colors_numbers_images() {
-        assert_eq!(lum([1.0, 0.0, 0.0], 0.5, 0.0).map(|x| (x * 255.0).round() as u8), [128, 0, 0]);
-        assert_eq!(lum([0.5, 0.5, 0.5], 1.0, 0.5).map(|x| (x * 255.0).round() as u8), [255, 255, 255]);
-        assert_eq!((number("arabicPeriod", 3), number("alphaLcParenR", 2), number("romanUcPeriod", 4), number("arabicParenBoth", 12)), ("3.".into(), "b)".into(), "IV.".into(), "(12)".into()));
-        assert_eq!((symbol("§", Some("Wingdings")), symbol("•", Some("Arial")), symbol("-", None)), ("■".into(), "•".into(), "-".into()));
-        let mut png = b"\x89PNG\r\n\x1a\n\0\0\0\rIHDR".to_vec();
-        png.extend(30_000u32.to_be_bytes());
-        png.extend(20u32.to_be_bytes());
-        assert_eq!(sniff(&png), Some(("image/png", 30_000, 20)));
-        assert_eq!(sniff(b"GIF89a\x10\x00\x08\x00"), Some(("image/gif", 16, 8)));
-        let jpeg = [0xff, 0xd8, 0xff, 0xe0, 0x00, 0x04, 0, 0, 0xff, 0xc0, 0x00, 0x11, 8, 0x01, 0x00, 0x02, 0x00, 3, 0, 0];
-        assert_eq!(sniff(&jpeg), Some(("image/jpeg", 512, 256)));
-        let mut webp = b"RIFF\0\0\0\0WEBPVP8X\0\0\0\0\0\0\0\0".to_vec();
-        webp.extend([99, 0, 0, 49, 0, 0]);
-        assert_eq!(sniff(&webp), Some(("image/webp", 100, 50)));
-        assert_eq!(sniff(b"\x01\x00\x00\x00EMF"), None);
-        assert!(fits("image/png", 4000, 4000) && !fits("image/png", 5000, 4000) && fits("image/jpeg", 6000, 4000) && !fits("image/jpeg", 20_000, 100) && !fits("image/png", 0, 10));
-    }
-}

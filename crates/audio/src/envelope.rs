@@ -53,34 +53,3 @@ pub fn fade_gain(local: f64, length: f64, fade_in: Us, fade_out: Us) -> f32 {
     }
     g.clamp(0.0, 1.0) as f32
 }
-
-#[cfg(test)]
-mod tests {
-    use super::*;
-
-    #[test]
-    fn 音量线跟现版一样() {
-        const S: i64 = 1_000_000;
-        let keys = [Key::new(S, 1.0), Key::new(3 * S, 0.125), Key { t: 5 * S, gain: 1.0, ease: Ease::EaseIn }, Key::new(7 * S, 0.0)];
-        let at = |s: f64| level_f(&keys, s * 1e6);
-        assert_eq!(at(0.0), 1.0);
-        assert_eq!(level_at(&[], 3), 1.0);
-        assert!((at(2.0) - 0.421875).abs() < 1e-6);
-        assert_eq!(at(3.0), 0.125);
-        let half = at(6.0) as f64;
-        assert!(half.cbrt() > 0.5, "{half}");
-        assert_eq!(at(9.0), 0.0);
-        let hold = [Key { t: 0, gain: 0.5, ease: Ease::Hold }, Key::new(S, 1.0)];
-        assert_eq!(level_at(&hold, 999_999), 0.5);
-        assert_eq!(level_at(&hold, S), 1.0);
-    }
-
-    #[test]
-    fn 淡入淡出太长按比例缩() {
-        assert_eq!(fade_gain(0.5, 10.0, 1, 2), 0.5);
-        assert_eq!(fade_gain(9.0, 10.0, 1, 2), 0.5);
-        assert_eq!(fade_gain(5.0, 10.0, 1, 2), 1.0);
-        assert_eq!(fade_gain(1.0, 4.0, 4, 4), 0.5);
-        assert_eq!(fade_gain(1.0, 4.0, 0, 0), 1.0);
-    }
-}

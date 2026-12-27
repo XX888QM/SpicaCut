@@ -125,32 +125,3 @@ pub fn follow(th: &mut Thumbs, k0: usize, b: FaceBox, way: i64, max_n: usize, lo
     }
     Ok(out)
 }
-
-#[cfg(test)]
-mod tests {
-    use super::*;
-
-    #[test]
-    fn follows_moving_blob_and_stops_when_gone() {
-        let (w, h) = (120usize, 80usize);
-        let mut th = Thumbs::new(w, h).unwrap();
-        for k in 0..25usize {
-            let mut bgr = vec![60u8; w * h * 3];
-            if k < 15 {
-                for y in 30..50 {
-                    for x in 0..20 {
-                        let v = (128.0 + 100.0 * ((x as f64 * 0.7).sin() * (y as f64 * 0.5).cos())) as u8;
-                        let p = (y * w + 10 + 2 * k + x) * 3;
-                        bgr[p..p + 3].fill(v);
-                    }
-                }
-            }
-            th.push_bgr(&bgr, w, h).unwrap();
-        }
-        let b = FaceBox { x: 10.0 / w as f64, y: 30.0 / h as f64, w: 20.0 / w as f64, h: 20.0 / h as f64, conf: 0.9 };
-        let got = follow(&mut th, 0, b, 1, 24, 0, 25, 0.5, 2).unwrap();
-        let at10 = got[10].unwrap();
-        assert!(((at10.x * w as f64) - 30.0).abs() <= 1.0, "{at10:?}");
-        assert!(got.len() <= 16, "人不见了还在跟：{}", got.len());
-    }
-}

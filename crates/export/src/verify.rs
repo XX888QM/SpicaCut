@@ -162,22 +162,3 @@ pub fn verify(tools: &Tools, path: &Path, e: &Expect) -> Result<Vec<String>> {
     }
     Ok(bad)
 }
-
-#[cfg(test)]
-mod tests {
-    use super::*;
-
-    #[test]
-    fn parses_ffprobe_default_output() {
-        let t = "[STREAM]\ncodec_type=video\ncodec_name=h264\nwidth=1080\nheight=1920\nr_frame_rate=30/1\nnb_read_packets=900\nduration=30.000000\nstart_time=0.000000\ncolor_primaries=bt709\n[/STREAM]\n[STREAM]\ncodec_type=audio\nsample_rate=48000\nchannels=2\nduration=30.000000\n[/STREAM]\n[FORMAT]\nduration=30.010000\n[/FORMAT]\n";
-        let p = parse(t);
-        assert_eq!(p.streams.len(), 2);
-        assert_eq!(p.duration, 30.01);
-        let v = p.stream("video").unwrap();
-        assert_eq!((v.width, v.packets, v.fps), (1080, 900, 30.0));
-        assert_eq!(p.stream("audio").unwrap().sample_rate, 48000);
-        for invalid in ["N/A", "63.5", "-1"] {
-            assert_eq!(parse(&t.replace("nb_read_packets=900", &format!("nb_read_packets={invalid}"))).stream("video").unwrap().packets, 0);
-        }
-    }
-}

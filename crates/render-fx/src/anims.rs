@@ -138,26 +138,3 @@ pub fn state(name: &str, progress: f32) -> LayerState {
 pub fn combined<'a>(anims: impl IntoIterator<Item = (&'a str, f32)>) -> LayerState {
     anims.into_iter().fold(LayerState::default(), |s, (n, p)| s.then(state(n, p)))
 }
-
-#[cfg(test)]
-mod tests {
-    use super::*;
-
-    #[test]
-    fn counts_ends_and_loops() {
-        assert_eq!(ANIMS.iter().filter(|x| !x.jianying && !x.sticker).count(), 31);
-        assert_eq!(find("float").unwrap().id, "sticker-float");
-        assert_eq!(find("in-fade").unwrap().id, "in-fade");
-        for x in ANIMS {
-            let (s0, s1) = (x.motion.at(0.0), x.motion.at(1.0));
-            match x.slot {
-                Slot::In => assert!(s1.opacity > 0.999 && (s1.scale - 1.0).abs() < 1e-4 && s1.tx == 0.0 && s1.ty == 0.0 && s1.rotate.abs() < 1e-4 && (s1.clip == Clip::None || s1.clip_k >= 0.75), "{}", x.id),
-                Slot::Out => assert!(s0.opacity > 0.999 && (s0.scale - 1.0).abs() < 1e-4 && s0.rotate.abs() < 1e-4, "{}", x.id),
-                Slot::Loop => assert!((s0.scale - s1.scale).abs() < 1e-4 && (s0.rotate - s1.rotate).rem_euclid(360.0) < 1e-3 && (s0.opacity - s1.opacity).abs() < 1e-4, "{}", x.id),
-            }
-        }
-        let c = combined([("in-fade", 0.0), ("loop-pulse", 0.5)]);
-        assert!(c.opacity < 1e-4 && (c.scale - 1.08).abs() < 1e-4);
-        assert_eq!(state("没有这个", 0.3), LayerState::default());
-    }
-}

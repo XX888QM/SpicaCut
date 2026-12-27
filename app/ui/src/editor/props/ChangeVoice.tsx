@@ -1,6 +1,6 @@
 import React from 'react';
 import { AudioLines, Search } from 'lucide-react';
-import { call, fileSrc, usingMock } from '../../api';
+import { call, fileSrc } from '../../api';
 import { useT } from '../../i18n';
 import { Btn, Check2, Dialog } from '../../ui/kit';
 import { useEd, useStore } from '../store';
@@ -18,7 +18,7 @@ export function ChangeVoice({ clip }: { clip: Clip }) {
       (track.solo || !s.project?.tracks.some((tr) => tr.solo));
   });
   const [selected, setSelected] = React.useState<Clip | null>(null);
-  if (usingMock || !id || !audible || clip.disabled || clip.reverse || clip.audio?.muted || (clip.audio?.volume ?? 1) <= 0 ||
+  if (!id || !audible || clip.disabled || clip.reverse || clip.audio?.muted || (clip.audio?.volume ?? 1) <= 0 ||
     clip.src_out - clip.src_in < 300_000 || !['audio', 'video'].includes(clip.source.type)) return null;
   return <>
     <Btn className="mt-2 w-full" data-testid="change-voice" onClick={() => { store.pause(); setSelected(clip); }}>

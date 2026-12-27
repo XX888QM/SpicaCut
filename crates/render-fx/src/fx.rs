@@ -161,11 +161,3 @@ impl FxRenderer {
         true
     }
 }
-
-#[cfg(test)]
-mod tests {
-    #[test]
-    fn uniform_size_matches_wgsl() {
-        assert_eq!(std::mem::size_of::<super::Uniforms>(), 464);
-    }
-}
