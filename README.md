@@ -1,6 +1,13 @@
-<p align="center"><img src="app/ui/public/spicacut.svg" width="92" alt="SpicaCut"></p>
+<p align="center">
+  <a href="https://github.com/XX888QM/SpicaCut/releases/download/v0.6.12/SpicaCut-20s.mp4"><img src="assets/spicacut-20s.gif" width="324" alt="SpicaCut · Two folders, a reversed price list and two finished videos · 两组素材、倒序报价表、两条成片"></a>
+</p>
 
-# 帧穗 SpicaCut
+<p align="center">
+  <a href="https://github.com/XX888QM/SpicaCut/releases/download/v0.6.12/SpicaCut-20s.mp4"><strong>Download with sound · 下载有声原片 · 音声付き動画をダウンロード · Descargar con sonido</strong></a><br>
+  MP4 · 20 s · 1080 × 1920
+</p>
+
+<h1 align="center"><img src="app/ui/public/spicacut.svg" width="38" alt=""> 帧穗 SpicaCut</h1>
 
 <p align="center">
   <a href="https://github.com/XX888QM/SpicaCut/releases/latest/download/SpicaCut-macOS-arm64.dmg"><img src="assets/download-en.svg" alt="Download latest · macOS arm64" height="40"></a>
