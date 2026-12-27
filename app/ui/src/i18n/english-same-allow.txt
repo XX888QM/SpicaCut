@@ -1,0 +1,81 @@
+# 中文不一样、英文一样（或者同一处两个键英文一样），查过没问题的。一行一条：英文 | 这几个键（空格隔开，一个不差） | 为什么。
+# english-same.test.ts 读它。又有新键用上同一个英文，那一行的键对不上就会挂：看一眼新的那个意思对不对，对就把键加进来。
+Restore | shell.history.confirmYes shell.history.restore | 列表上的「恢复」和问的时候的「确定恢复」是同一个动作（恢复到这个版本、确定恢复）
+Export | shell.export.go shell.export.title | 导出框的标题和按钮（导出）
+Resolution | shell.export.fieldRes shell.export.fieldSharp | 视频那栏的分辨率、图片那栏的清晰度（短边像素）都是分辨率（分辨率、清晰度）
+Preview “{name}” | material.cards.listen material.cards.previewAria | 视频预览、音频试听都是 Preview（预览「{name}」、试听「{name}」）
+Remove “{name}” from favorites | material.cards.missingRemoveAria material.cards.unfavAria | 中文两种说法、一个意思（取消收藏「{name}」、把「{name}」从收藏里拿掉）
+Remove from favorites | material.cards.missingRemoveTitle material.cards.unfavTitle | 中文两种说法、一个意思（取消收藏、从收藏里拿掉）
+Stabilization | editor.props.steady editor.props.steadyRun | 防抖那一节的标题和按钮（视频防抖、防抖）
+Noise Reduction | editor.audio.denoise editor.audio.denoiseRun | 降噪那一节的标题和按钮（音频降噪、降噪）
+Voice Isolation | editor.audio.split editor.audio.vocalsRun | 人声分离那一节的标题和按钮（人声分离、分离人声）
+Auto ducking | editor.audio.duck editor.audio.duckRun | 配乐自动变小那一节的标题和按钮（配乐自动变小）
+Make Compound Clip | editor.menu.compoundMany editor.menu.compoundOne | 一段、几段做成复合片段是同一个动作（菜单里只出一个）（打包成复合片段、做成复合片段）
+Select a clip first | editor.cmd.selectFirst editor.cmd.selectOne | 同一句提示的两种说法（先选中片段、先选中一段）
+OK | common.ok editor.reselect.ok material.tpl.ok | 中文两种说法、一个意思（好、好的）
+Cancel | common.cancel editor.preset.cancel material.docs.cancel material.tpl.cancel shell.export.cancel shell.history.cancel | 中文两种说法、一个意思（取消、算了）
+Close | common.close editor.cover.closeDone shell.export.close | 中文两种说法、一个意思（关闭、关掉）
+Save | common.save editor.marker.save editor.preset.save settings.ai.save | 中文两种说法、一个意思（保存、存）
+Delete | common.delete editor.marker.delete home.drafts.delete settings.delete | 中文两种说法、一个意思（删除、删掉）
+Rename | common.rename editor.track.rename home.drafts.rename | 中文两种说法、一个意思（重命名、改名）
+Loading… | common.loading settings.models.loading shell.history.loading | 中文两种说法、一个意思（正在读…、正在看…）
+Stop | chat.panel.stop common.stop editor.fx.stop editor.keyDoes.shuttleStop home.pack.stop material.docs.stop material.tpl.stop settings.pack.stop shell.export.stop shell.top.stop | 都是停下正在做的事（「先不下了」是停下载）（停、先不下了、停下）
+Home | editor.keyMenu.home home.nav.home shell.top.home | 都是回首页（首页、回首页、回到首页）
+Clean up speech | chat.quick.talk editor.tb.talk home.start.card.talk material.ai.modeTalk shell.help.speech.title talk.panel.start | 都是剪口播（入口卡片、按钮、帮助标题）（剪口播、开始剪口播）
+Promo | chat.tool.kind.promo home.start.card.promo material.ai.kindPromo material.music.scenePromo | 都是促销那类片子（活动促销、促销）
+Done | home.drafts.renamed home.pack.ok material.music.done | 中文两种说法、一个意思（改好了、好了）
+Duplicate | chat.tool.op.duplicate editor.keyDoes.duplicate editor.menu.duplicate editor.tabs.duplicate home.drafts.duplicate | 都是复制一份（复制一份、创建副本、复制）
+Not carried over | home.old.notCarried shell.export.leftOut | 中文两种说法、一个意思（没带过来的、这几样带不过去）
+Not now | home.old.notNow home.pack.notNow settings.cancel | 都是先不做（先不打开、算了）
+Restore | home.trash.restore shell.history.confirmYes shell.history.restore | 列表上的「恢复」和问的时候的「确定恢复」是同一个动作（恢复、恢复到这个版本、确定恢复）
+Help | settings.group.help shell.help.title | 中文两种说法、一个意思（使用帮助、帮助）
+Add media | chat.tool.op.addClip shell.help.drag.title | 中文两种说法、一个意思（拖素材、放素材）
+Blur faces | editor.props.maskFaces editor.step.maskFaces shell.help.mask.title | 都是给人脸打码（打码、自动挡人脸、人脸打码）
+Dismiss | editor.fx.closeNote editor.notes.close material.panel.skippedOk shell.notice.dismiss | 都是关掉这条提示（关掉提醒、知道了、关掉这条、收起这条）
+Captions | editor.trackKind.caption editor.tts.captionsRow material.tab.caption shell.export.kind.subs | 字幕轨、字幕页签、导出字幕文件、出字幕，都是字幕（字幕文件、字幕、出字幕）
+Stopped | chat.stopped shell.export.stopped | 中文两种说法、一个意思（已经停了、停了）
+Resolution | editor.draft.res shell.export.fieldRes shell.export.fieldSharp | 视频那栏的分辨率、图片那栏的清晰度（短边像素）都是分辨率（分辨率、清晰度）
+Storage | settings.general.store settings.section.storage | 中文两种说法、一个意思（存储空间、存放）
+Light | editor.props.steadyLight settings.general.light | 设置里的浅色主题、防抖力度「轻一点」：不在一处，英文都是 Light（浅色、轻一点）
+Pause | settings.models.pause talk.pause.mid | 下载暂停；口播里的停顿（暂停、停）
+Download | settings.about.goDownload settings.models.download | 中文两种说法、一个意思（下载、去下载）
+Remove | editor.props.remove settings.ai.keyDelete | 都是去掉（删掉、去掉）
+None | editor.adjust.noLut editor.props.none settings.storage.none talk.make.none | 都是没有（没有、无）
+Text | editor.kind.text editor.tab.text editor.trackKind.text material.tab.text | 文本、文字一个意思（文本、文字）
+Product | material.ai.kindProduct material.music.sceneProduct talk.make.name | 产品、产品介绍、产品名，都在填「卖什么」那里（产品介绍、产品、产品名）
+Add at playhead | material.cards.addDefault material.tpl.useGo | 中文两种说法、一个意思（加到播放头、放到播放头）
+Preview | editor.tts.try material.cards.previewTitle | 视频预览、配音试听都是 Preview（预览、试听）
+Start | editor.feat.start material.ai.capStart material.preview.start | 开头（入点那头）、开始：英文都是 Start，不在一处（开头、开始识别、开始）
+Listening | material.ai.runListen talk.panel.listen | 进度条上的「在听」（听说了什么、听口播）
+Apply | editor.preset.apply material.ai.scriptApply | 都是用上（放上去、用上）
+Speed | chat.tool.op.speed editor.speed.rate editor.tab.speed | 变速页签、倍数那格（变速、倍数）
+Mirror | chat.tool.op.mirror editor.mask.mirror editor.props.mirror editor.tb.mirror | 镜像、镜面一个意思（镜像、镜面）
+Crop | chat.tool.op.crop editor.lookGroup.crop editor.props.crop editor.tb.crop | 中文两种说法、一个意思（裁画面、裁剪）
+Add keyframe | chat.tool.op.addKeyframe editor.ctl.addKey | 中文两种说法、一个意思（加关键帧、添加关键帧）
+Remove keyframe | chat.tool.op.removeKeyframe editor.ctl.delKey | 中文两种说法、一个意思（去关键帧、删除关键帧）
+Remove transition | chat.tool.op.removeTransition editor.trans.remove | 中文两种说法、一个意思（去转场、去掉转场）
+Ungroup | chat.tool.op.unlink editor.tb.ungroup | 中文两种说法、一个意思（解组、解除编组）
+Make compound clip | chat.tool.op.makeCompound editor.menu.compoundMany editor.menu.compoundOne | AI 工具卡和菜单说的是同一个动作（合成复合片段、打包成复合片段、做成复合片段）
+Speech | chat.tool.kind.koubo editor.audio.speak | 配乐变小的「说话时」那格和口播类型：英文都是 Speech，不在一处（口播、说话时）
+Shadows | editor.adjust.shadows editor.wheel.shadows | 调色轮的暗部、调节的阴影：英文剪辑软件都叫 Shadows（暗部、阴影）
+Highlights | editor.adjust.highlights editor.wheel.highlights | 调色轮的亮部、调节的高光：英文剪辑软件都叫 Highlights（亮部、高光）
+Normal | editor.blend.normal editor.tab.speedNormal | 混合模式「正常」、变速页的「常规变速」，不在一处（正常、常规变速）
+Overlay | editor.blend.overlay editor.trackKind.video | 混合模式的 Overlay 和画中画轨不在一处；剪辑软件管画中画轨叫 overlay（叠加、画中画）
+Left | editor.meters.left editor.props.cropLeft editor.text.alignLeft | 左右的左（左、靠左）
+Right | editor.meters.right editor.props.cropRight editor.text.alignRight | 左右的右（右、靠右）
+Width | editor.mask.w editor.text.strokeWidth | 遮罩的宽、描边的粗细都是 Width，不在一处（宽、粗细）
+Invert | editor.adjust.invert editor.mask.invert | 反转、反相一个意思（反转、反相）
+Blur | editor.draft.blurAmount editor.props.mosaic editor.tab.mosaic editor.text.blur | 打码（帮助里叫 Blur faces）、模糊、模糊程度，不在一处（打码、模糊、模糊程度）
+Strength | editor.adjust.filterStrength editor.audio.strength | 力度、滤镜强度一个意思（力度、滤镜强度）
+Enhance Voice | editor.audio.enhance editor.step.voiceBoost | 增强人声、人声增强是同一个功能（增强人声、人声增强）
+Every Beat | editor.audio.beat1 editor.feat.eachBeat | 每一拍、每拍（每一拍、每拍）
+Duration | editor.anim.duration editor.speed.duration editor.trans.duration | 动画、变速、转场各自那节里的时长（动画时长、时长、转场时长）
+Background | editor.draft.bg editor.text.box | 文字的底框、草稿的背景，不在一处（底框、背景）
+Style | editor.tab.style editor.text.karaokeHow | 卡拉 OK「怎么亮」那格和整体样式页签，不在一处（怎么亮、整体样式）
+Voice | editor.tab.tts editor.tts.voices | 朗读页签和里面的音色（音色、朗读）
+Effect | editor.feat.fx editor.fx.effect editor.kind.effect editor.tab.effect editor.trackKind.effect | 都是特效（特效、什么效果）
+Beat Sync | editor.feat.beatArrange editor.tb.beatArrange | 按拍子排画面的两种说法（按拍子排、按拍子排画面）
+Delete “{name}” | editor.preset.deleteOf editor.tabs.deleteOf | 删除、删掉一个意思（删除「{name}」、删掉「{name}」）
+Text style | editor.cover.styles editor.preset.textStyle | 字的样式、文字样式一个意思（字的样式、文字样式）
+Stopped. Unfinished work is discarded | editor.store.stopped talk.run.stopped | 同一句话两种说法（已停下，没做完的部分不算、已经停下，没做完的不算）
+Color | editor.blend.color editor.draft.bgColor editor.text.color | 混合模式的颜色、草稿设置「背景」下面那行的颜色、文字的颜色，各在各的面板，都是 Color（背景颜色、颜色）
