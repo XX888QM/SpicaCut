@@ -1,0 +1,17 @@
+export default {
+  'audition.checkFile': 'The original media is unavailable. Check your drive or choose the original file again.',
+  'audition.reselect': 'Choose original file again',
+  'audition.sameFile': 'Choose the same file. To change the source, use Replace on the timeline.',
+  'audition.unsupported': 'Still unable to preview. Check the file or convert it to a supported format.',
+  'audition.busy': 'The project is being edited. Preview again when the edit finishes.',
+  'audition.rejected': 'Could not confirm the project version. Check the timeline and preview again.',
+  'audition.applying': 'Applying to project…',
+  'audition.noVideo': 'Move the playhead over a visible video or image to preview.',
+  'audition.hidden': 'Show the target track before previewing.',
+  'audition.unavailable': 'Preview failed. Check the media and try again.',
+  'audition.still': 'Still frame only',
+  'audition.pause': 'Pause effect preview',
+  'audition.play': 'Play effect preview',
+  'audition.muted': 'Muted preview',
+  'audition.hint': 'Double-click to add, Space to preview',
+};

@@ -1,0 +1,17 @@
+export default {
+  'audition.checkFile': '暂时读不到原素材。检查外接盘，或重新选择原文件再试。',
+  'audition.reselect': '重新选择原文件',
+  'audition.sameFile': '请选择同一个文件。需要更换素材时，请在时间线上使用替换。',
+  'audition.unsupported': '仍无法预览，请检查文件是否损坏或转换成可播放的格式。',
+  'audition.busy': '草稿正在编辑，请等操作结束后重新试看。',
+  'audition.rejected': '无法确认草稿版本，请检查时间线后重新试看。',
+  'audition.applying': '正在应用到草稿…',
+  'audition.noVideo': '把播放头移到可见的视频或图片上再试用。',
+  'audition.hidden': '目标轨道已隐藏，请先显示该轨道。',
+  'audition.unavailable': '预览失败，请检查素材后重新试用。',
+  'audition.still': '仅显示一帧',
+  'audition.pause': '暂停预览',
+  'audition.play': '播放预览',
+  'audition.muted': '静音预览',
+  'audition.hint': '双击添加，空格预览',
+};

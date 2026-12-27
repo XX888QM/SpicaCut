@@ -1,0 +1,63 @@
+[package]
+name = "yunxin-preview"
+version = "0.1.0"
+edition = "2021"
+description = "帧穗 SpicaCut实时预览：播放、暂停、定位、拖动、循环、变速；音频当主时钟；预解码和帧缓存；把画面送进 Tauri 窗口"
+license = "GPL-3.0-only"
+publish = false
+exclude = ["demo"]
+
+[lib]
+name = "yunxin_preview"
+
+[workspace]
+
+[dependencies]
+yunxin-core = { path = "../core" }
+yunxin-media = { path = "../media" }
+yunxin-audio = { path = "../audio" }
+yunxin-render = { path = "../render" }
+yunxin-render-text = { path = "../render-text" }
+yunxin-export = { path = "../export" }
+yunxin-templates = { path = "../templates", features = ["gpu"] }
+cpal = "0.18"
+rtrb = "0.3"
+serde = { version = "1", features = ["derive"] }
+wgpu = "31"
+pollster = "0.4"
+
+[target.'cfg(target_os = "macos")'.dependencies]
+objc2 = "0.6"
+objc2-foundation = "0.3"
+objc2-app-kit = "0.3"
+objc2-quartz-core = "0.3"
+objc2-io-surface = "0.3"
+objc2-core-foundation = "0.3"
+objc2-core-graphics = "0.3"
+
+[profile.dev]
+debug = 0
+
+[profile.test]
+debug = 0
+
+# 模板里的 resvg 在 debug 下太慢：这几个依赖开优化（照 templates 的写法；不能用 package."*"，会弄坏 render-text 的过程宏）
+[profile.dev.package.resvg]
+opt-level = 2
+[profile.dev.package.usvg]
+opt-level = 2
+[profile.dev.package.tiny-skia]
+opt-level = 2
+[profile.dev.package.tiny-skia-path]
+opt-level = 2
+[profile.dev.package.zune-jpeg]
+opt-level = 2
+[profile.dev.package.png]
+opt-level = 2
+[profile.dev.package.fdeflate]
+opt-level = 2
+[profile.dev.package.ttf-parser]
+opt-level = 2
+
+[dev-dependencies]
+serde_json = "1"

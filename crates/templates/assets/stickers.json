@@ -1,0 +1,1375 @@
+[
+  {
+    "id": "arrow",
+    "name": "弯箭头",
+    "group": "mark",
+    "idle": null,
+    "draw": true,
+    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 100\" overflow=\"visible\"><path class=\"draw\" pathLength=\"100\" d=\"M18 24C40 18 70 26 74 66M54 52l20 18 12-25\" fill=\"none\" stroke=\"#fff\" stroke-width=\"13\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path class=\"draw\" pathLength=\"100\" d=\"M18 24C40 18 70 26 74 66M54 52l20 18 12-25\" fill=\"none\" stroke=\"#ff3b30\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>",
+    "enter": {
+      "name": "draw",
+      "dur": {
+        "secs": 0.6
+      },
+      "ease": [
+        0.5,
+        0.0,
+        0.3,
+        1.0
+      ],
+      "hold_before": true,
+      "keys": [
+        {
+          "at": 0.0,
+          "draw": 0.0
+        },
+        {
+          "at": 1.0,
+          "draw": 1.0
+        }
+      ]
+    },
+    "idle_anim": null
+  },
+  {
+    "id": "point",
+    "name": "直箭头",
+    "group": "mark",
+    "idle": "float",
+    "draw": false,
+    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 100\" overflow=\"visible\"><path d=\"M50 88 22 54h17V14h22v40h17Z\" fill=\"#ffd60a\" stroke=\"#fff\" stroke-width=\"9\" stroke-linejoin=\"round\" stroke-linecap=\"round\" paint-order=\"stroke\"/></svg>",
+    "enter": {
+      "name": "pop",
+      "dur": {
+        "secs": 0.45
+      },
+      "ease": [
+        0.2,
+        0.8,
+        0.2,
+        1.0
+      ],
+      "hold_before": true,
+      "keys": [
+        {
+          "at": 0.0,
+          "opacity": 0.0,
+          "scale": [
+            0.4,
+            0.4
+          ]
+        },
+        {
+          "at": 0.65,
+          "opacity": 1.0,
+          "scale": [
+            1.1,
+            1.1
+          ]
+        },
+        {
+          "at": 1.0,
+          "scale": [
+            1.0,
+            1.0
+          ]
+        }
+      ]
+    },
+    "idle_anim": {
+      "name": "float",
+      "delay": {
+        "secs": 0.45
+      },
+      "dur": {
+        "secs": 2.0
+      },
+      "ease": [
+        0.42,
+        0.0,
+        0.58,
+        1.0
+      ],
+      "forever": true,
+      "keys": [
+        {
+          "at": 0.0,
+          "translate": [
+            0.0,
+            "-3%"
+          ]
+        },
+        {
+          "at": 0.5,
+          "translate": [
+            0.0,
+            "4%"
+          ]
+        },
+        {
+          "at": 1.0,
+          "translate": [
+            0.0,
+            "-3%"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "ring",
+    "name": "圈重点",
+    "group": "mark",
+    "idle": null,
+    "draw": true,
+    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 100\" overflow=\"visible\"><path class=\"draw\" pathLength=\"100\" d=\"M78 30C62 12 22 16 12 42s14 46 44 42 40-30 28-52S44 12 26 26\" fill=\"none\" stroke=\"#fff\" stroke-width=\"11\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path class=\"draw\" pathLength=\"100\" d=\"M78 30C62 12 22 16 12 42s14 46 44 42 40-30 28-52S44 12 26 26\" fill=\"none\" stroke=\"#ff3b30\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>",
+    "enter": {
+      "name": "draw",
+      "dur": {
+        "secs": 0.6
+      },
+      "ease": [
+        0.5,
+        0.0,
+        0.3,
+        1.0
+      ],
+      "hold_before": true,
+      "keys": [
+        {
+          "at": 0.0,
+          "draw": 0.0
+        },
+        {
+          "at": 1.0,
+          "draw": 1.0
+        }
+      ]
+    },
+    "idle_anim": null
+  },
+  {
+    "id": "line",
+    "name": "划线",
+    "group": "mark",
+    "idle": null,
+    "draw": true,
+    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 100\" overflow=\"visible\"><path class=\"draw\" pathLength=\"100\" d=\"M8 46c14-8 22-8 30 0s16 8 26 0 18-8 28-2M14 66c24-6 44-6 72-2\" fill=\"none\" stroke=\"#fff\" stroke-width=\"11\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path class=\"draw\" pathLength=\"100\" d=\"M8 46c14-8 22-8 30 0s16 8 26 0 18-8 28-2M14 66c24-6 44-6 72-2\" fill=\"none\" stroke=\"#ff3b30\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>",
+    "enter": {
+      "name": "draw",
+      "dur": {
+        "secs": 0.6
+      },
+      "ease": [
+        0.5,
+        0.0,
+        0.3,
+        1.0
+      ],
+      "hold_before": true,
+      "keys": [
+        {
+          "at": 0.0,
+          "draw": 0.0
+        },
+        {
+          "at": 1.0,
+          "draw": 1.0
+        }
+      ]
+    },
+    "idle_anim": null
+  },
+  {
+    "id": "check",
+    "name": "对勾",
+    "group": "mark",
+    "idle": null,
+    "draw": true,
+    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 100\" overflow=\"visible\"><path class=\"draw\" pathLength=\"100\" d=\"M16 54 40 78 86 24\" fill=\"none\" stroke=\"#fff\" stroke-width=\"17\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path class=\"draw\" pathLength=\"100\" d=\"M16 54 40 78 86 24\" fill=\"none\" stroke=\"#39b54a\" stroke-width=\"11\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>",
+    "enter": {
+      "name": "draw",
+      "dur": {
+        "secs": 0.6
+      },
+      "ease": [
+        0.5,
+        0.0,
+        0.3,
+        1.0
+      ],
+      "hold_before": true,
+      "keys": [
+        {
+          "at": 0.0,
+          "draw": 0.0
+        },
+        {
+          "at": 1.0,
+          "draw": 1.0
+        }
+      ]
+    },
+    "idle_anim": null
+  },
+  {
+    "id": "cross",
+    "name": "叉",
+    "group": "mark",
+    "idle": null,
+    "draw": true,
+    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 100\" overflow=\"visible\"><path class=\"draw\" pathLength=\"100\" d=\"M22 22 78 78M78 22 22 78\" fill=\"none\" stroke=\"#fff\" stroke-width=\"17\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path class=\"draw\" pathLength=\"100\" d=\"M22 22 78 78M78 22 22 78\" fill=\"none\" stroke=\"#ff3b30\" stroke-width=\"11\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>",
+    "enter": {
+      "name": "draw",
+      "dur": {
+        "secs": 0.6
+      },
+      "ease": [
+        0.5,
+        0.0,
+        0.3,
+        1.0
+      ],
+      "hold_before": true,
+      "keys": [
+        {
+          "at": 0.0,
+          "draw": 0.0
+        },
+        {
+          "at": 1.0,
+          "draw": 1.0
+        }
+      ]
+    },
+    "idle_anim": null
+  },
+  {
+    "id": "bang",
+    "name": "感叹号",
+    "group": "mark",
+    "idle": "bounce",
+    "draw": false,
+    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 100\" overflow=\"visible\"><path d=\"M41 12h18l-4 50H45Z\" fill=\"#ff3b30\" stroke=\"#fff\" stroke-width=\"9\" stroke-linejoin=\"round\" stroke-linecap=\"round\" paint-order=\"stroke\"/><circle cx=\"50\" cy=\"80\" r=\"8\" fill=\"#ff3b30\" stroke=\"#fff\" stroke-width=\"9\" stroke-linejoin=\"round\" stroke-linecap=\"round\" paint-order=\"stroke\"/></svg>",
+    "enter": {
+      "name": "pop",
+      "dur": {
+        "secs": 0.45
+      },
+      "ease": [
+        0.2,
+        0.8,
+        0.2,
+        1.0
+      ],
+      "hold_before": true,
+      "keys": [
+        {
+          "at": 0.0,
+          "opacity": 0.0,
+          "scale": [
+            0.4,
+            0.4
+          ]
+        },
+        {
+          "at": 0.65,
+          "opacity": 1.0,
+          "scale": [
+            1.1,
+            1.1
+          ]
+        },
+        {
+          "at": 1.0,
+          "scale": [
+            1.0,
+            1.0
+          ]
+        }
+      ]
+    },
+    "idle_anim": {
+      "name": "bounce",
+      "delay": {
+        "secs": 0.45
+      },
+      "dur": {
+        "secs": 1.0
+      },
+      "ease": [
+        0.42,
+        0.0,
+        0.58,
+        1.0
+      ],
+      "forever": true,
+      "keys": [
+        {
+          "at": 0.0,
+          "translate": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "at": 0.5,
+          "translate": [
+            0.0,
+            "-6%"
+          ]
+        },
+        {
+          "at": 1.0,
+          "translate": [
+            0.0,
+            0.0
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "ask",
+    "name": "问号",
+    "group": "mark",
+    "idle": "wiggle",
+    "draw": false,
+    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 100\" overflow=\"visible\"><path d=\"M30 36a20 20 0 1 1 31 16c-7 5-10 8-10 15\" fill=\"none\" stroke=\"#fff\" stroke-width=\"21\" stroke-linecap=\"round\"/><path d=\"M30 36a20 20 0 1 1 31 16c-7 5-10 8-10 15\" fill=\"none\" stroke=\"#2f7bff\" stroke-width=\"12\" stroke-linecap=\"round\"/><circle cx=\"51\" cy=\"86\" r=\"7.5\" fill=\"#2f7bff\" stroke=\"#fff\" stroke-width=\"9\" stroke-linejoin=\"round\" stroke-linecap=\"round\" paint-order=\"stroke\"/></svg>",
+    "enter": {
+      "name": "pop",
+      "dur": {
+        "secs": 0.45
+      },
+      "ease": [
+        0.2,
+        0.8,
+        0.2,
+        1.0
+      ],
+      "hold_before": true,
+      "keys": [
+        {
+          "at": 0.0,
+          "opacity": 0.0,
+          "scale": [
+            0.4,
+            0.4
+          ]
+        },
+        {
+          "at": 0.65,
+          "opacity": 1.0,
+          "scale": [
+            1.1,
+            1.1
+          ]
+        },
+        {
+          "at": 1.0,
+          "scale": [
+            1.0,
+            1.0
+          ]
+        }
+      ]
+    },
+    "idle_anim": {
+      "name": "wiggle",
+      "delay": {
+        "secs": 0.45
+      },
+      "dur": {
+        "secs": 1.2
+      },
+      "ease": [
+        0.42,
+        0.0,
+        0.58,
+        1.0
+      ],
+      "forever": true,
+      "keys": [
+        {
+          "at": 0.0,
+          "rotate": -5.0
+        },
+        {
+          "at": 0.5,
+          "rotate": 5.0
+        },
+        {
+          "at": 1.0,
+          "rotate": -5.0
+        }
+      ]
+    }
+  },
+  {
+    "id": "hot",
+    "name": "热卖",
+    "group": "sale",
+    "idle": "pulse",
+    "draw": false,
+    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 100\" overflow=\"visible\"><g transform=\"rotate(-8 50 50)\"><rect x=\"6\" y=\"28\" width=\"88\" height=\"44\" rx=\"12\" fill=\"#fff\"/><rect x=\"10\" y=\"32\" width=\"80\" height=\"36\" rx=\"9\" fill=\"#ff5a36\"/><path d=\"M10 50h80v9a9 9 0 0 1-9 9H19a9 9 0 0 1-9-9Z\" fill=\"#e8391b\"/><text x=\"50\" y=\"60.5\" text-anchor=\"middle\" font-size=\"28\" font-weight=\"800\" font-family=\"PingFang SC, Microsoft YaHei, sans-serif\" fill=\"#fff\">热卖</text></g></svg>",
+    "enter": {
+      "name": "pop",
+      "dur": {
+        "secs": 0.45
+      },
+      "ease": [
+        0.2,
+        0.8,
+        0.2,
+        1.0
+      ],
+      "hold_before": true,
+      "keys": [
+        {
+          "at": 0.0,
+          "opacity": 0.0,
+          "scale": [
+            0.4,
+            0.4
+          ]
+        },
+        {
+          "at": 0.65,
+          "opacity": 1.0,
+          "scale": [
+            1.1,
+            1.1
+          ]
+        },
+        {
+          "at": 1.0,
+          "scale": [
+            1.0,
+            1.0
+          ]
+        }
+      ]
+    },
+    "idle_anim": {
+      "name": "pulse",
+      "delay": {
+        "secs": 0.45
+      },
+      "dur": {
+        "secs": 1.1
+      },
+      "ease": [
+        0.42,
+        0.0,
+        0.58,
+        1.0
+      ],
+      "forever": true,
+      "keys": [
+        {
+          "at": 0.0,
+          "scale": [
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "at": 0.5,
+          "scale": [
+            1.07,
+            1.07
+          ]
+        },
+        {
+          "at": 1.0,
+          "scale": [
+            1.0,
+            1.0
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "new",
+    "name": "新品",
+    "group": "sale",
+    "idle": "pulse",
+    "draw": false,
+    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 100\" overflow=\"visible\"><g transform=\"rotate(-8 50 50)\"><rect x=\"6\" y=\"28\" width=\"88\" height=\"44\" rx=\"12\" fill=\"#fff\"/><rect x=\"10\" y=\"32\" width=\"80\" height=\"36\" rx=\"9\" fill=\"#3cc46a\"/><path d=\"M10 50h80v9a9 9 0 0 1-9 9H19a9 9 0 0 1-9-9Z\" fill=\"#27a955\"/><text x=\"50\" y=\"60.5\" text-anchor=\"middle\" font-size=\"28\" font-weight=\"800\" font-family=\"PingFang SC, Microsoft YaHei, sans-serif\" fill=\"#fff\">新品</text></g></svg>",
+    "enter": {
+      "name": "pop",
+      "dur": {
+        "secs": 0.45
+      },
+      "ease": [
+        0.2,
+        0.8,
+        0.2,
+        1.0
+      ],
+      "hold_before": true,
+      "keys": [
+        {
+          "at": 0.0,
+          "opacity": 0.0,
+          "scale": [
+            0.4,
+            0.4
+          ]
+        },
+        {
+          "at": 0.65,
+          "opacity": 1.0,
+          "scale": [
+            1.1,
+            1.1
+          ]
+        },
+        {
+          "at": 1.0,
+          "scale": [
+            1.0,
+            1.0
+          ]
+        }
+      ]
+    },
+    "idle_anim": {
+      "name": "pulse",
+      "delay": {
+        "secs": 0.45
+      },
+      "dur": {
+        "secs": 1.1
+      },
+      "ease": [
+        0.42,
+        0.0,
+        0.58,
+        1.0
+      ],
+      "forever": true,
+      "keys": [
+        {
+          "at": 0.0,
+          "scale": [
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "at": 0.5,
+          "scale": [
+            1.07,
+            1.07
+          ]
+        },
+        {
+          "at": 1.0,
+          "scale": [
+            1.0,
+            1.0
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "deal",
+    "name": "特价",
+    "group": "sale",
+    "idle": "wiggle",
+    "draw": false,
+    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 100\" overflow=\"visible\"><g transform=\"rotate(-8 50 50)\"><rect x=\"6\" y=\"28\" width=\"88\" height=\"44\" rx=\"12\" fill=\"#fff\"/><rect x=\"10\" y=\"32\" width=\"80\" height=\"36\" rx=\"9\" fill=\"#ffcf1f\"/><path d=\"M10 50h80v9a9 9 0 0 1-9 9H19a9 9 0 0 1-9-9Z\" fill=\"#ffb800\"/><text x=\"50\" y=\"60.5\" text-anchor=\"middle\" font-size=\"28\" font-weight=\"800\" font-family=\"PingFang SC, Microsoft YaHei, sans-serif\" fill=\"#7a1b00\">特价</text></g></svg>",
+    "enter": {
+      "name": "pop",
+      "dur": {
+        "secs": 0.45
+      },
+      "ease": [
+        0.2,
+        0.8,
+        0.2,
+        1.0
+      ],
+      "hold_before": true,
+      "keys": [
+        {
+          "at": 0.0,
+          "opacity": 0.0,
+          "scale": [
+            0.4,
+            0.4
+          ]
+        },
+        {
+          "at": 0.65,
+          "opacity": 1.0,
+          "scale": [
+            1.1,
+            1.1
+          ]
+        },
+        {
+          "at": 1.0,
+          "scale": [
+            1.0,
+            1.0
+          ]
+        }
+      ]
+    },
+    "idle_anim": {
+      "name": "wiggle",
+      "delay": {
+        "secs": 0.45
+      },
+      "dur": {
+        "secs": 1.2
+      },
+      "ease": [
+        0.42,
+        0.0,
+        0.58,
+        1.0
+      ],
+      "forever": true,
+      "keys": [
+        {
+          "at": 0.0,
+          "rotate": -5.0
+        },
+        {
+          "at": 0.5,
+          "rotate": 5.0
+        },
+        {
+          "at": 1.0,
+          "rotate": -5.0
+        }
+      ]
+    }
+  },
+  {
+    "id": "rush",
+    "name": "限时",
+    "group": "sale",
+    "idle": "pulse",
+    "draw": false,
+    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 100\" overflow=\"visible\"><g transform=\"rotate(-8 50 50)\"><rect x=\"6\" y=\"28\" width=\"88\" height=\"44\" rx=\"12\" fill=\"#fff\"/><rect x=\"10\" y=\"32\" width=\"80\" height=\"36\" rx=\"9\" fill=\"#7a5cff\"/><path d=\"M10 50h80v9a9 9 0 0 1-9 9H19a9 9 0 0 1-9-9Z\" fill=\"#6040f0\"/><text x=\"50\" y=\"60.5\" text-anchor=\"middle\" font-size=\"28\" font-weight=\"800\" font-family=\"PingFang SC, Microsoft YaHei, sans-serif\" fill=\"#fff\">限时</text></g></svg>",
+    "enter": {
+      "name": "pop",
+      "dur": {
+        "secs": 0.45
+      },
+      "ease": [
+        0.2,
+        0.8,
+        0.2,
+        1.0
+      ],
+      "hold_before": true,
+      "keys": [
+        {
+          "at": 0.0,
+          "opacity": 0.0,
+          "scale": [
+            0.4,
+            0.4
+          ]
+        },
+        {
+          "at": 0.65,
+          "opacity": 1.0,
+          "scale": [
+            1.1,
+            1.1
+          ]
+        },
+        {
+          "at": 1.0,
+          "scale": [
+            1.0,
+            1.0
+          ]
+        }
+      ]
+    },
+    "idle_anim": {
+      "name": "pulse",
+      "delay": {
+        "secs": 0.45
+      },
+      "dur": {
+        "secs": 1.1
+      },
+      "ease": [
+        0.42,
+        0.0,
+        0.58,
+        1.0
+      ],
+      "forever": true,
+      "keys": [
+        {
+          "at": 0.0,
+          "scale": [
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "at": 0.5,
+          "scale": [
+            1.07,
+            1.07
+          ]
+        },
+        {
+          "at": 1.0,
+          "scale": [
+            1.0,
+            1.0
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "free",
+    "name": "免费",
+    "group": "sale",
+    "idle": "bounce",
+    "draw": false,
+    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 100\" overflow=\"visible\"><g transform=\"rotate(-8 50 50)\"><rect x=\"6\" y=\"28\" width=\"88\" height=\"44\" rx=\"12\" fill=\"#fff\"/><rect x=\"10\" y=\"32\" width=\"80\" height=\"36\" rx=\"9\" fill=\"#ff4d8d\"/><path d=\"M10 50h80v9a9 9 0 0 1-9 9H19a9 9 0 0 1-9-9Z\" fill=\"#ec2f74\"/><text x=\"50\" y=\"60.5\" text-anchor=\"middle\" font-size=\"28\" font-weight=\"800\" font-family=\"PingFang SC, Microsoft YaHei, sans-serif\" fill=\"#fff\">免费</text></g></svg>",
+    "enter": {
+      "name": "pop",
+      "dur": {
+        "secs": 0.45
+      },
+      "ease": [
+        0.2,
+        0.8,
+        0.2,
+        1.0
+      ],
+      "hold_before": true,
+      "keys": [
+        {
+          "at": 0.0,
+          "opacity": 0.0,
+          "scale": [
+            0.4,
+            0.4
+          ]
+        },
+        {
+          "at": 0.65,
+          "opacity": 1.0,
+          "scale": [
+            1.1,
+            1.1
+          ]
+        },
+        {
+          "at": 1.0,
+          "scale": [
+            1.0,
+            1.0
+          ]
+        }
+      ]
+    },
+    "idle_anim": {
+      "name": "bounce",
+      "delay": {
+        "secs": 0.45
+      },
+      "dur": {
+        "secs": 1.0
+      },
+      "ease": [
+        0.42,
+        0.0,
+        0.58,
+        1.0
+      ],
+      "forever": true,
+      "keys": [
+        {
+          "at": 0.0,
+          "translate": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "at": 0.5,
+          "translate": [
+            0.0,
+            "-6%"
+          ]
+        },
+        {
+          "at": 1.0,
+          "translate": [
+            0.0,
+            0.0
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "gift",
+    "name": "礼物",
+    "group": "sale",
+    "idle": "wiggle",
+    "draw": false,
+    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 100\" overflow=\"visible\"><g stroke=\"#fff\" stroke-width=\"9\" stroke-linejoin=\"round\" stroke-linecap=\"round\" paint-order=\"stroke\"><rect x=\"20\" y=\"46\" width=\"60\" height=\"38\" rx=\"4\" fill=\"#ff5a5f\"/><rect x=\"15\" y=\"34\" width=\"70\" height=\"16\" rx=\"4\" fill=\"#ff7a7e\"/><path d=\"M50 34C38 34 30 28 32 20s16-4 18 14c2-18 16-22 18-14s-6 14-18 14Z\" fill=\"#ffd60a\"/></g><rect x=\"15\" y=\"34\" width=\"70\" height=\"16\" rx=\"4\" fill=\"#ff7a7e\"/><rect x=\"20\" y=\"50\" width=\"60\" height=\"34\" rx=\"4\" fill=\"#ff5a5f\"/><path d=\"M44 34h12v50H44Z\" fill=\"#ffd60a\"/><path d=\"M50 34C38 34 30 28 32 20s16-4 18 14c2-18 16-22 18-14s-6 14-18 14Z\" fill=\"#ffd60a\" stroke=\"#e0a800\" stroke-width=\"2\"/></svg>",
+    "enter": {
+      "name": "pop",
+      "dur": {
+        "secs": 0.45
+      },
+      "ease": [
+        0.2,
+        0.8,
+        0.2,
+        1.0
+      ],
+      "hold_before": true,
+      "keys": [
+        {
+          "at": 0.0,
+          "opacity": 0.0,
+          "scale": [
+            0.4,
+            0.4
+          ]
+        },
+        {
+          "at": 0.65,
+          "opacity": 1.0,
+          "scale": [
+            1.1,
+            1.1
+          ]
+        },
+        {
+          "at": 1.0,
+          "scale": [
+            1.0,
+            1.0
+          ]
+        }
+      ]
+    },
+    "idle_anim": {
+      "name": "wiggle",
+      "delay": {
+        "secs": 0.45
+      },
+      "dur": {
+        "secs": 1.2
+      },
+      "ease": [
+        0.42,
+        0.0,
+        0.58,
+        1.0
+      ],
+      "forever": true,
+      "keys": [
+        {
+          "at": 0.0,
+          "rotate": -5.0
+        },
+        {
+          "at": 0.5,
+          "rotate": 5.0
+        },
+        {
+          "at": 1.0,
+          "rotate": -5.0
+        }
+      ]
+    }
+  },
+  {
+    "id": "pin",
+    "name": "定位",
+    "group": "life",
+    "idle": "bounce",
+    "draw": false,
+    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 100\" overflow=\"visible\"><path d=\"M50 92S20 62 20 38a30 30 0 0 1 60 0c0 24-30 54-30 54Z\" fill=\"#ff3b30\" stroke=\"#fff\" stroke-width=\"9\" stroke-linejoin=\"round\" stroke-linecap=\"round\" paint-order=\"stroke\"/><circle cx=\"50\" cy=\"38\" r=\"12\" fill=\"#fff\"/></svg>",
+    "enter": {
+      "name": "pop",
+      "dur": {
+        "secs": 0.45
+      },
+      "ease": [
+        0.2,
+        0.8,
+        0.2,
+        1.0
+      ],
+      "hold_before": true,
+      "keys": [
+        {
+          "at": 0.0,
+          "opacity": 0.0,
+          "scale": [
+            0.4,
+            0.4
+          ]
+        },
+        {
+          "at": 0.65,
+          "opacity": 1.0,
+          "scale": [
+            1.1,
+            1.1
+          ]
+        },
+        {
+          "at": 1.0,
+          "scale": [
+            1.0,
+            1.0
+          ]
+        }
+      ]
+    },
+    "idle_anim": {
+      "name": "bounce",
+      "delay": {
+        "secs": 0.45
+      },
+      "dur": {
+        "secs": 1.0
+      },
+      "ease": [
+        0.42,
+        0.0,
+        0.58,
+        1.0
+      ],
+      "forever": true,
+      "keys": [
+        {
+          "at": 0.0,
+          "translate": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "at": 0.5,
+          "translate": [
+            0.0,
+            "-6%"
+          ]
+        },
+        {
+          "at": 1.0,
+          "translate": [
+            0.0,
+            0.0
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "heart",
+    "name": "爱心",
+    "group": "life",
+    "idle": "pulse",
+    "draw": false,
+    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 100\" overflow=\"visible\"><path d=\"M50 84C18 60 12 42 18 30c8-15 26-13 32 2 6-15 24-17 32-2 6 12 0 30-32 54Z\" fill=\"#ff2d62\" stroke=\"#fff\" stroke-width=\"9\" stroke-linejoin=\"round\" stroke-linecap=\"round\" paint-order=\"stroke\"/><path d=\"M28 34c2-6 8-7 12-4\" fill=\"none\" stroke=\"#ffb3c6\" stroke-width=\"5\" stroke-linecap=\"round\"/></svg>",
+    "enter": {
+      "name": "pop",
+      "dur": {
+        "secs": 0.45
+      },
+      "ease": [
+        0.2,
+        0.8,
+        0.2,
+        1.0
+      ],
+      "hold_before": true,
+      "keys": [
+        {
+          "at": 0.0,
+          "opacity": 0.0,
+          "scale": [
+            0.4,
+            0.4
+          ]
+        },
+        {
+          "at": 0.65,
+          "opacity": 1.0,
+          "scale": [
+            1.1,
+            1.1
+          ]
+        },
+        {
+          "at": 1.0,
+          "scale": [
+            1.0,
+            1.0
+          ]
+        }
+      ]
+    },
+    "idle_anim": {
+      "name": "pulse",
+      "delay": {
+        "secs": 0.45
+      },
+      "dur": {
+        "secs": 1.1
+      },
+      "ease": [
+        0.42,
+        0.0,
+        0.58,
+        1.0
+      ],
+      "forever": true,
+      "keys": [
+        {
+          "at": 0.0,
+          "scale": [
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "at": 0.5,
+          "scale": [
+            1.07,
+            1.07
+          ]
+        },
+        {
+          "at": 1.0,
+          "scale": [
+            1.0,
+            1.0
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "star",
+    "name": "星星",
+    "group": "life",
+    "idle": "spin",
+    "draw": false,
+    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 100\" overflow=\"visible\"><polygon points=\"50.0 14.0 60.6 37.4 86.1 40.3 67.1 57.6 72.3 82.7 50.0 70.0 27.7 82.7 32.9 57.6 13.9 40.3 39.4 37.4\" fill=\"#ffd60a\" stroke=\"#fff\" stroke-width=\"9\" stroke-linejoin=\"round\" stroke-linecap=\"round\" paint-order=\"stroke\"/></svg>",
+    "enter": {
+      "name": "pop",
+      "dur": {
+        "secs": 0.45
+      },
+      "ease": [
+        0.2,
+        0.8,
+        0.2,
+        1.0
+      ],
+      "hold_before": true,
+      "keys": [
+        {
+          "at": 0.0,
+          "opacity": 0.0,
+          "scale": [
+            0.4,
+            0.4
+          ]
+        },
+        {
+          "at": 0.65,
+          "opacity": 1.0,
+          "scale": [
+            1.1,
+            1.1
+          ]
+        },
+        {
+          "at": 1.0,
+          "scale": [
+            1.0,
+            1.0
+          ]
+        }
+      ]
+    },
+    "idle_anim": {
+      "name": "spin",
+      "delay": {
+        "secs": 0.45
+      },
+      "dur": {
+        "secs": 6.0
+      },
+      "ease": [
+        0.0,
+        0.0,
+        1.0,
+        1.0
+      ],
+      "forever": true,
+      "keys": [
+        {
+          "at": 1.0,
+          "rotate": 360.0
+        }
+      ]
+    }
+  },
+  {
+    "id": "like",
+    "name": "点赞",
+    "group": "life",
+    "idle": "wiggle",
+    "draw": false,
+    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 100\" overflow=\"visible\"><g stroke=\"#fff\" stroke-width=\"9\" stroke-linejoin=\"round\" stroke-linecap=\"round\" paint-order=\"stroke\"><path d=\"M40 44 54 14c9 0 11 8 9 16l-3 12h20c7 0 10 6 8 12l-7 24c-2 6-6 8-11 8H40Z\" fill=\"#ffb23e\"/><rect x=\"14\" y=\"44\" width=\"20\" height=\"42\" rx=\"5\" fill=\"#2f7bff\"/></g><path d=\"M40 44 54 14c9 0 11 8 9 16l-3 12h20c7 0 10 6 8 12l-7 24c-2 6-6 8-11 8H40Z\" fill=\"#ffb23e\"/><rect x=\"14\" y=\"44\" width=\"20\" height=\"42\" rx=\"5\" fill=\"#2f7bff\"/></svg>",
+    "enter": {
+      "name": "pop",
+      "dur": {
+        "secs": 0.45
+      },
+      "ease": [
+        0.2,
+        0.8,
+        0.2,
+        1.0
+      ],
+      "hold_before": true,
+      "keys": [
+        {
+          "at": 0.0,
+          "opacity": 0.0,
+          "scale": [
+            0.4,
+            0.4
+          ]
+        },
+        {
+          "at": 0.65,
+          "opacity": 1.0,
+          "scale": [
+            1.1,
+            1.1
+          ]
+        },
+        {
+          "at": 1.0,
+          "scale": [
+            1.0,
+            1.0
+          ]
+        }
+      ]
+    },
+    "idle_anim": {
+      "name": "wiggle",
+      "delay": {
+        "secs": 0.45
+      },
+      "dur": {
+        "secs": 1.2
+      },
+      "ease": [
+        0.42,
+        0.0,
+        0.58,
+        1.0
+      ],
+      "forever": true,
+      "keys": [
+        {
+          "at": 0.0,
+          "rotate": -5.0
+        },
+        {
+          "at": 0.5,
+          "rotate": 5.0
+        },
+        {
+          "at": 1.0,
+          "rotate": -5.0
+        }
+      ]
+    }
+  },
+  {
+    "id": "car",
+    "name": "小汽车",
+    "group": "life",
+    "idle": "bounce",
+    "draw": false,
+    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 100\" overflow=\"visible\"><g stroke=\"#fff\" stroke-width=\"9\" stroke-linejoin=\"round\" stroke-linecap=\"round\" paint-order=\"stroke\"><path d=\"M8 62c0-8 4-12 12-13l8-15c2-4 5-6 10-6h24c5 0 8 2 11 6l9 14c8 2 11 6 11 13v9H8Z\" fill=\"#39b54a\"/><circle cx=\"28\" cy=\"72\" r=\"10\" fill=\"#26231f\"/><circle cx=\"72\" cy=\"72\" r=\"10\" fill=\"#26231f\"/></g><path d=\"M8 62c0-8 4-12 12-13l8-15c2-4 5-6 10-6h24c5 0 8 2 11 6l9 14c8 2 11 6 11 13v9H8Z\" fill=\"#39b54a\"/><path d=\"M33 47l6-10c1-2 2-2 4-2h5v12Zm20-12h8c2 0 4 1 5 3l6 9H53Z\" fill=\"#dff3ff\"/><circle cx=\"28\" cy=\"72\" r=\"10\" fill=\"#26231f\"/><circle cx=\"72\" cy=\"72\" r=\"10\" fill=\"#26231f\"/><circle cx=\"28\" cy=\"72\" r=\"4\" fill=\"#cfc8bc\"/><circle cx=\"72\" cy=\"72\" r=\"4\" fill=\"#cfc8bc\"/><rect x=\"85\" y=\"56\" width=\"8\" height=\"5\" rx=\"2\" fill=\"#ffe27a\"/></svg>",
+    "enter": {
+      "name": "pop",
+      "dur": {
+        "secs": 0.45
+      },
+      "ease": [
+        0.2,
+        0.8,
+        0.2,
+        1.0
+      ],
+      "hold_before": true,
+      "keys": [
+        {
+          "at": 0.0,
+          "opacity": 0.0,
+          "scale": [
+            0.4,
+            0.4
+          ]
+        },
+        {
+          "at": 0.65,
+          "opacity": 1.0,
+          "scale": [
+            1.1,
+            1.1
+          ]
+        },
+        {
+          "at": 1.0,
+          "scale": [
+            1.0,
+            1.0
+          ]
+        }
+      ]
+    },
+    "idle_anim": {
+      "name": "bounce",
+      "delay": {
+        "secs": 0.45
+      },
+      "dur": {
+        "secs": 1.0
+      },
+      "ease": [
+        0.42,
+        0.0,
+        0.58,
+        1.0
+      ],
+      "forever": true,
+      "keys": [
+        {
+          "at": 0.0,
+          "translate": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "at": 0.5,
+          "translate": [
+            0.0,
+            "-6%"
+          ]
+        },
+        {
+          "at": 1.0,
+          "translate": [
+            0.0,
+            0.0
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "clock",
+    "name": "闹钟",
+    "group": "life",
+    "idle": "wiggle",
+    "draw": false,
+    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 100\" overflow=\"visible\"><g stroke=\"#fff\" stroke-width=\"9\" stroke-linejoin=\"round\" stroke-linecap=\"round\" paint-order=\"stroke\"><path d=\"M22 26 34 16M78 26 66 16M30 82l-6 8M70 82l6 8\" fill=\"none\" stroke=\"#fff\" stroke-width=\"14\"/><circle cx=\"50\" cy=\"54\" r=\"32\" fill=\"#ff6b35\"/></g><path d=\"M22 26 34 16M78 26 66 16M30 82l-6 8M70 82l6 8\" fill=\"none\" stroke=\"#c8451a\" stroke-width=\"7\" stroke-linecap=\"round\"/><circle cx=\"50\" cy=\"54\" r=\"32\" fill=\"#ff6b35\"/><circle cx=\"50\" cy=\"54\" r=\"24\" fill=\"#fff8ee\"/><path d=\"M50 38v17l11 7\" fill=\"none\" stroke=\"#26231f\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>",
+    "enter": {
+      "name": "pop",
+      "dur": {
+        "secs": 0.45
+      },
+      "ease": [
+        0.2,
+        0.8,
+        0.2,
+        1.0
+      ],
+      "hold_before": true,
+      "keys": [
+        {
+          "at": 0.0,
+          "opacity": 0.0,
+          "scale": [
+            0.4,
+            0.4
+          ]
+        },
+        {
+          "at": 0.65,
+          "opacity": 1.0,
+          "scale": [
+            1.1,
+            1.1
+          ]
+        },
+        {
+          "at": 1.0,
+          "scale": [
+            1.0,
+            1.0
+          ]
+        }
+      ]
+    },
+    "idle_anim": {
+      "name": "wiggle",
+      "delay": {
+        "secs": 0.45
+      },
+      "dur": {
+        "secs": 1.2
+      },
+      "ease": [
+        0.42,
+        0.0,
+        0.58,
+        1.0
+      ],
+      "forever": true,
+      "keys": [
+        {
+          "at": 0.0,
+          "rotate": -5.0
+        },
+        {
+          "at": 0.5,
+          "rotate": 5.0
+        },
+        {
+          "at": 1.0,
+          "rotate": -5.0
+        }
+      ]
+    }
+  }
+]

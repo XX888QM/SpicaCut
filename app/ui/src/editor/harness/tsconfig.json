@@ -1,0 +1,9 @@
+{
+  "compilerOptions": {
+    "target": "ES2022", "lib": ["ES2023", "DOM", "DOM.Iterable"], "module": "ESNext", "moduleResolution": "Bundler",
+    "jsx": "react-jsx", "strict": true, "noEmit": true, "allowImportingTsExtensions": true, "skipLibCheck": true, "noUncheckedIndexedAccess": true,
+    "types": ["vite/client"], "paths": { "react": ["./node_modules/@types/react"], "react/*": ["./node_modules/@types/react/*"], "react-dom/*": ["./node_modules/@types/react-dom/*"], "lucide-react": ["./node_modules/lucide-react"], "@tauri-apps/api/*": ["./node_modules/@tauri-apps/api/*"] }
+  },
+  "include": ["../**/*.ts", "../**/*.tsx", "./*.ts", "./*.tsx", "../../lib/ops.ts", "../../api/types.ts"],
+  "exclude": ["node_modules", "tests", "playwright.config.ts", "vite.config.ts", "*.test.ts", "../**/*.test.ts", "sources.ts"]
+}

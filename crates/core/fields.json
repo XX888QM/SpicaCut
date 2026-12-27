@@ -1,0 +1,5310 @@
+{
+  "about": "core 能改的属性。clip 给 set（{op:set, clip, path, value}），track 给 set_track，project 给 set_project。path 里的 * 是数组序号或者随便的键。on：哪些素材的片段有这一项（不写是都有）。min/max 含两头，min_exclusive/max_exclusive 不含；enforced 为 true 时 core 自己会拒绝超出的，否则超出 core 不拦但画出来不对。optional：可以给 null 去掉。under：它在一个可选的对象里，那个对象不在时要先整个加上（照它的 required）。keyframe：这一项能打关键帧，用 set_keyframe 的 prop 名。effects：visual.effects 认得的 name 和 params（照 crates/render/界面参数.md）；effects_not_drawn 是画面不画的（界面要藏）；files 是值为文件路径的地方（相对草稿文件夹），别的 path 都不是文件；not_drawn 是能写、画面还不画的字段（界面不许出控件）。",
+  "clip": [
+    {
+      "default": false,
+      "on": [
+        "video",
+        "audio",
+        "compound"
+      ],
+      "path": "/audio/denoise",
+      "type": "bool"
+    },
+    {
+      "default": 0,
+      "min": 0.0,
+      "note": "比片段长会被夹到片段长",
+      "on": [
+        "video",
+        "audio",
+        "compound"
+      ],
+      "path": "/audio/fade_in",
+      "type": "integer",
+      "unit": "微秒"
+    },
+    {
+      "default": 0,
+      "min": 0.0,
+      "note": "比片段长会被夹到片段长",
+      "on": [
+        "video",
+        "audio",
+        "compound"
+      ],
+      "path": "/audio/fade_out",
+      "type": "integer",
+      "unit": "微秒"
+    },
+    {
+      "note": "单段静音：true 这一段不出声，音量、音量点留着",
+      "on": [
+        "video",
+        "audio",
+        "compound"
+      ],
+      "path": "/audio/muted",
+      "type": "bool"
+    },
+    {
+      "note": "变声；去掉给 null",
+      "on": [
+        "video",
+        "audio",
+        "compound"
+      ],
+      "optional": true,
+      "path": "/audio/voice",
+      "type": "enum",
+      "values": [
+        "girl",
+        "child",
+        "uncle",
+        "oldman",
+        "whisper",
+        "chipmunk",
+        "monster",
+        "robot",
+        "alien",
+        "shake",
+        "phone",
+        "walkie",
+        "radio",
+        "megaphone",
+        "underwater",
+        "ktv",
+        "hall",
+        "cave",
+        "echo",
+        "chorus"
+      ]
+    },
+    {
+      "default": 1.0,
+      "enforced": true,
+      "keyframe": "volume",
+      "max": 10.0,
+      "min": 0.0,
+      "note": "1 = 原声，0 = 静音；随时间变打 volume 关键帧",
+      "on": [
+        "video",
+        "audio",
+        "compound"
+      ],
+      "path": "/audio/volume",
+      "type": "number",
+      "unit": "倍（线性）"
+    },
+    {
+      "path": "/disabled",
+      "type": "bool"
+    },
+    {
+      "path": "/name",
+      "type": "string"
+    },
+    {
+      "default": 0.0,
+      "max": 1.0,
+      "min": -1.0,
+      "note": "黑色（最暗那一截）；0 不变；界面 −100–100 要除以 100",
+      "on": [
+        "video",
+        "image",
+        "freeze",
+        "text",
+        "cue",
+        "sticker",
+        "effect",
+        "template",
+        "solid",
+        "compound"
+      ],
+      "path": "/visual/adjust/blacks",
+      "type": "number"
+    },
+    {
+      "default": 0.0,
+      "keyframe": "blur",
+      "max": 40.0,
+      "min": 0.0,
+      "note": "模糊（σ，同 CSS blur()）；滑块 0–40 够用，更大的 core 也收、照样画（界面参数.md）",
+      "on": [
+        "video",
+        "image",
+        "freeze",
+        "text",
+        "cue",
+        "sticker",
+        "effect",
+        "template",
+        "solid",
+        "compound"
+      ],
+      "path": "/visual/adjust/blur",
+      "type": "number",
+      "unit": "舞台像素"
+    },
+    {
+      "default": 0.0,
+      "keyframe": "brightness",
+      "max": 1.0,
+      "min": -1.0,
+      "note": "0 不变；界面滑块 −100–100 要除以 100",
+      "on": [
+        "video",
+        "image",
+        "freeze",
+        "text",
+        "cue",
+        "sticker",
+        "effect",
+        "template",
+        "solid",
+        "compound"
+      ],
+      "path": "/visual/adjust/brightness",
+      "type": "number"
+    },
+    {
+      "default": 0.0,
+      "max": 1.0,
+      "min": -1.0,
+      "note": "光感（中间调亮暗，最黑最白不动）；0 不变；界面 −100–100 要除以 100",
+      "on": [
+        "video",
+        "image",
+        "freeze",
+        "text",
+        "cue",
+        "sticker",
+        "effect",
+        "template",
+        "solid",
+        "compound"
+      ],
+      "path": "/visual/adjust/brilliance",
+      "type": "number"
+    },
+    {
+      "default": 0.0,
+      "keyframe": "contrast",
+      "max": 1.0,
+      "min": -1.0,
+      "note": "0 不变",
+      "on": [
+        "video",
+        "image",
+        "freeze",
+        "text",
+        "cue",
+        "sticker",
+        "effect",
+        "template",
+        "solid",
+        "compound"
+      ],
+      "path": "/visual/adjust/contrast",
+      "type": "number"
+    },
+    {
+      "default": 0.0,
+      "keyframe": "exposure",
+      "max": 1.0,
+      "min": -1.0,
+      "note": "1 = 加 2 档曝光",
+      "on": [
+        "video",
+        "image",
+        "freeze",
+        "text",
+        "cue",
+        "sticker",
+        "effect",
+        "template",
+        "solid",
+        "compound"
+      ],
+      "path": "/visual/adjust/exposure",
+      "type": "number"
+    },
+    {
+      "default": 0.0,
+      "max": 1.0,
+      "min": 0.0,
+      "note": "褪色（黑提起来、白压下去、颜色淡一点）；0 不变；界面 0–100 要除以 100",
+      "on": [
+        "video",
+        "image",
+        "freeze",
+        "text",
+        "cue",
+        "sticker",
+        "effect",
+        "template",
+        "solid",
+        "compound"
+      ],
+      "path": "/visual/adjust/fade",
+      "type": "number",
+      "unit": "比例 0–1"
+    },
+    {
+      "default": 0.0,
+      "keyframe": "glow",
+      "max": 40.0,
+      "min": 0.0,
+      "note": "发光（光晕 σ）；滑块 0–40 够用，更大的 core 也收、照样画（界面参数.md）",
+      "on": [
+        "video",
+        "image",
+        "freeze",
+        "text",
+        "cue",
+        "sticker",
+        "effect",
+        "template",
+        "solid",
+        "compound"
+      ],
+      "path": "/visual/adjust/glow",
+      "type": "number",
+      "unit": "舞台像素"
+    },
+    {
+      "default": 0.0,
+      "keyframe": "grain",
+      "max": 1.0,
+      "min": 0.0,
+      "note": "0 不变",
+      "on": [
+        "video",
+        "image",
+        "freeze",
+        "text",
+        "cue",
+        "sticker",
+        "effect",
+        "template",
+        "solid",
+        "compound"
+      ],
+      "path": "/visual/adjust/grain",
+      "type": "number"
+    },
+    {
+      "default": 0.0,
+      "keyframe": "grayscale",
+      "max": 1.0,
+      "min": 0.0,
+      "on": [
+        "video",
+        "image",
+        "freeze",
+        "text",
+        "cue",
+        "sticker",
+        "effect",
+        "template",
+        "solid",
+        "compound"
+      ],
+      "path": "/visual/adjust/grayscale",
+      "type": "number",
+      "unit": "比例 0–1"
+    },
+    {
+      "default": 0.0,
+      "keyframe": "highlights",
+      "max": 1.0,
+      "min": -1.0,
+      "note": "0 不变",
+      "on": [
+        "video",
+        "image",
+        "freeze",
+        "text",
+        "cue",
+        "sticker",
+        "effect",
+        "template",
+        "solid",
+        "compound"
+      ],
+      "path": "/visual/adjust/highlights",
+      "type": "number"
+    },
+    {
+      "default": 0.0,
+      "keyframe": "hue",
+      "max": 180.0,
+      "min": -180.0,
+      "note": "色相旋转（CSS hue-rotate）；超出的 core 也收，按转一圈算（界面参数.md）",
+      "on": [
+        "video",
+        "image",
+        "freeze",
+        "text",
+        "cue",
+        "sticker",
+        "effect",
+        "template",
+        "solid",
+        "compound"
+      ],
+      "path": "/visual/adjust/hue",
+      "type": "number",
+      "unit": "度"
+    },
+    {
+      "default": 0.0,
+      "keyframe": "invert",
+      "max": 1.0,
+      "min": 0.0,
+      "on": [
+        "video",
+        "image",
+        "freeze",
+        "text",
+        "cue",
+        "sticker",
+        "effect",
+        "template",
+        "solid",
+        "compound"
+      ],
+      "path": "/visual/adjust/invert",
+      "type": "number",
+      "unit": "比例 0–1"
+    },
+    {
+      "default": 0.0,
+      "keyframe": "saturation",
+      "max": 1.0,
+      "min": -1.0,
+      "note": "0 不变",
+      "on": [
+        "video",
+        "image",
+        "freeze",
+        "text",
+        "cue",
+        "sticker",
+        "effect",
+        "template",
+        "solid",
+        "compound"
+      ],
+      "path": "/visual/adjust/saturation",
+      "type": "number"
+    },
+    {
+      "default": 0.0,
+      "keyframe": "shadows",
+      "max": 1.0,
+      "min": -1.0,
+      "note": "0 不变",
+      "on": [
+        "video",
+        "image",
+        "freeze",
+        "text",
+        "cue",
+        "sticker",
+        "effect",
+        "template",
+        "solid",
+        "compound"
+      ],
+      "path": "/visual/adjust/shadows",
+      "type": "number"
+    },
+    {
+      "default": 0.0,
+      "keyframe": "sharpen",
+      "max": 1.0,
+      "min": 0.0,
+      "note": "0 不变",
+      "on": [
+        "video",
+        "image",
+        "freeze",
+        "text",
+        "cue",
+        "sticker",
+        "effect",
+        "template",
+        "solid",
+        "compound"
+      ],
+      "path": "/visual/adjust/sharpen",
+      "type": "number"
+    },
+    {
+      "default": 0.0,
+      "keyframe": "temperature",
+      "max": 1.0,
+      "min": -1.0,
+      "note": "0 不变",
+      "on": [
+        "video",
+        "image",
+        "freeze",
+        "text",
+        "cue",
+        "sticker",
+        "effect",
+        "template",
+        "solid",
+        "compound"
+      ],
+      "path": "/visual/adjust/temperature",
+      "type": "number"
+    },
+    {
+      "default": 0.0,
+      "keyframe": "tint",
+      "max": 1.0,
+      "min": -1.0,
+      "note": "0 不变",
+      "on": [
+        "video",
+        "image",
+        "freeze",
+        "text",
+        "cue",
+        "sticker",
+        "effect",
+        "template",
+        "solid",
+        "compound"
+      ],
+      "path": "/visual/adjust/tint",
+      "type": "number"
+    },
+    {
+      "default": 0.0,
+      "max": 1.0,
+      "min": -1.0,
+      "note": "自然饱和度（灰的颜色变得多、艳的少）；0 不变；界面 −100–100 要除以 100",
+      "on": [
+        "video",
+        "image",
+        "freeze",
+        "text",
+        "cue",
+        "sticker",
+        "effect",
+        "template",
+        "solid",
+        "compound"
+      ],
+      "path": "/visual/adjust/vibrance",
+      "type": "number"
+    },
+    {
+      "default": 0.0,
+      "keyframe": "vignette",
+      "max": 1.0,
+      "min": 0.0,
+      "note": "0 不变",
+      "on": [
+        "video",
+        "image",
+        "freeze",
+        "text",
+        "cue",
+        "sticker",
+        "effect",
+        "template",
+        "solid",
+        "compound"
+      ],
+      "path": "/visual/adjust/vignette",
+      "type": "number"
+    },
+    {
+      "default": 0.0,
+      "max": 1.0,
+      "min": -1.0,
+      "note": "白色（最亮那一截）；0 不变；界面 −100–100 要除以 100",
+      "on": [
+        "video",
+        "image",
+        "freeze",
+        "text",
+        "cue",
+        "sticker",
+        "effect",
+        "template",
+        "solid",
+        "compound"
+      ],
+      "path": "/visual/adjust/whites",
+      "type": "number"
+    },
+    {
+      "note": "整个写给对象，required 里的要给",
+      "on": [
+        "video",
+        "image",
+        "freeze",
+        "text",
+        "cue",
+        "sticker",
+        "effect",
+        "template",
+        "solid",
+        "compound"
+      ],
+      "optional": true,
+      "path": "/visual/anim/in",
+      "required": [
+        "name",
+        "duration"
+      ],
+      "type": "object"
+    },
+    {
+      "min_exclusive": 0.0,
+      "on": [
+        "video",
+        "image",
+        "freeze",
+        "text",
+        "cue",
+        "sticker",
+        "effect",
+        "template",
+        "solid",
+        "compound"
+      ],
+      "path": "/visual/anim/in/duration",
+      "type": "integer",
+      "under": "/visual/anim/in",
+      "unit": "微秒"
+    },
+    {
+      "note": "素材库里的名字（render-fx 的 catalog.json / 花字预设），这里不列",
+      "on": [
+        "video",
+        "image",
+        "freeze",
+        "text",
+        "cue",
+        "sticker",
+        "effect",
+        "template",
+        "solid",
+        "compound"
+      ],
+      "path": "/visual/anim/in/name",
+      "type": "string",
+      "under": "/visual/anim/in"
+    },
+    {
+      "note": "整个写给对象，required 里的要给",
+      "on": [
+        "video",
+        "image",
+        "freeze",
+        "text",
+        "cue",
+        "sticker",
+        "effect",
+        "template",
+        "solid",
+        "compound"
+      ],
+      "optional": true,
+      "path": "/visual/anim/loop",
+      "required": [
+        "name",
+        "duration"
+      ],
+      "type": "object"
+    },
+    {
+      "min_exclusive": 0.0,
+      "on": [
+        "video",
+        "image",
+        "freeze",
+        "text",
+        "cue",
+        "sticker",
+        "effect",
+        "template",
+        "solid",
+        "compound"
+      ],
+      "path": "/visual/anim/loop/duration",
+      "type": "integer",
+      "under": "/visual/anim/loop",
+      "unit": "微秒"
+    },
+    {
+      "note": "素材库里的名字（render-fx 的 catalog.json / 花字预设），这里不列",
+      "on": [
+        "video",
+        "image",
+        "freeze",
+        "text",
+        "cue",
+        "sticker",
+        "effect",
+        "template",
+        "solid",
+        "compound"
+      ],
+      "path": "/visual/anim/loop/name",
+      "type": "string",
+      "under": "/visual/anim/loop"
+    },
+    {
+      "note": "整个写给对象，required 里的要给",
+      "on": [
+        "video",
+        "image",
+        "freeze",
+        "text",
+        "cue",
+        "sticker",
+        "effect",
+        "template",
+        "solid",
+        "compound"
+      ],
+      "optional": true,
+      "path": "/visual/anim/out",
+      "required": [
+        "name",
+        "duration"
+      ],
+      "type": "object"
+    },
+    {
+      "min_exclusive": 0.0,
+      "on": [
+        "video",
+        "image",
+        "freeze",
+        "text",
+        "cue",
+        "sticker",
+        "effect",
+        "template",
+        "solid",
+        "compound"
+      ],
+      "path": "/visual/anim/out/duration",
+      "type": "integer",
+      "under": "/visual/anim/out",
+      "unit": "微秒"
+    },
+    {
+      "note": "素材库里的名字（render-fx 的 catalog.json / 花字预设），这里不列",
+      "on": [
+        "video",
+        "image",
+        "freeze",
+        "text",
+        "cue",
+        "sticker",
+        "effect",
+        "template",
+        "solid",
+        "compound"
+      ],
+      "path": "/visual/anim/out/name",
+      "type": "string",
+      "under": "/visual/anim/out"
+    },
+    {
+      "default": 0.0,
+      "enforced": true,
+      "max": 1000.0,
+      "min": 0.0,
+      "note": "模糊片段框内的下层，0 关闭",
+      "on": [
+        "video",
+        "image",
+        "freeze",
+        "text",
+        "cue",
+        "sticker",
+        "effect",
+        "template",
+        "solid",
+        "compound"
+      ],
+      "path": "/visual/backdrop_blur",
+      "type": "number",
+      "unit": "舞台像素"
+    },
+    {
+      "default": "normal",
+      "on": [
+        "video",
+        "image",
+        "freeze",
+        "text",
+        "cue",
+        "sticker",
+        "effect",
+        "template",
+        "solid",
+        "compound"
+      ],
+      "path": "/visual/blend",
+      "type": "enum",
+      "values": [
+        "normal",
+        "multiply",
+        "screen",
+        "overlay",
+        "darken",
+        "lighten",
+        "color_dodge",
+        "color_burn",
+        "hard_light",
+        "soft_light",
+        "difference",
+        "exclusion",
+        "add",
+        "hue",
+        "saturation",
+        "color",
+        "luminosity"
+      ]
+    },
+    {
+      "default": 0.0,
+      "max": 0.5,
+      "min": 0.0,
+      "note": "不是像素",
+      "on": [
+        "video",
+        "image",
+        "freeze",
+        "text",
+        "cue",
+        "sticker",
+        "effect",
+        "template",
+        "solid",
+        "compound"
+      ],
+      "path": "/visual/corner_radius",
+      "type": "number",
+      "unit": "片段框短边的比例"
+    },
+    {
+      "default": 0.0,
+      "enforced": true,
+      "keyframe": "crop_bottom",
+      "max_exclusive": 1.0,
+      "min": 0.0,
+      "note": "top + bottom < 1",
+      "on": [
+        "video",
+        "image",
+        "freeze",
+        "text",
+        "cue",
+        "sticker",
+        "effect",
+        "template",
+        "solid",
+        "compound"
+      ],
+      "path": "/visual/crop/bottom",
+      "type": "number",
+      "unit": "素材画面高的比例"
+    },
+    {
+      "default": 0.0,
+      "enforced": true,
+      "keyframe": "crop_left",
+      "max_exclusive": 1.0,
+      "min": 0.0,
+      "note": "left + right < 1；裁剪不挪位置",
+      "on": [
+        "video",
+        "image",
+        "freeze",
+        "text",
+        "cue",
+        "sticker",
+        "effect",
+        "template",
+        "solid",
+        "compound"
+      ],
+      "path": "/visual/crop/left",
+      "type": "number",
+      "unit": "素材画面宽的比例"
+    },
+    {
+      "default": 0.0,
+      "enforced": true,
+      "keyframe": "crop_right",
+      "max_exclusive": 1.0,
+      "min": 0.0,
+      "note": "left + right < 1",
+      "on": [
+        "video",
+        "image",
+        "freeze",
+        "text",
+        "cue",
+        "sticker",
+        "effect",
+        "template",
+        "solid",
+        "compound"
+      ],
+      "path": "/visual/crop/right",
+      "type": "number",
+      "unit": "素材画面宽的比例"
+    },
+    {
+      "default": 0.0,
+      "enforced": true,
+      "keyframe": "crop_top",
+      "max_exclusive": 1.0,
+      "min": 0.0,
+      "note": "top + bottom < 1",
+      "on": [
+        "video",
+        "image",
+        "freeze",
+        "text",
+        "cue",
+        "sticker",
+        "effect",
+        "template",
+        "solid",
+        "compound"
+      ],
+      "path": "/visual/crop/top",
+      "type": "number",
+      "unit": "素材画面高的比例"
+    },
+    {
+      "default": [],
+      "note": "整个数组一起写，或者用 /序号 改一项、/序号 等于长度是加一项",
+      "on": [
+        "video",
+        "image",
+        "freeze",
+        "text",
+        "cue",
+        "sticker",
+        "effect",
+        "template",
+        "solid",
+        "compound"
+      ],
+      "path": "/visual/curves/blue",
+      "type": "array"
+    },
+    {
+      "note": "整个数组一起写，或者用 /序号 改一项、/序号 等于长度是加一项",
+      "on": [
+        "video",
+        "image",
+        "freeze",
+        "text",
+        "cue",
+        "sticker",
+        "effect",
+        "template",
+        "solid",
+        "compound"
+      ],
+      "path": "/visual/curves/blue/*",
+      "type": "array"
+    },
+    {
+      "max": 1.0,
+      "min": 0.0,
+      "note": "曲线的点 [x, y]：蓝",
+      "on": [
+        "video",
+        "image",
+        "freeze",
+        "text",
+        "cue",
+        "sticker",
+        "effect",
+        "template",
+        "solid",
+        "compound"
+      ],
+      "path": "/visual/curves/blue/*/*",
+      "type": "number",
+      "unit": "ACEScct 刻度 0–1"
+    },
+    {
+      "default": [],
+      "note": "整个数组一起写，或者用 /序号 改一项、/序号 等于长度是加一项",
+      "on": [
+        "video",
+        "image",
+        "freeze",
+        "text",
+        "cue",
+        "sticker",
+        "effect",
+        "template",
+        "solid",
+        "compound"
+      ],
+      "path": "/visual/curves/green",
+      "type": "array"
+    },
+    {
+      "note": "整个数组一起写，或者用 /序号 改一项、/序号 等于长度是加一项",
+      "on": [
+        "video",
+        "image",
+        "freeze",
+        "text",
+        "cue",
+        "sticker",
+        "effect",
+        "template",
+        "solid",
+        "compound"
+      ],
+      "path": "/visual/curves/green/*",
+      "type": "array"
+    },
+    {
+      "max": 1.0,
+      "min": 0.0,
+      "note": "曲线的点 [x, y]：绿",
+      "on": [
+        "video",
+        "image",
+        "freeze",
+        "text",
+        "cue",
+        "sticker",
+        "effect",
+        "template",
+        "solid",
+        "compound"
+      ],
+      "path": "/visual/curves/green/*/*",
+      "type": "number",
+      "unit": "ACEScct 刻度 0–1"
+    },
+    {
+      "default": [],
+      "note": "整个数组一起写，或者用 /序号 改一项、/序号 等于长度是加一项",
+      "on": [
+        "video",
+        "image",
+        "freeze",
+        "text",
+        "cue",
+        "sticker",
+        "effect",
+        "template",
+        "solid",
+        "compound"
+      ],
+      "path": "/visual/curves/master",
+      "type": "array"
+    },
+    {
+      "note": "整个数组一起写，或者用 /序号 改一项、/序号 等于长度是加一项",
+      "on": [
+        "video",
+        "image",
+        "freeze",
+        "text",
+        "cue",
+        "sticker",
+        "effect",
+        "template",
+        "solid",
+        "compound"
+      ],
+      "path": "/visual/curves/master/*",
+      "type": "array"
+    },
+    {
+      "max": 1.0,
+      "min": 0.0,
+      "note": "曲线的点 [x, y]：总的",
+      "on": [
+        "video",
+        "image",
+        "freeze",
+        "text",
+        "cue",
+        "sticker",
+        "effect",
+        "template",
+        "solid",
+        "compound"
+      ],
+      "path": "/visual/curves/master/*/*",
+      "type": "number",
+      "unit": "ACEScct 刻度 0–1"
+    },
+    {
+      "default": [],
+      "note": "整个数组一起写，或者用 /序号 改一项、/序号 等于长度是加一项",
+      "on": [
+        "video",
+        "image",
+        "freeze",
+        "text",
+        "cue",
+        "sticker",
+        "effect",
+        "template",
+        "solid",
+        "compound"
+      ],
+      "path": "/visual/curves/red",
+      "type": "array"
+    },
+    {
+      "note": "整个数组一起写，或者用 /序号 改一项、/序号 等于长度是加一项",
+      "on": [
+        "video",
+        "image",
+        "freeze",
+        "text",
+        "cue",
+        "sticker",
+        "effect",
+        "template",
+        "solid",
+        "compound"
+      ],
+      "path": "/visual/curves/red/*",
+      "type": "array"
+    },
+    {
+      "max": 1.0,
+      "min": 0.0,
+      "note": "曲线的点 [x, y]：红",
+      "on": [
+        "video",
+        "image",
+        "freeze",
+        "text",
+        "cue",
+        "sticker",
+        "effect",
+        "template",
+        "solid",
+        "compound"
+      ],
+      "path": "/visual/curves/red/*/*",
+      "type": "number",
+      "unit": "ACEScct 刻度 0–1"
+    },
+    {
+      "note": "整个数组一起写，或者用 /序号 改一项、/序号 等于长度是加一项",
+      "on": [
+        "video",
+        "image",
+        "freeze",
+        "text",
+        "cue",
+        "sticker",
+        "effect",
+        "template",
+        "solid",
+        "compound"
+      ],
+      "path": "/visual/effects",
+      "type": "array"
+    },
+    {
+      "note": "整个写给对象，required 里的要给",
+      "on": [
+        "video",
+        "image",
+        "freeze",
+        "text",
+        "cue",
+        "sticker",
+        "effect",
+        "template",
+        "solid",
+        "compound"
+      ],
+      "path": "/visual/effects/*",
+      "required": [
+        "name"
+      ],
+      "type": "object"
+    },
+    {
+      "note": "素材库里的名字（render-fx 的 catalog.json / 花字预设），这里不列",
+      "on": [
+        "video",
+        "image",
+        "freeze",
+        "text",
+        "cue",
+        "sticker",
+        "effect",
+        "template",
+        "solid",
+        "compound"
+      ],
+      "path": "/visual/effects/*/name",
+      "type": "string"
+    },
+    {
+      "note": "画面效果的参数见顶上的 effects（照 crates/render/界面参数.md）：0–1（美颜的 warm、美型的 chin、抠像的 shrink 是 -1–1），抠像的 mode 是 0–4 整数，*_rgb 是 0xRRGGBB 整数；界面 0–100% 要除以 100",
+      "on": [
+        "video",
+        "image",
+        "freeze",
+        "text",
+        "cue",
+        "sticker",
+        "effect",
+        "template",
+        "solid",
+        "compound"
+      ],
+      "path": "/visual/effects/*/params/*",
+      "type": "number"
+    },
+    {
+      "note": "整个写给对象，required 里的要给",
+      "on": [
+        "video",
+        "image",
+        "freeze",
+        "text",
+        "cue",
+        "sticker",
+        "effect",
+        "template",
+        "solid",
+        "compound"
+      ],
+      "optional": true,
+      "path": "/visual/fade",
+      "required": [
+        "size"
+      ],
+      "type": "object"
+    },
+    {
+      "on": [
+        "video",
+        "image",
+        "freeze",
+        "text",
+        "cue",
+        "sticker",
+        "effect",
+        "template",
+        "solid",
+        "compound"
+      ],
+      "path": "/visual/fade/bottom",
+      "type": "bool",
+      "under": "/visual/fade"
+    },
+    {
+      "on": [
+        "video",
+        "image",
+        "freeze",
+        "text",
+        "cue",
+        "sticker",
+        "effect",
+        "template",
+        "solid",
+        "compound"
+      ],
+      "path": "/visual/fade/left",
+      "type": "bool",
+      "under": "/visual/fade"
+    },
+    {
+      "on": [
+        "video",
+        "image",
+        "freeze",
+        "text",
+        "cue",
+        "sticker",
+        "effect",
+        "template",
+        "solid",
+        "compound"
+      ],
+      "path": "/visual/fade/right",
+      "type": "bool",
+      "under": "/visual/fade"
+    },
+    {
+      "enforced": true,
+      "max": 50.0,
+      "min": 0.5,
+      "note": "左右按宽，上下按高",
+      "on": [
+        "video",
+        "image",
+        "freeze",
+        "text",
+        "cue",
+        "sticker",
+        "effect",
+        "template",
+        "solid",
+        "compound"
+      ],
+      "path": "/visual/fade/size",
+      "type": "number",
+      "under": "/visual/fade",
+      "unit": "%"
+    },
+    {
+      "on": [
+        "video",
+        "image",
+        "freeze",
+        "text",
+        "cue",
+        "sticker",
+        "effect",
+        "template",
+        "solid",
+        "compound"
+      ],
+      "path": "/visual/fade/top",
+      "type": "bool",
+      "under": "/visual/fade"
+    },
+    {
+      "on": [
+        "video",
+        "image",
+        "freeze",
+        "text",
+        "cue",
+        "sticker",
+        "effect",
+        "template",
+        "solid",
+        "compound"
+      ],
+      "optional": true,
+      "path": "/visual/fill",
+      "shape": "{\"type\":\"color\",\"color\":\"#RRGGBB\"} | {\"type\":\"blur\"} | {\"type\":\"cover\"}，片段纯色铺底、模糊铺底或放大铺满，null 去掉",
+      "type": "object"
+    },
+    {
+      "note": "整个写给对象，required 里的要给",
+      "on": [
+        "video",
+        "image",
+        "freeze",
+        "text",
+        "cue",
+        "sticker",
+        "effect",
+        "template",
+        "solid",
+        "compound"
+      ],
+      "optional": true,
+      "path": "/visual/filter",
+      "required": [
+        "name"
+      ],
+      "type": "object"
+    },
+    {
+      "max": 1.0,
+      "min": 0.0,
+      "on": [
+        "video",
+        "image",
+        "freeze",
+        "text",
+        "cue",
+        "sticker",
+        "effect",
+        "template",
+        "solid",
+        "compound"
+      ],
+      "path": "/visual/filter/intensity",
+      "type": "number",
+      "under": "/visual/filter",
+      "unit": "比例 0–1"
+    },
+    {
+      "note": "素材库里的名字（render-fx 的 catalog.json / 花字预设），这里不列",
+      "on": [
+        "video",
+        "image",
+        "freeze",
+        "text",
+        "cue",
+        "sticker",
+        "effect",
+        "template",
+        "solid",
+        "compound"
+      ],
+      "path": "/visual/filter/name",
+      "type": "string",
+      "under": "/visual/filter"
+    },
+    {
+      "default": 0.0,
+      "max": 1.0,
+      "min": -1.0,
+      "note": "HSL：往相邻的颜色转，1 = 往后一种（红→橙）转 45%、最多 0.06 圈；0 不变；界面 −100–100 要除以 100",
+      "on": [
+        "video",
+        "image",
+        "freeze",
+        "text",
+        "cue",
+        "sticker",
+        "effect",
+        "template",
+        "solid",
+        "compound"
+      ],
+      "path": "/visual/hsl/blue/hue",
+      "type": "number"
+    },
+    {
+      "default": 0.0,
+      "max": 1.0,
+      "min": -1.0,
+      "note": "HSL：这种颜色亮（正）暗（负），灰的不变；0 不变",
+      "on": [
+        "video",
+        "image",
+        "freeze",
+        "text",
+        "cue",
+        "sticker",
+        "effect",
+        "template",
+        "solid",
+        "compound"
+      ],
+      "path": "/visual/hsl/blue/lightness",
+      "type": "number"
+    },
+    {
+      "default": 0.0,
+      "max": 1.0,
+      "min": -1.0,
+      "note": "HSL：1 = 这种颜色饱和度翻倍，-1 = 去掉这种颜色；0 不变",
+      "on": [
+        "video",
+        "image",
+        "freeze",
+        "text",
+        "cue",
+        "sticker",
+        "effect",
+        "template",
+        "solid",
+        "compound"
+      ],
+      "path": "/visual/hsl/blue/saturation",
+      "type": "number"
+    },
+    {
+      "default": 0.0,
+      "max": 1.0,
+      "min": -1.0,
+      "note": "HSL：往相邻的颜色转，1 = 往后一种（红→橙）转 45%、最多 0.06 圈；0 不变；界面 −100–100 要除以 100",
+      "on": [
+        "video",
+        "image",
+        "freeze",
+        "text",
+        "cue",
+        "sticker",
+        "effect",
+        "template",
+        "solid",
+        "compound"
+      ],
+      "path": "/visual/hsl/cyan/hue",
+      "type": "number"
+    },
+    {
+      "default": 0.0,
+      "max": 1.0,
+      "min": -1.0,
+      "note": "HSL：这种颜色亮（正）暗（负），灰的不变；0 不变",
+      "on": [
+        "video",
+        "image",
+        "freeze",
+        "text",
+        "cue",
+        "sticker",
+        "effect",
+        "template",
+        "solid",
+        "compound"
+      ],
+      "path": "/visual/hsl/cyan/lightness",
+      "type": "number"
+    },
+    {
+      "default": 0.0,
+      "max": 1.0,
+      "min": -1.0,
+      "note": "HSL：1 = 这种颜色饱和度翻倍，-1 = 去掉这种颜色；0 不变",
+      "on": [
+        "video",
+        "image",
+        "freeze",
+        "text",
+        "cue",
+        "sticker",
+        "effect",
+        "template",
+        "solid",
+        "compound"
+      ],
+      "path": "/visual/hsl/cyan/saturation",
+      "type": "number"
+    },
+    {
+      "default": 0.0,
+      "max": 1.0,
+      "min": -1.0,
+      "note": "HSL：往相邻的颜色转，1 = 往后一种（红→橙）转 45%、最多 0.06 圈；0 不变；界面 −100–100 要除以 100",
+      "on": [
+        "video",
+        "image",
+        "freeze",
+        "text",
+        "cue",
+        "sticker",
+        "effect",
+        "template",
+        "solid",
+        "compound"
+      ],
+      "path": "/visual/hsl/green/hue",
+      "type": "number"
+    },
+    {
+      "default": 0.0,
+      "max": 1.0,
+      "min": -1.0,
+      "note": "HSL：这种颜色亮（正）暗（负），灰的不变；0 不变",
+      "on": [
+        "video",
+        "image",
+        "freeze",
+        "text",
+        "cue",
+        "sticker",
+        "effect",
+        "template",
+        "solid",
+        "compound"
+      ],
+      "path": "/visual/hsl/green/lightness",
+      "type": "number"
+    },
+    {
+      "default": 0.0,
+      "max": 1.0,
+      "min": -1.0,
+      "note": "HSL：1 = 这种颜色饱和度翻倍，-1 = 去掉这种颜色；0 不变",
+      "on": [
+        "video",
+        "image",
+        "freeze",
+        "text",
+        "cue",
+        "sticker",
+        "effect",
+        "template",
+        "solid",
+        "compound"
+      ],
+      "path": "/visual/hsl/green/saturation",
+      "type": "number"
+    },
+    {
+      "default": 0.0,
+      "max": 1.0,
+      "min": -1.0,
+      "note": "HSL：往相邻的颜色转，1 = 往后一种（红→橙）转 45%、最多 0.06 圈；0 不变；界面 −100–100 要除以 100",
+      "on": [
+        "video",
+        "image",
+        "freeze",
+        "text",
+        "cue",
+        "sticker",
+        "effect",
+        "template",
+        "solid",
+        "compound"
+      ],
+      "path": "/visual/hsl/magenta/hue",
+      "type": "number"
+    },
+    {
+      "default": 0.0,
+      "max": 1.0,
+      "min": -1.0,
+      "note": "HSL：这种颜色亮（正）暗（负），灰的不变；0 不变",
+      "on": [
+        "video",
+        "image",
+        "freeze",
+        "text",
+        "cue",
+        "sticker",
+        "effect",
+        "template",
+        "solid",
+        "compound"
+      ],
+      "path": "/visual/hsl/magenta/lightness",
+      "type": "number"
+    },
+    {
+      "default": 0.0,
+      "max": 1.0,
+      "min": -1.0,
+      "note": "HSL：1 = 这种颜色饱和度翻倍，-1 = 去掉这种颜色；0 不变",
+      "on": [
+        "video",
+        "image",
+        "freeze",
+        "text",
+        "cue",
+        "sticker",
+        "effect",
+        "template",
+        "solid",
+        "compound"
+      ],
+      "path": "/visual/hsl/magenta/saturation",
+      "type": "number"
+    },
+    {
+      "default": 0.0,
+      "max": 1.0,
+      "min": -1.0,
+      "note": "HSL：往相邻的颜色转，1 = 往后一种（红→橙）转 45%、最多 0.06 圈；0 不变；界面 −100–100 要除以 100",
+      "on": [
+        "video",
+        "image",
+        "freeze",
+        "text",
+        "cue",
+        "sticker",
+        "effect",
+        "template",
+        "solid",
+        "compound"
+      ],
+      "path": "/visual/hsl/orange/hue",
+      "type": "number"
+    },
+    {
+      "default": 0.0,
+      "max": 1.0,
+      "min": -1.0,
+      "note": "HSL：这种颜色亮（正）暗（负），灰的不变；0 不变",
+      "on": [
+        "video",
+        "image",
+        "freeze",
+        "text",
+        "cue",
+        "sticker",
+        "effect",
+        "template",
+        "solid",
+        "compound"
+      ],
+      "path": "/visual/hsl/orange/lightness",
+      "type": "number"
+    },
+    {
+      "default": 0.0,
+      "max": 1.0,
+      "min": -1.0,
+      "note": "HSL：1 = 这种颜色饱和度翻倍，-1 = 去掉这种颜色；0 不变",
+      "on": [
+        "video",
+        "image",
+        "freeze",
+        "text",
+        "cue",
+        "sticker",
+        "effect",
+        "template",
+        "solid",
+        "compound"
+      ],
+      "path": "/visual/hsl/orange/saturation",
+      "type": "number"
+    },
+    {
+      "default": 0.0,
+      "max": 1.0,
+      "min": -1.0,
+      "note": "HSL：往相邻的颜色转，1 = 往后一种（红→橙）转 45%、最多 0.06 圈；0 不变；界面 −100–100 要除以 100",
+      "on": [
+        "video",
+        "image",
+        "freeze",
+        "text",
+        "cue",
+        "sticker",
+        "effect",
+        "template",
+        "solid",
+        "compound"
+      ],
+      "path": "/visual/hsl/purple/hue",
+      "type": "number"
+    },
+    {
+      "default": 0.0,
+      "max": 1.0,
+      "min": -1.0,
+      "note": "HSL：这种颜色亮（正）暗（负），灰的不变；0 不变",
+      "on": [
+        "video",
+        "image",
+        "freeze",
+        "text",
+        "cue",
+        "sticker",
+        "effect",
+        "template",
+        "solid",
+        "compound"
+      ],
+      "path": "/visual/hsl/purple/lightness",
+      "type": "number"
+    },
+    {
+      "default": 0.0,
+      "max": 1.0,
+      "min": -1.0,
+      "note": "HSL：1 = 这种颜色饱和度翻倍，-1 = 去掉这种颜色；0 不变",
+      "on": [
+        "video",
+        "image",
+        "freeze",
+        "text",
+        "cue",
+        "sticker",
+        "effect",
+        "template",
+        "solid",
+        "compound"
+      ],
+      "path": "/visual/hsl/purple/saturation",
+      "type": "number"
+    },
+    {
+      "default": 0.0,
+      "max": 1.0,
+      "min": -1.0,
+      "note": "HSL：往相邻的颜色转，1 = 往后一种（红→橙）转 45%、最多 0.06 圈；0 不变；界面 −100–100 要除以 100",
+      "on": [
+        "video",
+        "image",
+        "freeze",
+        "text",
+        "cue",
+        "sticker",
+        "effect",
+        "template",
+        "solid",
+        "compound"
+      ],
+      "path": "/visual/hsl/red/hue",
+      "type": "number"
+    },
+    {
+      "default": 0.0,
+      "max": 1.0,
+      "min": -1.0,
+      "note": "HSL：这种颜色亮（正）暗（负），灰的不变；0 不变",
+      "on": [
+        "video",
+        "image",
+        "freeze",
+        "text",
+        "cue",
+        "sticker",
+        "effect",
+        "template",
+        "solid",
+        "compound"
+      ],
+      "path": "/visual/hsl/red/lightness",
+      "type": "number"
+    },
+    {
+      "default": 0.0,
+      "max": 1.0,
+      "min": -1.0,
+      "note": "HSL：1 = 这种颜色饱和度翻倍，-1 = 去掉这种颜色；0 不变",
+      "on": [
+        "video",
+        "image",
+        "freeze",
+        "text",
+        "cue",
+        "sticker",
+        "effect",
+        "template",
+        "solid",
+        "compound"
+      ],
+      "path": "/visual/hsl/red/saturation",
+      "type": "number"
+    },
+    {
+      "default": 0.0,
+      "max": 1.0,
+      "min": -1.0,
+      "note": "HSL：往相邻的颜色转，1 = 往后一种（红→橙）转 45%、最多 0.06 圈；0 不变；界面 −100–100 要除以 100",
+      "on": [
+        "video",
+        "image",
+        "freeze",
+        "text",
+        "cue",
+        "sticker",
+        "effect",
+        "template",
+        "solid",
+        "compound"
+      ],
+      "path": "/visual/hsl/yellow/hue",
+      "type": "number"
+    },
+    {
+      "default": 0.0,
+      "max": 1.0,
+      "min": -1.0,
+      "note": "HSL：这种颜色亮（正）暗（负），灰的不变；0 不变",
+      "on": [
+        "video",
+        "image",
+        "freeze",
+        "text",
+        "cue",
+        "sticker",
+        "effect",
+        "template",
+        "solid",
+        "compound"
+      ],
+      "path": "/visual/hsl/yellow/lightness",
+      "type": "number"
+    },
+    {
+      "default": 0.0,
+      "max": 1.0,
+      "min": -1.0,
+      "note": "HSL：1 = 这种颜色饱和度翻倍，-1 = 去掉这种颜色；0 不变",
+      "on": [
+        "video",
+        "image",
+        "freeze",
+        "text",
+        "cue",
+        "sticker",
+        "effect",
+        "template",
+        "solid",
+        "compound"
+      ],
+      "path": "/visual/hsl/yellow/saturation",
+      "type": "number"
+    },
+    {
+      "note": "整个写给对象，required 里的要给",
+      "on": [
+        "video",
+        "image",
+        "freeze",
+        "text",
+        "cue",
+        "sticker",
+        "effect",
+        "template",
+        "solid",
+        "compound"
+      ],
+      "optional": true,
+      "path": "/visual/inner_shadow",
+      "required": [
+        "color"
+      ],
+      "type": "object"
+    },
+    {
+      "enforced": true,
+      "max": 1000.0,
+      "min": 0.0,
+      "note": "内阴影的模糊半径",
+      "on": [
+        "video",
+        "image",
+        "freeze",
+        "text",
+        "cue",
+        "sticker",
+        "effect",
+        "template",
+        "solid",
+        "compound"
+      ],
+      "path": "/visual/inner_shadow/blur",
+      "type": "number",
+      "under": "/visual/inner_shadow",
+      "unit": "舞台像素"
+    },
+    {
+      "note": "#RRGGBB 或 #RRGGBBAA",
+      "on": [
+        "video",
+        "image",
+        "freeze",
+        "text",
+        "cue",
+        "sticker",
+        "effect",
+        "template",
+        "solid",
+        "compound"
+      ],
+      "path": "/visual/inner_shadow/color",
+      "type": "color",
+      "under": "/visual/inner_shadow"
+    },
+    {
+      "note": "正值扩展，负值收缩",
+      "on": [
+        "video",
+        "image",
+        "freeze",
+        "text",
+        "cue",
+        "sticker",
+        "effect",
+        "template",
+        "solid",
+        "compound"
+      ],
+      "path": "/visual/inner_shadow/spread",
+      "type": "number",
+      "under": "/visual/inner_shadow",
+      "unit": "舞台像素"
+    },
+    {
+      "note": "向右偏移",
+      "on": [
+        "video",
+        "image",
+        "freeze",
+        "text",
+        "cue",
+        "sticker",
+        "effect",
+        "template",
+        "solid",
+        "compound"
+      ],
+      "path": "/visual/inner_shadow/x",
+      "type": "number",
+      "under": "/visual/inner_shadow",
+      "unit": "舞台像素"
+    },
+    {
+      "note": "向下偏移",
+      "on": [
+        "video",
+        "image",
+        "freeze",
+        "text",
+        "cue",
+        "sticker",
+        "effect",
+        "template",
+        "solid",
+        "compound"
+      ],
+      "path": "/visual/inner_shadow/y",
+      "type": "number",
+      "under": "/visual/inner_shadow",
+      "unit": "舞台像素"
+    },
+    {
+      "default": [],
+      "items": {
+        "0": {
+          "type": "enum",
+          "values": [
+            "brightness",
+            "contrast",
+            "saturate",
+            "hue-rotate",
+            "grayscale",
+            "invert",
+            "sepia"
+          ]
+        },
+        "1": {
+          "type": "number",
+          "unit": "hue-rotate 是度（可以是负的），别的是倍数、不能是负的（1 = 不变；grayscale、invert、sepia 是 0–1 的比例）"
+        },
+        "type": "pair"
+      },
+      "note": "旧版滤镜（从旧草稿带来的 CSS 颜色滤镜链，界面叫「旧版滤镜」）：[[\"contrast\", 1.5], [\"saturate\", 1.8]] 这样按先后做，别的名字 core 拒。只读：界面不出控件，只显示一行；「去掉」写 []（core 不收 null）。画面照 CSS 公式烤进片段的 3D 表",
+      "on": [
+        "video",
+        "image",
+        "freeze",
+        "text",
+        "cue",
+        "sticker",
+        "effect",
+        "template",
+        "solid",
+        "compound"
+      ],
+      "path": "/visual/legacy_filter",
+      "type": "array"
+    },
+    {
+      "on": [
+        "video",
+        "image",
+        "freeze",
+        "text",
+        "cue",
+        "sticker",
+        "effect",
+        "template",
+        "solid",
+        "compound"
+      ],
+      "optional": true,
+      "path": "/visual/lut",
+      "type": "string"
+    },
+    {
+      "note": "整个写给对象，required 里的要给",
+      "on": [
+        "video",
+        "image",
+        "freeze",
+        "text",
+        "cue",
+        "sticker",
+        "effect",
+        "template",
+        "solid",
+        "compound"
+      ],
+      "optional": true,
+      "path": "/visual/mask",
+      "required": [
+        "shape"
+      ],
+      "type": "object"
+    },
+    {
+      "keyframe": "mask_feather",
+      "min": 0.0,
+      "on": [
+        "video",
+        "image",
+        "freeze",
+        "text",
+        "cue",
+        "sticker",
+        "effect",
+        "template",
+        "solid",
+        "compound"
+      ],
+      "path": "/visual/mask/feather",
+      "type": "number",
+      "under": "/visual/mask",
+      "unit": "片段框短边的比例"
+    },
+    {
+      "keyframe": "mask_h",
+      "min": 0.0,
+      "note": "镜面（mirror）是带子宽，片段框短边的比例",
+      "on": [
+        "video",
+        "image",
+        "freeze",
+        "text",
+        "cue",
+        "sticker",
+        "effect",
+        "template",
+        "solid",
+        "compound"
+      ],
+      "path": "/visual/mask/h",
+      "type": "number",
+      "under": "/visual/mask",
+      "unit": "片段框高的比例"
+    },
+    {
+      "on": [
+        "video",
+        "image",
+        "freeze",
+        "text",
+        "cue",
+        "sticker",
+        "effect",
+        "template",
+        "solid",
+        "compound"
+      ],
+      "path": "/visual/mask/invert",
+      "type": "bool",
+      "under": "/visual/mask"
+    },
+    {
+      "min": 0.0,
+      "note": "圆角矩形的圆角",
+      "on": [
+        "video",
+        "image",
+        "freeze",
+        "text",
+        "cue",
+        "sticker",
+        "effect",
+        "template",
+        "solid",
+        "compound"
+      ],
+      "path": "/visual/mask/radius",
+      "type": "number",
+      "under": "/visual/mask",
+      "unit": "片段框短边的比例"
+    },
+    {
+      "keyframe": "mask_rotation",
+      "on": [
+        "video",
+        "image",
+        "freeze",
+        "text",
+        "cue",
+        "sticker",
+        "effect",
+        "template",
+        "solid",
+        "compound"
+      ],
+      "path": "/visual/mask/rotation",
+      "type": "number",
+      "under": "/visual/mask",
+      "unit": "度，顺时针为正"
+    },
+    {
+      "on": [
+        "video",
+        "image",
+        "freeze",
+        "text",
+        "cue",
+        "sticker",
+        "effect",
+        "template",
+        "solid",
+        "compound"
+      ],
+      "path": "/visual/mask/shape",
+      "type": "enum",
+      "under": "/visual/mask",
+      "values": [
+        "linear",
+        "mirror",
+        "ellipse",
+        "rect",
+        "star",
+        "heart"
+      ]
+    },
+    {
+      "keyframe": "mask_w",
+      "min": 0.0,
+      "on": [
+        "video",
+        "image",
+        "freeze",
+        "text",
+        "cue",
+        "sticker",
+        "effect",
+        "template",
+        "solid",
+        "compound"
+      ],
+      "path": "/visual/mask/w",
+      "type": "number",
+      "under": "/visual/mask",
+      "unit": "片段框宽的比例"
+    },
+    {
+      "keyframe": "mask_x",
+      "note": "中心相对框中心的偏移",
+      "on": [
+        "video",
+        "image",
+        "freeze",
+        "text",
+        "cue",
+        "sticker",
+        "effect",
+        "template",
+        "solid",
+        "compound"
+      ],
+      "path": "/visual/mask/x",
+      "type": "number",
+      "under": "/visual/mask",
+      "unit": "片段框宽的比例"
+    },
+    {
+      "keyframe": "mask_y",
+      "note": "中心相对框中心的偏移",
+      "on": [
+        "video",
+        "image",
+        "freeze",
+        "text",
+        "cue",
+        "sticker",
+        "effect",
+        "template",
+        "solid",
+        "compound"
+      ],
+      "path": "/visual/mask/y",
+      "type": "number",
+      "under": "/visual/mask",
+      "unit": "片段框高的比例"
+    },
+    {
+      "note": "整个写给对象，required 里的要给",
+      "on": [
+        "video",
+        "image",
+        "freeze",
+        "text",
+        "cue",
+        "sticker",
+        "effect",
+        "template",
+        "solid",
+        "compound"
+      ],
+      "optional": true,
+      "path": "/visual/mask_stroke",
+      "required": [
+        "color",
+        "width"
+      ],
+      "type": "object"
+    },
+    {
+      "note": "#RRGGBB 或 #RRGGBBAA",
+      "on": [
+        "video",
+        "image",
+        "freeze",
+        "text",
+        "cue",
+        "sticker",
+        "effect",
+        "template",
+        "solid",
+        "compound"
+      ],
+      "path": "/visual/mask_stroke/color",
+      "type": "color",
+      "under": "/visual/mask_stroke"
+    },
+    {
+      "on": [
+        "video",
+        "image",
+        "freeze",
+        "text",
+        "cue",
+        "sticker",
+        "effect",
+        "template",
+        "solid",
+        "compound"
+      ],
+      "path": "/visual/mask_stroke/position",
+      "type": "enum",
+      "under": "/visual/mask_stroke",
+      "values": [
+        "inside",
+        "center",
+        "outside"
+      ]
+    },
+    {
+      "on": [
+        "video",
+        "image",
+        "freeze",
+        "text",
+        "cue",
+        "sticker",
+        "effect",
+        "template",
+        "solid",
+        "compound"
+      ],
+      "path": "/visual/mask_stroke/style",
+      "type": "enum",
+      "under": "/visual/mask_stroke",
+      "values": [
+        "solid",
+        "dashed",
+        "dotted"
+      ]
+    },
+    {
+      "enforced": true,
+      "max": 1000.0,
+      "min": 0.0,
+      "note": "沿蒙版边界描边，有蒙版才画",
+      "on": [
+        "video",
+        "image",
+        "freeze",
+        "text",
+        "cue",
+        "sticker",
+        "effect",
+        "template",
+        "solid",
+        "compound"
+      ],
+      "path": "/visual/mask_stroke/width",
+      "type": "number",
+      "under": "/visual/mask_stroke",
+      "unit": "舞台像素"
+    },
+    {
+      "default": 1.0,
+      "enforced": true,
+      "keyframe": "opacity",
+      "max": 1.0,
+      "min": 0.0,
+      "on": [
+        "video",
+        "image",
+        "freeze",
+        "text",
+        "cue",
+        "sticker",
+        "effect",
+        "template",
+        "solid",
+        "compound"
+      ],
+      "path": "/visual/opacity",
+      "type": "number",
+      "unit": "比例 0–1"
+    },
+    {
+      "note": "整个写给对象，required 里的要给",
+      "on": [
+        "video",
+        "image",
+        "freeze",
+        "text",
+        "cue",
+        "sticker",
+        "effect",
+        "template",
+        "solid",
+        "compound"
+      ],
+      "optional": true,
+      "path": "/visual/shadow",
+      "required": [
+        "color"
+      ],
+      "type": "object"
+    },
+    {
+      "enforced": true,
+      "max": 1000.0,
+      "min": 0.0,
+      "note": "投影的高斯模糊 σ",
+      "on": [
+        "video",
+        "image",
+        "freeze",
+        "text",
+        "cue",
+        "sticker",
+        "effect",
+        "template",
+        "solid",
+        "compound"
+      ],
+      "path": "/visual/shadow/blur",
+      "type": "number",
+      "under": "/visual/shadow",
+      "unit": "舞台像素"
+    },
+    {
+      "note": "#RRGGBB 或 #RRGGBBAA",
+      "on": [
+        "video",
+        "image",
+        "freeze",
+        "text",
+        "cue",
+        "sticker",
+        "effect",
+        "template",
+        "solid",
+        "compound"
+      ],
+      "path": "/visual/shadow/color",
+      "type": "color",
+      "under": "/visual/shadow"
+    },
+    {
+      "note": "向右偏移",
+      "on": [
+        "video",
+        "image",
+        "freeze",
+        "text",
+        "cue",
+        "sticker",
+        "effect",
+        "template",
+        "solid",
+        "compound"
+      ],
+      "path": "/visual/shadow/x",
+      "type": "number",
+      "under": "/visual/shadow",
+      "unit": "舞台像素"
+    },
+    {
+      "note": "向下偏移",
+      "on": [
+        "video",
+        "image",
+        "freeze",
+        "text",
+        "cue",
+        "sticker",
+        "effect",
+        "template",
+        "solid",
+        "compound"
+      ],
+      "path": "/visual/shadow/y",
+      "type": "number",
+      "under": "/visual/shadow",
+      "unit": "舞台像素"
+    },
+    {
+      "note": "整个写给对象，required 里的要给",
+      "on": [
+        "video",
+        "image",
+        "freeze",
+        "text",
+        "cue",
+        "sticker",
+        "effect",
+        "template",
+        "solid",
+        "compound"
+      ],
+      "optional": true,
+      "path": "/visual/stroke",
+      "required": [
+        "color",
+        "width"
+      ],
+      "type": "object"
+    },
+    {
+      "note": "#RRGGBB 或 #RRGGBBAA",
+      "on": [
+        "video",
+        "image",
+        "freeze",
+        "text",
+        "cue",
+        "sticker",
+        "effect",
+        "template",
+        "solid",
+        "compound"
+      ],
+      "path": "/visual/stroke/color",
+      "type": "color",
+      "under": "/visual/stroke"
+    },
+    {
+      "on": [
+        "video",
+        "image",
+        "freeze",
+        "text",
+        "cue",
+        "sticker",
+        "effect",
+        "template",
+        "solid",
+        "compound"
+      ],
+      "path": "/visual/stroke/position",
+      "type": "enum",
+      "under": "/visual/stroke",
+      "values": [
+        "inside",
+        "center",
+        "outside"
+      ]
+    },
+    {
+      "on": [
+        "video",
+        "image",
+        "freeze",
+        "text",
+        "cue",
+        "sticker",
+        "effect",
+        "template",
+        "solid",
+        "compound"
+      ],
+      "path": "/visual/stroke/style",
+      "type": "enum",
+      "under": "/visual/stroke",
+      "values": [
+        "solid",
+        "dashed",
+        "dotted"
+      ]
+    },
+    {
+      "enforced": true,
+      "max": 1000.0,
+      "min": 0.0,
+      "note": "片段框描边",
+      "on": [
+        "video",
+        "image",
+        "freeze",
+        "text",
+        "cue",
+        "sticker",
+        "effect",
+        "template",
+        "solid",
+        "compound"
+      ],
+      "path": "/visual/stroke/width",
+      "type": "number",
+      "under": "/visual/stroke",
+      "unit": "舞台像素"
+    },
+    {
+      "default": false,
+      "on": [
+        "video",
+        "image",
+        "freeze",
+        "text",
+        "cue",
+        "sticker",
+        "effect",
+        "template",
+        "solid",
+        "compound"
+      ],
+      "path": "/visual/transform/flip_h",
+      "type": "bool"
+    },
+    {
+      "default": false,
+      "on": [
+        "video",
+        "image",
+        "freeze",
+        "text",
+        "cue",
+        "sticker",
+        "effect",
+        "template",
+        "solid",
+        "compound"
+      ],
+      "path": "/visual/transform/flip_v",
+      "type": "bool"
+    },
+    {
+      "default": 0.0,
+      "keyframe": "rotation",
+      "on": [
+        "video",
+        "image",
+        "freeze",
+        "text",
+        "cue",
+        "sticker",
+        "effect",
+        "template",
+        "solid",
+        "compound"
+      ],
+      "path": "/visual/transform/rotation",
+      "type": "number",
+      "unit": "度，顺时针为正"
+    },
+    {
+      "default": 1.0,
+      "enforced": true,
+      "keyframe": "scale_x",
+      "min_exclusive": 0.0,
+      "note": "1 = 原始框（contain 进舞台）；镜像用 flip_h",
+      "on": [
+        "video",
+        "image",
+        "freeze",
+        "text",
+        "cue",
+        "sticker",
+        "effect",
+        "template",
+        "solid",
+        "compound"
+      ],
+      "path": "/visual/transform/scale_x",
+      "type": "number",
+      "unit": "倍"
+    },
+    {
+      "default": 1.0,
+      "enforced": true,
+      "keyframe": "scale_y",
+      "min_exclusive": 0.0,
+      "note": "1 = 原始框；翻转用 flip_v",
+      "on": [
+        "video",
+        "image",
+        "freeze",
+        "text",
+        "cue",
+        "sticker",
+        "effect",
+        "template",
+        "solid",
+        "compound"
+      ],
+      "path": "/visual/transform/scale_y",
+      "type": "number",
+      "unit": "倍"
+    },
+    {
+      "default": 0.0,
+      "keyframe": "x",
+      "note": "画面中心相对舞台中心，向右为正",
+      "on": [
+        "video",
+        "image",
+        "freeze",
+        "text",
+        "cue",
+        "sticker",
+        "effect",
+        "template",
+        "solid",
+        "compound"
+      ],
+      "path": "/visual/transform/x",
+      "type": "number",
+      "unit": "舞台像素"
+    },
+    {
+      "default": 0.0,
+      "keyframe": "y",
+      "note": "画面中心相对舞台中心，向下为正",
+      "on": [
+        "video",
+        "image",
+        "freeze",
+        "text",
+        "cue",
+        "sticker",
+        "effect",
+        "template",
+        "solid",
+        "compound"
+      ],
+      "path": "/visual/transform/y",
+      "type": "number",
+      "unit": "舞台像素"
+    },
+    {
+      "default": 0.0,
+      "max": 0.8,
+      "min": -0.8,
+      "note": "色轮亮部往蓝推；0 不变",
+      "on": [
+        "video",
+        "image",
+        "freeze",
+        "text",
+        "cue",
+        "sticker",
+        "effect",
+        "template",
+        "solid",
+        "compound"
+      ],
+      "path": "/visual/wheels/highlights/b",
+      "type": "number"
+    },
+    {
+      "default": 0.0,
+      "max": 0.8,
+      "min": -0.8,
+      "note": "色轮亮部往绿推；0 不变",
+      "on": [
+        "video",
+        "image",
+        "freeze",
+        "text",
+        "cue",
+        "sticker",
+        "effect",
+        "template",
+        "solid",
+        "compound"
+      ],
+      "path": "/visual/wheels/highlights/g",
+      "type": "number"
+    },
+    {
+      "default": 0.0,
+      "max": 0.8,
+      "min": -0.8,
+      "note": "色轮亮部外圈：亮暗；0 不变",
+      "on": [
+        "video",
+        "image",
+        "freeze",
+        "text",
+        "cue",
+        "sticker",
+        "effect",
+        "template",
+        "solid",
+        "compound"
+      ],
+      "path": "/visual/wheels/highlights/level",
+      "type": "number"
+    },
+    {
+      "default": 0.0,
+      "max": 0.8,
+      "min": -0.8,
+      "note": "色轮亮部往红推；0 不变",
+      "on": [
+        "video",
+        "image",
+        "freeze",
+        "text",
+        "cue",
+        "sticker",
+        "effect",
+        "template",
+        "solid",
+        "compound"
+      ],
+      "path": "/visual/wheels/highlights/r",
+      "type": "number"
+    },
+    {
+      "default": 0.0,
+      "max": 0.9,
+      "min": -0.9,
+      "note": "色轮中间调往蓝推；0 不变",
+      "on": [
+        "video",
+        "image",
+        "freeze",
+        "text",
+        "cue",
+        "sticker",
+        "effect",
+        "template",
+        "solid",
+        "compound"
+      ],
+      "path": "/visual/wheels/midtones/b",
+      "type": "number"
+    },
+    {
+      "default": 0.0,
+      "max": 0.9,
+      "min": -0.9,
+      "note": "色轮中间调往绿推；0 不变",
+      "on": [
+        "video",
+        "image",
+        "freeze",
+        "text",
+        "cue",
+        "sticker",
+        "effect",
+        "template",
+        "solid",
+        "compound"
+      ],
+      "path": "/visual/wheels/midtones/g",
+      "type": "number"
+    },
+    {
+      "default": 0.0,
+      "max": 0.9,
+      "min": -0.9,
+      "note": "色轮中间调外圈：亮暗；0 不变",
+      "on": [
+        "video",
+        "image",
+        "freeze",
+        "text",
+        "cue",
+        "sticker",
+        "effect",
+        "template",
+        "solid",
+        "compound"
+      ],
+      "path": "/visual/wheels/midtones/level",
+      "type": "number"
+    },
+    {
+      "default": 0.0,
+      "max": 0.9,
+      "min": -0.9,
+      "note": "色轮中间调往红推；0 不变",
+      "on": [
+        "video",
+        "image",
+        "freeze",
+        "text",
+        "cue",
+        "sticker",
+        "effect",
+        "template",
+        "solid",
+        "compound"
+      ],
+      "path": "/visual/wheels/midtones/r",
+      "type": "number"
+    },
+    {
+      "default": 0.0,
+      "max": 0.8,
+      "min": -0.8,
+      "note": "色轮暗部往蓝推（负的往黄）；0 不变",
+      "on": [
+        "video",
+        "image",
+        "freeze",
+        "text",
+        "cue",
+        "sticker",
+        "effect",
+        "template",
+        "solid",
+        "compound"
+      ],
+      "path": "/visual/wheels/shadows/b",
+      "type": "number"
+    },
+    {
+      "default": 0.0,
+      "max": 0.8,
+      "min": -0.8,
+      "note": "色轮暗部往绿推（负的往品红）；0 不变",
+      "on": [
+        "video",
+        "image",
+        "freeze",
+        "text",
+        "cue",
+        "sticker",
+        "effect",
+        "template",
+        "solid",
+        "compound"
+      ],
+      "path": "/visual/wheels/shadows/g",
+      "type": "number"
+    },
+    {
+      "default": 0.0,
+      "max": 0.8,
+      "min": -0.8,
+      "note": "色轮暗部外圈：亮暗；0 不变",
+      "on": [
+        "video",
+        "image",
+        "freeze",
+        "text",
+        "cue",
+        "sticker",
+        "effect",
+        "template",
+        "solid",
+        "compound"
+      ],
+      "path": "/visual/wheels/shadows/level",
+      "type": "number"
+    },
+    {
+      "default": 0.0,
+      "max": 0.8,
+      "min": -0.8,
+      "note": "色轮暗部往红推（负的往青）；0 不变",
+      "on": [
+        "video",
+        "image",
+        "freeze",
+        "text",
+        "cue",
+        "sticker",
+        "effect",
+        "template",
+        "solid",
+        "compound"
+      ],
+      "path": "/visual/wheels/shadows/r",
+      "type": "number"
+    },
+    {
+      "enforced": true,
+      "max": 1.0,
+      "min_exclusive": 0.0,
+      "note": "文字自动换行，不给只按手动换行",
+      "on": "text",
+      "optional": true,
+      "path": "/source/max_width",
+      "type": "number",
+      "unit": "画面宽的比例"
+    },
+    {
+      "note": "整个数组一起写，或者用 /序号 改一项、/序号 等于长度是加一项",
+      "on": "text",
+      "path": "/source/runs",
+      "type": "array"
+    },
+    {
+      "note": "整个写给对象，required 里的要给",
+      "on": "text",
+      "path": "/source/runs/*",
+      "required": [
+        "from",
+        "to"
+      ],
+      "type": "object"
+    },
+    {
+      "note": "#RRGGBB 或 #RRGGBBAA",
+      "on": "text",
+      "optional": true,
+      "path": "/source/runs/*/color",
+      "type": "color"
+    },
+    {
+      "on": "text",
+      "optional": true,
+      "path": "/source/runs/*/font",
+      "type": "string"
+    },
+    {
+      "min": 0.0,
+      "note": "从 0 数，按字数（不是字节）",
+      "on": "text",
+      "path": "/source/runs/*/from",
+      "type": "integer",
+      "unit": "第几个字"
+    },
+    {
+      "enforced": true,
+      "min_exclusive": 0.0,
+      "note": "1.5 = 比整段大一半",
+      "on": "text",
+      "optional": true,
+      "path": "/source/runs/*/size",
+      "type": "number",
+      "unit": "倍（整段字号的倍数）"
+    },
+    {
+      "enforced": true,
+      "min_exclusive": 0.0,
+      "note": "不含这个字；超出字数的部分不画",
+      "on": "text",
+      "path": "/source/runs/*/to",
+      "type": "integer",
+      "unit": "第几个字"
+    },
+    {
+      "enforced": true,
+      "max": 900.0,
+      "min": 100.0,
+      "note": "字重",
+      "on": "text",
+      "optional": true,
+      "path": "/source/runs/*/weight",
+      "type": "integer"
+    },
+    {
+      "default": "center",
+      "on": "text",
+      "path": "/source/style/align",
+      "type": "enum",
+      "values": [
+        "left",
+        "center",
+        "right"
+      ]
+    },
+    {
+      "note": "整个写给对象，required 里的要给",
+      "on": "text",
+      "optional": true,
+      "path": "/source/style/background",
+      "required": [
+        "paint"
+      ],
+      "type": "object"
+    },
+    {
+      "max": 1.0,
+      "min": 0.0,
+      "note": "底框不透明度",
+      "on": "text",
+      "path": "/source/style/background/opacity",
+      "type": "number",
+      "under": "/source/style/background",
+      "unit": "比例 0–1"
+    },
+    {
+      "min": 0.0,
+      "on": "text",
+      "path": "/source/style/background/pad_x",
+      "type": "number",
+      "under": "/source/style/background",
+      "unit": "em（字号的倍数）"
+    },
+    {
+      "min": 0.0,
+      "on": "text",
+      "path": "/source/style/background/pad_y",
+      "type": "number",
+      "under": "/source/style/background",
+      "unit": "em（字号的倍数）"
+    },
+    {
+      "on": "text",
+      "path": "/source/style/background/paint",
+      "shape": "同 fill：{\"solid\": \"#RRGGBB\"} 或 {\"linear\": {…}}",
+      "type": "object",
+      "under": "/source/style/background"
+    },
+    {
+      "min": 0.0,
+      "on": "text",
+      "path": "/source/style/background/radius",
+      "type": "number",
+      "under": "/source/style/background",
+      "unit": "em（字号的倍数）"
+    },
+    {
+      "on": "text",
+      "path": "/source/style/fill",
+      "shape": "{\"solid\": \"#RRGGBB\"} 或 {\"linear\": {\"angle\": 度（CSS：0 从下往上、180 从上往下）, \"stops\": [[位置 0–1, \"#RRGGBB\"], …]}}",
+      "type": "object"
+    },
+    {
+      "default": "",
+      "on": "text",
+      "path": "/source/style/font",
+      "type": "string"
+    },
+    {
+      "default": false,
+      "on": "text",
+      "path": "/source/style/italic",
+      "type": "bool"
+    },
+    {
+      "default": 0.0,
+      "note": "不是像素",
+      "on": "text",
+      "path": "/source/style/letter_spacing",
+      "type": "number",
+      "unit": "em（字号的倍数）"
+    },
+    {
+      "default": 1.2,
+      "min_exclusive": 0.0,
+      "on": "text",
+      "path": "/source/style/line_height",
+      "type": "number",
+      "unit": "倍（字号的倍数）"
+    },
+    {
+      "note": "整个数组一起写，或者用 /序号 改一项、/序号 等于长度是加一项",
+      "on": "text",
+      "path": "/source/style/shadows",
+      "type": "array"
+    },
+    {
+      "note": "整个写给对象，required 里的要给",
+      "on": "text",
+      "path": "/source/style/shadows/*",
+      "required": [
+        "color"
+      ],
+      "type": "object"
+    },
+    {
+      "min": 0.0,
+      "note": "不偏移的模糊阴影就是发光",
+      "on": "text",
+      "path": "/source/style/shadows/*/blur",
+      "type": "number",
+      "unit": "em（字号的倍数）"
+    },
+    {
+      "note": "#RRGGBB 或 #RRGGBBAA",
+      "on": "text",
+      "path": "/source/style/shadows/*/color",
+      "type": "color"
+    },
+    {
+      "on": "text",
+      "path": "/source/style/shadows/*/x",
+      "type": "number",
+      "unit": "em（字号的倍数）"
+    },
+    {
+      "on": "text",
+      "path": "/source/style/shadows/*/y",
+      "type": "number",
+      "unit": "em（字号的倍数）"
+    },
+    {
+      "default": 64.0,
+      "enforced": true,
+      "min_exclusive": 0.0,
+      "note": "字号；别的长度都是 em，跟着字号变",
+      "on": "text",
+      "path": "/source/style/size",
+      "type": "number",
+      "unit": "舞台像素"
+    },
+    {
+      "note": "整个数组一起写，或者用 /序号 改一项、/序号 等于长度是加一项",
+      "on": "text",
+      "path": "/source/style/strokes",
+      "type": "array"
+    },
+    {
+      "note": "整个写给对象，required 里的要给",
+      "on": "text",
+      "path": "/source/style/strokes/*",
+      "required": [
+        "color",
+        "width"
+      ],
+      "type": "object"
+    },
+    {
+      "note": "#RRGGBB 或 #RRGGBBAA",
+      "on": "text",
+      "path": "/source/style/strokes/*/color",
+      "type": "color"
+    },
+    {
+      "min": 0.0,
+      "note": "从字边往外的厚度",
+      "on": "text",
+      "path": "/source/style/strokes/*/width",
+      "type": "number",
+      "unit": "em（字号的倍数）"
+    },
+    {
+      "default": false,
+      "on": "text",
+      "path": "/source/style/underline",
+      "type": "bool"
+    },
+    {
+      "default": false,
+      "on": "text",
+      "path": "/source/style/vertical",
+      "type": "bool"
+    },
+    {
+      "default": 400,
+      "enforced": true,
+      "max": 900.0,
+      "min": 100.0,
+      "note": "字重，400 常规、700 粗；不是 bold 开关",
+      "on": "text",
+      "path": "/source/style/weight",
+      "type": "integer"
+    },
+    {
+      "default": "字",
+      "on": "text",
+      "path": "/source/text",
+      "type": "string"
+    },
+    {
+      "note": "素材库里的名字（render-fx 的 catalog.json / 花字预设），这里不列",
+      "on": "text",
+      "optional": true,
+      "path": "/source/word_art",
+      "type": "string"
+    },
+    {
+      "on": "cue",
+      "optional": true,
+      "path": "/source/second",
+      "type": "string"
+    },
+    {
+      "default": "字",
+      "on": "cue",
+      "path": "/source/text",
+      "type": "string"
+    },
+    {
+      "on": "cue",
+      "path": "/source/words",
+      "shape": "[{\"text\", \"start\", \"end\"}]，素材时间微秒；用 edit_cue 改",
+      "type": "object"
+    },
+    {
+      "default": "heart",
+      "note": "素材库里的名字（render-fx 的 catalog.json / 花字预设），这里不列",
+      "on": "sticker",
+      "path": "/source/name",
+      "type": "string"
+    },
+    {
+      "default": "snow",
+      "note": "素材库里的名字（render-fx 的 catalog.json / 花字预设），这里不列",
+      "on": "effect",
+      "path": "/source/name",
+      "type": "string"
+    },
+    {
+      "note": "特效轨的特效参数：intensity 0–1、speed 0.25–4、seed 0–999（render-fx 目录）",
+      "on": "effect",
+      "path": "/source/params/*",
+      "type": "number"
+    },
+    {
+      "on": "template",
+      "optional": true,
+      "path": "/source/params",
+      "shape": "模板参数，格式由模板模块定，core 不看",
+      "type": "object"
+    },
+    {
+      "default": "t",
+      "on": "template",
+      "path": "/source/template",
+      "type": "string"
+    },
+    {
+      "default": "#000000",
+      "note": "#RRGGBB 或 #RRGGBBAA",
+      "on": "solid",
+      "path": "/source/color",
+      "type": "color"
+    },
+    {
+      "note": "整个写给对象，required 里的要给",
+      "on": "cue",
+      "optional": true,
+      "path": "/caption_style",
+      "required": [],
+      "type": "object"
+    },
+    {
+      "note": "整个写给对象，required 里的要给",
+      "on": "cue",
+      "optional": true,
+      "path": "/caption_style/anim/in",
+      "required": [
+        "name",
+        "duration"
+      ],
+      "type": "object",
+      "under": "/caption_style"
+    },
+    {
+      "min_exclusive": 0.0,
+      "on": "cue",
+      "path": "/caption_style/anim/in/duration",
+      "type": "integer",
+      "under": "/caption_style/anim/in",
+      "unit": "微秒"
+    },
+    {
+      "note": "素材库里的名字（render-fx 的 catalog.json / 花字预设），这里不列",
+      "on": "cue",
+      "path": "/caption_style/anim/in/name",
+      "type": "string",
+      "under": "/caption_style/anim/in"
+    },
+    {
+      "note": "整个写给对象，required 里的要给",
+      "on": "cue",
+      "optional": true,
+      "path": "/caption_style/anim/loop",
+      "required": [
+        "name",
+        "duration"
+      ],
+      "type": "object",
+      "under": "/caption_style"
+    },
+    {
+      "min_exclusive": 0.0,
+      "on": "cue",
+      "path": "/caption_style/anim/loop/duration",
+      "type": "integer",
+      "under": "/caption_style/anim/loop",
+      "unit": "微秒"
+    },
+    {
+      "note": "素材库里的名字（render-fx 的 catalog.json / 花字预设），这里不列",
+      "on": "cue",
+      "path": "/caption_style/anim/loop/name",
+      "type": "string",
+      "under": "/caption_style/anim/loop"
+    },
+    {
+      "note": "整个写给对象，required 里的要给",
+      "on": "cue",
+      "optional": true,
+      "path": "/caption_style/anim/out",
+      "required": [
+        "name",
+        "duration"
+      ],
+      "type": "object",
+      "under": "/caption_style"
+    },
+    {
+      "min_exclusive": 0.0,
+      "on": "cue",
+      "path": "/caption_style/anim/out/duration",
+      "type": "integer",
+      "under": "/caption_style/anim/out",
+      "unit": "微秒"
+    },
+    {
+      "note": "素材库里的名字（render-fx 的 catalog.json / 花字预设），这里不列",
+      "on": "cue",
+      "path": "/caption_style/anim/out/name",
+      "type": "string",
+      "under": "/caption_style/anim/out"
+    },
+    {
+      "on": "cue",
+      "path": "/caption_style/balance",
+      "type": "bool",
+      "under": "/caption_style"
+    },
+    {
+      "note": "#RRGGBB 或 #RRGGBBAA",
+      "on": "cue",
+      "optional": true,
+      "path": "/caption_style/highlight",
+      "type": "color",
+      "under": "/caption_style"
+    },
+    {
+      "on": "cue",
+      "path": "/caption_style/karaoke",
+      "type": "enum",
+      "under": "/caption_style",
+      "values": [
+        "sung",
+        "word",
+        "box",
+        "pop",
+        "color",
+        "reveal",
+        "fade",
+        "rise",
+        "pop_in",
+        "blur",
+        "grow",
+        "bump",
+        "mark",
+        "underline"
+      ]
+    },
+    {
+      "enforced": true,
+      "max": 1.0,
+      "min_exclusive": 0.0,
+      "note": "不给按横竖 0.9 / 0.84",
+      "on": "cue",
+      "optional": true,
+      "path": "/caption_style/max_width",
+      "type": "number",
+      "under": "/caption_style",
+      "unit": "画面宽的比例"
+    },
+    {
+      "note": "整个写给对象，required 里的要给",
+      "on": "cue",
+      "optional": true,
+      "path": "/caption_style/second",
+      "required": [],
+      "type": "object",
+      "under": "/caption_style"
+    },
+    {
+      "on": "cue",
+      "path": "/caption_style/second/align",
+      "type": "enum",
+      "under": "/caption_style/second",
+      "values": [
+        "left",
+        "center",
+        "right"
+      ]
+    },
+    {
+      "note": "整个写给对象，required 里的要给",
+      "on": "cue",
+      "optional": true,
+      "path": "/caption_style/second/background",
+      "required": [
+        "paint"
+      ],
+      "type": "object",
+      "under": "/caption_style/second"
+    },
+    {
+      "max": 1.0,
+      "min": 0.0,
+      "note": "底框不透明度",
+      "on": "cue",
+      "path": "/caption_style/second/background/opacity",
+      "type": "number",
+      "under": "/caption_style/second/background",
+      "unit": "比例 0–1"
+    },
+    {
+      "min": 0.0,
+      "on": "cue",
+      "path": "/caption_style/second/background/pad_x",
+      "type": "number",
+      "under": "/caption_style/second/background",
+      "unit": "em（字号的倍数）"
+    },
+    {
+      "min": 0.0,
+      "on": "cue",
+      "path": "/caption_style/second/background/pad_y",
+      "type": "number",
+      "under": "/caption_style/second/background",
+      "unit": "em（字号的倍数）"
+    },
+    {
+      "on": "cue",
+      "path": "/caption_style/second/background/paint",
+      "shape": "同 fill：{\"solid\": \"#RRGGBB\"} 或 {\"linear\": {…}}",
+      "type": "object",
+      "under": "/caption_style/second/background"
+    },
+    {
+      "min": 0.0,
+      "on": "cue",
+      "path": "/caption_style/second/background/radius",
+      "type": "number",
+      "under": "/caption_style/second/background",
+      "unit": "em（字号的倍数）"
+    },
+    {
+      "on": "cue",
+      "path": "/caption_style/second/fill",
+      "shape": "{\"solid\": \"#RRGGBB\"} 或 {\"linear\": {\"angle\": 度（CSS：0 从下往上、180 从上往下）, \"stops\": [[位置 0–1, \"#RRGGBB\"], …]}}",
+      "type": "object",
+      "under": "/caption_style/second"
+    },
+    {
+      "on": "cue",
+      "path": "/caption_style/second/font",
+      "type": "string",
+      "under": "/caption_style/second"
+    },
+    {
+      "on": "cue",
+      "path": "/caption_style/second/italic",
+      "type": "bool",
+      "under": "/caption_style/second"
+    },
+    {
+      "note": "不是像素",
+      "on": "cue",
+      "path": "/caption_style/second/letter_spacing",
+      "type": "number",
+      "under": "/caption_style/second",
+      "unit": "em（字号的倍数）"
+    },
+    {
+      "min_exclusive": 0.0,
+      "on": "cue",
+      "path": "/caption_style/second/line_height",
+      "type": "number",
+      "under": "/caption_style/second",
+      "unit": "倍（字号的倍数）"
+    },
+    {
+      "note": "整个数组一起写，或者用 /序号 改一项、/序号 等于长度是加一项",
+      "on": "cue",
+      "path": "/caption_style/second/shadows",
+      "type": "array",
+      "under": "/caption_style/second"
+    },
+    {
+      "note": "整个写给对象，required 里的要给",
+      "on": "cue",
+      "path": "/caption_style/second/shadows/*",
+      "required": [
+        "color"
+      ],
+      "type": "object",
+      "under": "/caption_style/second"
+    },
+    {
+      "min": 0.0,
+      "note": "不偏移的模糊阴影就是发光",
+      "on": "cue",
+      "path": "/caption_style/second/shadows/*/blur",
+      "type": "number",
+      "under": "/caption_style/second",
+      "unit": "em（字号的倍数）"
+    },
+    {
+      "note": "#RRGGBB 或 #RRGGBBAA",
+      "on": "cue",
+      "path": "/caption_style/second/shadows/*/color",
+      "type": "color",
+      "under": "/caption_style/second"
+    },
+    {
+      "on": "cue",
+      "path": "/caption_style/second/shadows/*/x",
+      "type": "number",
+      "under": "/caption_style/second",
+      "unit": "em（字号的倍数）"
+    },
+    {
+      "on": "cue",
+      "path": "/caption_style/second/shadows/*/y",
+      "type": "number",
+      "under": "/caption_style/second",
+      "unit": "em（字号的倍数）"
+    },
+    {
+      "enforced": true,
+      "min_exclusive": 0.0,
+      "note": "字号；别的长度都是 em，跟着字号变",
+      "on": "cue",
+      "path": "/caption_style/second/size",
+      "type": "number",
+      "under": "/caption_style/second",
+      "unit": "舞台像素"
+    },
+    {
+      "note": "整个数组一起写，或者用 /序号 改一项、/序号 等于长度是加一项",
+      "on": "cue",
+      "path": "/caption_style/second/strokes",
+      "type": "array",
+      "under": "/caption_style/second"
+    },
+    {
+      "note": "整个写给对象，required 里的要给",
+      "on": "cue",
+      "path": "/caption_style/second/strokes/*",
+      "required": [
+        "color",
+        "width"
+      ],
+      "type": "object",
+      "under": "/caption_style/second"
+    },
+    {
+      "note": "#RRGGBB 或 #RRGGBBAA",
+      "on": "cue",
+      "path": "/caption_style/second/strokes/*/color",
+      "type": "color",
+      "under": "/caption_style/second"
+    },
+    {
+      "min": 0.0,
+      "note": "从字边往外的厚度",
+      "on": "cue",
+      "path": "/caption_style/second/strokes/*/width",
+      "type": "number",
+      "under": "/caption_style/second",
+      "unit": "em（字号的倍数）"
+    },
+    {
+      "on": "cue",
+      "path": "/caption_style/second/underline",
+      "type": "bool",
+      "under": "/caption_style/second"
+    },
+    {
+      "on": "cue",
+      "path": "/caption_style/second/vertical",
+      "type": "bool",
+      "under": "/caption_style/second"
+    },
+    {
+      "enforced": true,
+      "max": 900.0,
+      "min": 100.0,
+      "note": "字重，400 常规、700 粗；不是 bold 开关",
+      "on": "cue",
+      "path": "/caption_style/second/weight",
+      "type": "integer",
+      "under": "/caption_style/second"
+    },
+    {
+      "on": "cue",
+      "path": "/caption_style/text/align",
+      "type": "enum",
+      "under": "/caption_style",
+      "values": [
+        "left",
+        "center",
+        "right"
+      ]
+    },
+    {
+      "note": "整个写给对象，required 里的要给",
+      "on": "cue",
+      "optional": true,
+      "path": "/caption_style/text/background",
+      "required": [
+        "paint"
+      ],
+      "type": "object",
+      "under": "/caption_style"
+    },
+    {
+      "max": 1.0,
+      "min": 0.0,
+      "note": "底框不透明度",
+      "on": "cue",
+      "path": "/caption_style/text/background/opacity",
+      "type": "number",
+      "under": "/caption_style/text/background",
+      "unit": "比例 0–1"
+    },
+    {
+      "min": 0.0,
+      "on": "cue",
+      "path": "/caption_style/text/background/pad_x",
+      "type": "number",
+      "under": "/caption_style/text/background",
+      "unit": "em（字号的倍数）"
+    },
+    {
+      "min": 0.0,
+      "on": "cue",
+      "path": "/caption_style/text/background/pad_y",
+      "type": "number",
+      "under": "/caption_style/text/background",
+      "unit": "em（字号的倍数）"
+    },
+    {
+      "on": "cue",
+      "path": "/caption_style/text/background/paint",
+      "shape": "同 fill：{\"solid\": \"#RRGGBB\"} 或 {\"linear\": {…}}",
+      "type": "object",
+      "under": "/caption_style/text/background"
+    },
+    {
+      "min": 0.0,
+      "on": "cue",
+      "path": "/caption_style/text/background/radius",
+      "type": "number",
+      "under": "/caption_style/text/background",
+      "unit": "em（字号的倍数）"
+    },
+    {
+      "on": "cue",
+      "path": "/caption_style/text/fill",
+      "shape": "{\"solid\": \"#RRGGBB\"} 或 {\"linear\": {\"angle\": 度（CSS：0 从下往上、180 从上往下）, \"stops\": [[位置 0–1, \"#RRGGBB\"], …]}}",
+      "type": "object",
+      "under": "/caption_style"
+    },
+    {
+      "on": "cue",
+      "path": "/caption_style/text/font",
+      "type": "string",
+      "under": "/caption_style"
+    },
+    {
+      "on": "cue",
+      "path": "/caption_style/text/italic",
+      "type": "bool",
+      "under": "/caption_style"
+    },
+    {
+      "note": "不是像素",
+      "on": "cue",
+      "path": "/caption_style/text/letter_spacing",
+      "type": "number",
+      "under": "/caption_style",
+      "unit": "em（字号的倍数）"
+    },
+    {
+      "min_exclusive": 0.0,
+      "on": "cue",
+      "path": "/caption_style/text/line_height",
+      "type": "number",
+      "under": "/caption_style",
+      "unit": "倍（字号的倍数）"
+    },
+    {
+      "note": "整个数组一起写，或者用 /序号 改一项、/序号 等于长度是加一项",
+      "on": "cue",
+      "path": "/caption_style/text/shadows",
+      "type": "array",
+      "under": "/caption_style"
+    },
+    {
+      "note": "整个写给对象，required 里的要给",
+      "on": "cue",
+      "path": "/caption_style/text/shadows/*",
+      "required": [
+        "color"
+      ],
+      "type": "object",
+      "under": "/caption_style"
+    },
+    {
+      "min": 0.0,
+      "note": "不偏移的模糊阴影就是发光",
+      "on": "cue",
+      "path": "/caption_style/text/shadows/*/blur",
+      "type": "number",
+      "under": "/caption_style",
+      "unit": "em（字号的倍数）"
+    },
+    {
+      "note": "#RRGGBB 或 #RRGGBBAA",
+      "on": "cue",
+      "path": "/caption_style/text/shadows/*/color",
+      "type": "color",
+      "under": "/caption_style"
+    },
+    {
+      "on": "cue",
+      "path": "/caption_style/text/shadows/*/x",
+      "type": "number",
+      "under": "/caption_style",
+      "unit": "em（字号的倍数）"
+    },
+    {
+      "on": "cue",
+      "path": "/caption_style/text/shadows/*/y",
+      "type": "number",
+      "under": "/caption_style",
+      "unit": "em（字号的倍数）"
+    },
+    {
+      "enforced": true,
+      "min_exclusive": 0.0,
+      "note": "字号；别的长度都是 em，跟着字号变",
+      "on": "cue",
+      "path": "/caption_style/text/size",
+      "type": "number",
+      "under": "/caption_style",
+      "unit": "舞台像素"
+    },
+    {
+      "note": "整个数组一起写，或者用 /序号 改一项、/序号 等于长度是加一项",
+      "on": "cue",
+      "path": "/caption_style/text/strokes",
+      "type": "array",
+      "under": "/caption_style"
+    },
+    {
+      "note": "整个写给对象，required 里的要给",
+      "on": "cue",
+      "path": "/caption_style/text/strokes/*",
+      "required": [
+        "color",
+        "width"
+      ],
+      "type": "object",
+      "under": "/caption_style"
+    },
+    {
+      "note": "#RRGGBB 或 #RRGGBBAA",
+      "on": "cue",
+      "path": "/caption_style/text/strokes/*/color",
+      "type": "color",
+      "under": "/caption_style"
+    },
+    {
+      "min": 0.0,
+      "note": "从字边往外的厚度",
+      "on": "cue",
+      "path": "/caption_style/text/strokes/*/width",
+      "type": "number",
+      "under": "/caption_style",
+      "unit": "em（字号的倍数）"
+    },
+    {
+      "on": "cue",
+      "path": "/caption_style/text/underline",
+      "type": "bool",
+      "under": "/caption_style"
+    },
+    {
+      "on": "cue",
+      "path": "/caption_style/text/vertical",
+      "type": "bool",
+      "under": "/caption_style"
+    },
+    {
+      "enforced": true,
+      "max": 900.0,
+      "min": 100.0,
+      "note": "字重，400 常规、700 粗；不是 bold 开关",
+      "on": "cue",
+      "path": "/caption_style/text/weight",
+      "type": "integer",
+      "under": "/caption_style"
+    },
+    {
+      "on": "cue",
+      "path": "/caption_style/transform/flip_h",
+      "type": "bool",
+      "under": "/caption_style"
+    },
+    {
+      "on": "cue",
+      "path": "/caption_style/transform/flip_v",
+      "type": "bool",
+      "under": "/caption_style"
+    },
+    {
+      "on": "cue",
+      "path": "/caption_style/transform/rotation",
+      "type": "number",
+      "under": "/caption_style",
+      "unit": "度，顺时针为正"
+    },
+    {
+      "enforced": true,
+      "min_exclusive": 0.0,
+      "note": "1 = 原始框（contain 进舞台）；镜像用 flip_h",
+      "on": "cue",
+      "path": "/caption_style/transform/scale_x",
+      "type": "number",
+      "under": "/caption_style",
+      "unit": "倍"
+    },
+    {
+      "enforced": true,
+      "min_exclusive": 0.0,
+      "note": "1 = 原始框；翻转用 flip_v",
+      "on": "cue",
+      "path": "/caption_style/transform/scale_y",
+      "type": "number",
+      "under": "/caption_style",
+      "unit": "倍"
+    },
+    {
+      "note": "画面中心相对舞台中心，向右为正",
+      "on": "cue",
+      "path": "/caption_style/transform/x",
+      "type": "number",
+      "under": "/caption_style",
+      "unit": "舞台像素"
+    },
+    {
+      "note": "画面中心相对舞台中心，向下为正",
+      "on": "cue",
+      "path": "/caption_style/transform/y",
+      "type": "number",
+      "under": "/caption_style",
+      "unit": "舞台像素"
+    }
+  ],
+  "effects": {
+    "beauty": {
+      "label": "美颜",
+      "label_en": "Beauty",
+      "params": {
+        "blemish": {
+          "default": 0.0,
+          "label": "淡化瑕疵",
+          "label_en": "Blemishes",
+          "max": 1.0,
+          "min": 0.0,
+          "type": "number"
+        },
+        "blush": {
+          "default": 0.0,
+          "label": "腮红",
+          "label_en": "Blush",
+          "max": 1.0,
+          "min": 0.0,
+          "type": "number"
+        },
+        "blush_rgb": {
+          "default": 12867952.0,
+          "label": "腮红颜色（0xRRGGBB 整数）",
+          "label_en": "Blush Color",
+          "max": 16777215.0,
+          "min": 0.0,
+          "type": "integer"
+        },
+        "dark_circles": {
+          "default": 0.0,
+          "label": "淡化黑眼圈",
+          "label_en": "Dark Circles",
+          "max": 1.0,
+          "min": 0.0,
+          "type": "number"
+        },
+        "detail": {
+          "default": 0.0,
+          "label": "肤质细节",
+          "label_en": "Skin Detail",
+          "max": 1.0,
+          "min": 0.0,
+          "type": "number"
+        },
+        "even": {
+          "default": 0.0,
+          "label": "匀肤",
+          "label_en": "Even Tone",
+          "max": 1.0,
+          "min": 0.0,
+          "type": "number"
+        },
+        "eye_bright": {
+          "default": 0.0,
+          "label": "亮眼",
+          "label_en": "Bright Eyes",
+          "max": 1.0,
+          "min": 0.0,
+          "type": "number"
+        },
+        "highlights": {
+          "default": 0.0,
+          "label": "压低面部高光",
+          "label_en": "Face Highlights",
+          "max": 1.0,
+          "min": 0.0,
+          "type": "number"
+        },
+        "lip": {
+          "default": 0.0,
+          "label": "唇色",
+          "label_en": "Lip Color",
+          "max": 1.0,
+          "min": 0.0,
+          "type": "number"
+        },
+        "lip_rgb": {
+          "default": 10887480.0,
+          "label": "唇妆颜色（0xRRGGBB 整数）",
+          "label_en": "Lipstick Color",
+          "max": 16777215.0,
+          "min": 0.0,
+          "type": "integer"
+        },
+        "rosy": {
+          "default": 0.0,
+          "label": "红润",
+          "label_en": "Rosy",
+          "max": 1.0,
+          "min": 0.0,
+          "type": "number"
+        },
+        "shadow": {
+          "default": 0.0,
+          "label": "眼影",
+          "label_en": "Eye Shadow",
+          "max": 1.0,
+          "min": 0.0,
+          "type": "number"
+        },
+        "shadow_rgb": {
+          "default": 7491675.0,
+          "label": "眼影颜色（0xRRGGBB 整数）",
+          "label_en": "Eye Shadow Color",
+          "max": 16777215.0,
+          "min": 0.0,
+          "type": "integer"
+        },
+        "sharpen": {
+          "default": 0.1,
+          "label": "清晰",
+          "label_en": "Clarity",
+          "max": 1.0,
+          "min": 0.0,
+          "type": "number"
+        },
+        "smooth": {
+          "default": 0.4,
+          "label": "磨皮",
+          "label_en": "Smooth Skin",
+          "max": 1.0,
+          "min": 0.0,
+          "type": "number"
+        },
+        "teeth": {
+          "default": 0.0,
+          "label": "美白牙齿",
+          "label_en": "Whiten Teeth",
+          "max": 1.0,
+          "min": 0.0,
+          "type": "number"
+        },
+        "texture": {
+          "default": 0.6,
+          "label": "保留皮肤纹理",
+          "label_en": "Keep Skin Texture",
+          "max": 1.0,
+          "min": 0.0,
+          "type": "number"
+        },
+        "warm": {
+          "default": 0.0,
+          "label": "肤色冷暖",
+          "label_en": "Skin Warmth",
+          "max": 1.0,
+          "min": -1.0,
+          "type": "number"
+        },
+        "whiten": {
+          "default": 0.2,
+          "label": "美白",
+          "label_en": "Brighten",
+          "max": 1.0,
+          "min": 0.0,
+          "type": "number"
+        }
+      }
+    },
+    "chroma_key": {
+      "label": "色度抠图",
+      "label_en": "Chroma Key",
+      "params": {
+        "color_rgb": {
+          "default": 65280.0,
+          "label": "背景颜色（0xRRGGBB 整数）",
+          "label_en": "Key Color",
+          "max": 16777215.0,
+          "min": 0.0,
+          "type": "integer"
+        },
+        "softness": {
+          "default": 0.3,
+          "label": "边缘柔和",
+          "label_en": "Edge Softness",
+          "max": 1.0,
+          "min": 0.0,
+          "type": "number"
+        },
+        "spill": {
+          "default": 0.8,
+          "label": "去除绿边",
+          "label_en": "Remove Spill",
+          "max": 1.0,
+          "min": 0.0,
+          "type": "number"
+        },
+        "tolerance": {
+          "default": 0.5,
+          "label": "颜色容差",
+          "label_en": "Tolerance",
+          "max": 1.0,
+          "min": 0.0,
+          "type": "number"
+        }
+      }
+    },
+    "cutout": {
+      "label": "智能抠像",
+      "label_en": "Smart Cutout",
+      "params": {
+        "color_rgb": {
+          "default": 65280.0,
+          "label": "背景颜色（0xRRGGBB 整数）",
+          "label_en": "Key Color",
+          "max": 16777215.0,
+          "min": 0.0,
+          "type": "integer"
+        },
+        "despill": {
+          "default": 0.35,
+          "label": "去溢色",
+          "label_en": "Despill",
+          "max": 1.0,
+          "min": 0.0,
+          "type": "number"
+        },
+        "key_softness": {
+          "default": 0.15,
+          "label": "颜色过渡",
+          "label_en": "Key Softness",
+          "max": 1.0,
+          "min": 0.0,
+          "type": "number"
+        },
+        "key_tolerance": {
+          "default": 0.25,
+          "label": "颜色容差",
+          "label_en": "Tolerance",
+          "max": 1.0,
+          "min": 0.0,
+          "type": "number"
+        },
+        "mode": {
+          "default": 1.0,
+          "label": "抠像模式",
+          "label_en": "Cutout Mode",
+          "max": 4.0,
+          "min": 0.0,
+          "type": "integer"
+        },
+        "shrink": {
+          "default": 0.0,
+          "label": "边缘收缩",
+          "label_en": "Edge Shrink",
+          "max": 1.0,
+          "min": -1.0,
+          "type": "number"
+        },
+        "softness": {
+          "default": 0.3,
+          "label": "边缘柔和",
+          "label_en": "Edge Softness",
+          "max": 1.0,
+          "min": 0.0,
+          "type": "number"
+        }
+      }
+    },
+    "reshape": {
+      "label": "美型",
+      "label_en": "Face Shaping",
+      "params": {
+        "chin": {
+          "default": 0.0,
+          "label": "下巴长度",
+          "label_en": "Chin Length",
+          "max": 1.0,
+          "min": -1.0,
+          "type": "number"
+        },
+        "eyes": {
+          "default": 0.3,
+          "label": "大眼",
+          "label_en": "Bigger Eyes",
+          "max": 1.0,
+          "min": 0.0,
+          "type": "number"
+        },
+        "jaw": {
+          "default": 0.0,
+          "label": "下颌收窄",
+          "label_en": "Narrow Jaw",
+          "max": 1.0,
+          "min": 0.0,
+          "type": "number"
+        },
+        "nose": {
+          "default": 0.0,
+          "label": "瘦鼻",
+          "label_en": "Slim Nose",
+          "max": 1.0,
+          "min": 0.0,
+          "type": "number"
+        },
+        "slim": {
+          "default": 0.4,
+          "label": "瘦脸",
+          "label_en": "Slim Face",
+          "max": 1.0,
+          "min": 0.0,
+          "type": "number"
+        }
+      }
+    }
+  },
+  "effects_not_drawn": [],
+  "files": [
+    {
+      "path": "/source/path",
+      "scope": "clip"
+    },
+    {
+      "path": "/visual/lut",
+      "scope": "clip"
+    },
+    {
+      "path": "/cover/image",
+      "scope": "project"
+    },
+    {
+      "path": "/stage/background/path",
+      "scope": "project"
+    },
+    {
+      "path": "/fonts/*/file",
+      "scope": "project"
+    }
+  ],
+  "keyframe": {
+    "eases": [
+      "linear",
+      "ease_in",
+      "ease_out",
+      "ease_in_out",
+      "hold"
+    ],
+    "props": [
+      "x",
+      "y",
+      "scale_x",
+      "scale_y",
+      "rotation",
+      "opacity",
+      "volume",
+      "brightness",
+      "contrast",
+      "saturation",
+      "exposure",
+      "highlights",
+      "shadows",
+      "temperature",
+      "tint",
+      "sharpen",
+      "vignette",
+      "grain",
+      "blur",
+      "glow",
+      "hue",
+      "grayscale",
+      "invert",
+      "crop_left",
+      "crop_top",
+      "crop_right",
+      "crop_bottom",
+      "mask_x",
+      "mask_y",
+      "mask_w",
+      "mask_h",
+      "mask_rotation",
+      "mask_feather"
+    ]
+  },
+  "not_drawn": [],
+  "project": [
+    {
+      "note": "整个写给对象，required 里的要给",
+      "optional": true,
+      "path": "/cover",
+      "required": [],
+      "type": "object"
+    },
+    {
+      "min": 0.0,
+      "note": "时间线时间",
+      "optional": true,
+      "path": "/cover/at",
+      "type": "integer",
+      "under": "/cover",
+      "unit": "微秒"
+    },
+    {
+      "path": "/cover/designs",
+      "shape": "[{\"width\": 宽, \"height\": 高（64–4096，封面像素）, \"background\": {\"type\": \"frame\", \"at\": 微秒} | {\"type\": \"image\", \"path\": \"相对草稿文件夹\"} | {\"type\": \"color\", \"color\": \"#RRGGBB\"} | {\"type\": \"gradient\", \"preset\": 0–5}, \"crop\"?: [左, 上, 宽, 高]（底图摆在哪，封面像素；不给是铺满居中）, \"adjust\"?: {\"brightness\", \"contrast\", \"saturation\": -1–1, \"blur\": 封面像素}, \"layers\": [{\"source\": 文字 {\"type\": \"text\", \"text\", \"style\", \"word_art\"?}（字号是封面像素）或贴纸 {\"type\": \"sticker\", \"name\"}, \"x\", \"y\": 中心 0–1, \"scale\": 倍数} | {\"subject\": \"遮罩图，相对草稿\"}]（从下往上）}]，每种比例一张；engine 的 yunxin.cover-save 存并出图",
+      "type": "array",
+      "under": "/cover"
+    },
+    {
+      "optional": true,
+      "path": "/cover/image",
+      "type": "string",
+      "under": "/cover"
+    },
+    {
+      "min": 0.0,
+      "note": "主封面是 designs 的第几张（从 0 数）",
+      "optional": true,
+      "path": "/cover/main",
+      "type": "integer",
+      "under": "/cover"
+    },
+    {
+      "optional": true,
+      "path": "/cover/style",
+      "type": "string",
+      "under": "/cover"
+    },
+    {
+      "optional": true,
+      "path": "/cover/sub",
+      "type": "string",
+      "under": "/cover"
+    },
+    {
+      "optional": true,
+      "path": "/cover/text",
+      "type": "string",
+      "under": "/cover"
+    },
+    {
+      "note": "整个数组一起写，或者用 /序号 改一项、/序号 等于长度是加一项",
+      "path": "/fonts",
+      "type": "array"
+    },
+    {
+      "note": "整个写给对象，required 里的要给",
+      "path": "/fonts/*",
+      "required": [
+        "family",
+        "file"
+      ],
+      "type": "object"
+    },
+    {
+      "path": "/fonts/*/family",
+      "type": "string"
+    },
+    {
+      "note": "assets/fonts/ 里；找不到时用默认字体画、给提醒",
+      "path": "/fonts/*/file",
+      "type": "string",
+      "unit": "相对草稿文件夹的路径"
+    },
+    {
+      "path": "/meta",
+      "shape": "{\"键\": \"字\"}，随便记",
+      "type": "object"
+    },
+    {
+      "default": "",
+      "path": "/name",
+      "type": "string"
+    },
+    {
+      "default": true,
+      "path": "/settings/linkage",
+      "type": "bool"
+    },
+    {
+      "default": true,
+      "path": "/settings/magnet",
+      "type": "bool"
+    },
+    {
+      "path": "/stage/background",
+      "shape": "{\"type\": \"color\", \"color\": \"#RRGGBB\"} | {\"type\": \"blur\", \"amount\": 0.8–1（不到 0.8 按 0.8 画：防看清人脸车牌的下限，render 的 MIN_FILL_BLUR）} | {\"type\": \"image\", \"path\": \"相对草稿文件夹\"}",
+      "type": "object"
+    },
+    {
+      "default": 1,
+      "enforced": true,
+      "min_exclusive": 0.0,
+      "path": "/stage/fps/den",
+      "type": "integer"
+    },
+    {
+      "default": 30,
+      "enforced": true,
+      "min_exclusive": 0.0,
+      "note": "帧率 = num / den",
+      "path": "/stage/fps/num",
+      "type": "integer"
+    },
+    {
+      "default": 1920,
+      "enforced": true,
+      "min_exclusive": 0.0,
+      "path": "/stage/height",
+      "type": "integer",
+      "unit": "像素"
+    },
+    {
+      "note": "整个写给对象，required 里的要给",
+      "optional": true,
+      "path": "/stage/motion_blur",
+      "required": [],
+      "type": "object"
+    },
+    {
+      "enforced": true,
+      "max": 64.0,
+      "min": 2.0,
+      "note": "运动模糊：一帧取几个时刻（现版默认 8）；越多影子越顺、导出越慢",
+      "path": "/stage/motion_blur/samples",
+      "type": "integer",
+      "under": "/stage/motion_blur",
+      "unit": "个"
+    },
+    {
+      "enforced": true,
+      "max": 1.0,
+      "min": 0.0,
+      "note": "运动模糊的快门：0.5 = 180°（现版默认），1 = 360°；影子长 = 一帧挪的距离 × shutter",
+      "path": "/stage/motion_blur/shutter",
+      "type": "number",
+      "under": "/stage/motion_blur",
+      "unit": "一帧时长的比例"
+    },
+    {
+      "default": 1080,
+      "enforced": true,
+      "min_exclusive": 0.0,
+      "path": "/stage/width",
+      "type": "integer",
+      "unit": "像素"
+    }
+  ],
+  "refused": {
+    "clip": [
+      "/id",
+      "/start",
+      "/src_in",
+      "/src_out",
+      "/speed",
+      "/link",
+      "/reverse",
+      "/timeline"
+    ],
+    "project": [
+      "/tracks",
+      "/version",
+      "/next_id",
+      "/timelines"
+    ],
+    "track": [
+      "/id",
+      "/clips",
+      "/kind"
+    ]
+  },
+  "track": [
+    {
+      "note": "整个写给对象，required 里的要给",
+      "on": [
+        "caption"
+      ],
+      "optional": true,
+      "path": "/caption_style",
+      "required": [],
+      "type": "object"
+    },
+    {
+      "note": "整个写给对象，required 里的要给",
+      "on": [
+        "caption"
+      ],
+      "optional": true,
+      "path": "/caption_style/anim/in",
+      "required": [
+        "name",
+        "duration"
+      ],
+      "type": "object",
+      "under": "/caption_style"
+    },
+    {
+      "min_exclusive": 0.0,
+      "on": [
+        "caption"
+      ],
+      "path": "/caption_style/anim/in/duration",
+      "type": "integer",
+      "under": "/caption_style/anim/in",
+      "unit": "微秒"
+    },
+    {
+      "note": "素材库里的名字（render-fx 的 catalog.json / 花字预设），这里不列",
+      "on": [
+        "caption"
+      ],
+      "path": "/caption_style/anim/in/name",
+      "type": "string",
+      "under": "/caption_style/anim/in"
+    },
+    {
+      "note": "整个写给对象，required 里的要给",
+      "on": [
+        "caption"
+      ],
+      "optional": true,
+      "path": "/caption_style/anim/loop",
+      "required": [
+        "name",
+        "duration"
+      ],
+      "type": "object",
+      "under": "/caption_style"
+    },
+    {
+      "min_exclusive": 0.0,
+      "on": [
+        "caption"
+      ],
+      "path": "/caption_style/anim/loop/duration",
+      "type": "integer",
+      "under": "/caption_style/anim/loop",
+      "unit": "微秒"
+    },
+    {
+      "note": "素材库里的名字（render-fx 的 catalog.json / 花字预设），这里不列",
+      "on": [
+        "caption"
+      ],
+      "path": "/caption_style/anim/loop/name",
+      "type": "string",
+      "under": "/caption_style/anim/loop"
+    },
+    {
+      "note": "整个写给对象，required 里的要给",
+      "on": [
+        "caption"
+      ],
+      "optional": true,
+      "path": "/caption_style/anim/out",
+      "required": [
+        "name",
+        "duration"
+      ],
+      "type": "object",
+      "under": "/caption_style"
+    },
+    {
+      "min_exclusive": 0.0,
+      "on": [
+        "caption"
+      ],
+      "path": "/caption_style/anim/out/duration",
+      "type": "integer",
+      "under": "/caption_style/anim/out",
+      "unit": "微秒"
+    },
+    {
+      "note": "素材库里的名字（render-fx 的 catalog.json / 花字预设），这里不列",
+      "on": [
+        "caption"
+      ],
+      "path": "/caption_style/anim/out/name",
+      "type": "string",
+      "under": "/caption_style/anim/out"
+    },
+    {
+      "default": true,
+      "on": [
+        "caption"
+      ],
+      "path": "/caption_style/balance",
+      "type": "bool",
+      "under": "/caption_style"
+    },
+    {
+      "note": "#RRGGBB 或 #RRGGBBAA",
+      "on": [
+        "caption"
+      ],
+      "optional": true,
+      "path": "/caption_style/highlight",
+      "type": "color",
+      "under": "/caption_style"
+    },
+    {
+      "default": "sung",
+      "on": [
+        "caption"
+      ],
+      "path": "/caption_style/karaoke",
+      "type": "enum",
+      "under": "/caption_style",
+      "values": [
+        "sung",
+        "word",
+        "box",
+        "pop",
+        "color",
+        "reveal",
+        "fade",
+        "rise",
+        "pop_in",
+        "blur",
+        "grow",
+        "bump",
+        "mark",
+        "underline"
+      ]
+    },
+    {
+      "enforced": true,
+      "max": 1.0,
+      "min_exclusive": 0.0,
+      "note": "不给按横竖 0.9 / 0.84",
+      "on": [
+        "caption"
+      ],
+      "optional": true,
+      "path": "/caption_style/max_width",
+      "type": "number",
+      "under": "/caption_style",
+      "unit": "画面宽的比例"
+    },
+    {
+      "note": "整个写给对象，required 里的要给",
+      "on": [
+        "caption"
+      ],
+      "optional": true,
+      "path": "/caption_style/second",
+      "required": [],
+      "type": "object",
+      "under": "/caption_style"
+    },
+    {
+      "on": [
+        "caption"
+      ],
+      "path": "/caption_style/second/align",
+      "type": "enum",
+      "under": "/caption_style/second",
+      "values": [
+        "left",
+        "center",
+        "right"
+      ]
+    },
+    {
+      "note": "整个写给对象，required 里的要给",
+      "on": [
+        "caption"
+      ],
+      "optional": true,
+      "path": "/caption_style/second/background",
+      "required": [
+        "paint"
+      ],
+      "type": "object",
+      "under": "/caption_style/second"
+    },
+    {
+      "max": 1.0,
+      "min": 0.0,
+      "note": "底框不透明度",
+      "on": [
+        "caption"
+      ],
+      "path": "/caption_style/second/background/opacity",
+      "type": "number",
+      "under": "/caption_style/second/background",
+      "unit": "比例 0–1"
+    },
+    {
+      "min": 0.0,
+      "on": [
+        "caption"
+      ],
+      "path": "/caption_style/second/background/pad_x",
+      "type": "number",
+      "under": "/caption_style/second/background",
+      "unit": "em（字号的倍数）"
+    },
+    {
+      "min": 0.0,
+      "on": [
+        "caption"
+      ],
+      "path": "/caption_style/second/background/pad_y",
+      "type": "number",
+      "under": "/caption_style/second/background",
+      "unit": "em（字号的倍数）"
+    },
+    {
+      "on": [
+        "caption"
+      ],
+      "path": "/caption_style/second/background/paint",
+      "shape": "同 fill：{\"solid\": \"#RRGGBB\"} 或 {\"linear\": {…}}",
+      "type": "object",
+      "under": "/caption_style/second/background"
+    },
+    {
+      "min": 0.0,
+      "on": [
+        "caption"
+      ],
+      "path": "/caption_style/second/background/radius",
+      "type": "number",
+      "under": "/caption_style/second/background",
+      "unit": "em（字号的倍数）"
+    },
+    {
+      "on": [
+        "caption"
+      ],
+      "path": "/caption_style/second/fill",
+      "shape": "{\"solid\": \"#RRGGBB\"} 或 {\"linear\": {\"angle\": 度（CSS：0 从下往上、180 从上往下）, \"stops\": [[位置 0–1, \"#RRGGBB\"], …]}}",
+      "type": "object",
+      "under": "/caption_style/second"
+    },
+    {
+      "on": [
+        "caption"
+      ],
+      "path": "/caption_style/second/font",
+      "type": "string",
+      "under": "/caption_style/second"
+    },
+    {
+      "on": [
+        "caption"
+      ],
+      "path": "/caption_style/second/italic",
+      "type": "bool",
+      "under": "/caption_style/second"
+    },
+    {
+      "note": "不是像素",
+      "on": [
+        "caption"
+      ],
+      "path": "/caption_style/second/letter_spacing",
+      "type": "number",
+      "under": "/caption_style/second",
+      "unit": "em（字号的倍数）"
+    },
+    {
+      "min_exclusive": 0.0,
+      "on": [
+        "caption"
+      ],
+      "path": "/caption_style/second/line_height",
+      "type": "number",
+      "under": "/caption_style/second",
+      "unit": "倍（字号的倍数）"
+    },
+    {
+      "note": "整个数组一起写，或者用 /序号 改一项、/序号 等于长度是加一项",
+      "on": [
+        "caption"
+      ],
+      "path": "/caption_style/second/shadows",
+      "type": "array",
+      "under": "/caption_style/second"
+    },
+    {
+      "note": "整个写给对象，required 里的要给",
+      "on": [
+        "caption"
+      ],
+      "path": "/caption_style/second/shadows/*",
+      "required": [
+        "color"
+      ],
+      "type": "object",
+      "under": "/caption_style/second"
+    },
+    {
+      "min": 0.0,
+      "note": "不偏移的模糊阴影就是发光",
+      "on": [
+        "caption"
+      ],
+      "path": "/caption_style/second/shadows/*/blur",
+      "type": "number",
+      "under": "/caption_style/second",
+      "unit": "em（字号的倍数）"
+    },
+    {
+      "note": "#RRGGBB 或 #RRGGBBAA",
+      "on": [
+        "caption"
+      ],
+      "path": "/caption_style/second/shadows/*/color",
+      "type": "color",
+      "under": "/caption_style/second"
+    },
+    {
+      "on": [
+        "caption"
+      ],
+      "path": "/caption_style/second/shadows/*/x",
+      "type": "number",
+      "under": "/caption_style/second",
+      "unit": "em（字号的倍数）"
+    },
+    {
+      "on": [
+        "caption"
+      ],
+      "path": "/caption_style/second/shadows/*/y",
+      "type": "number",
+      "under": "/caption_style/second",
+      "unit": "em（字号的倍数）"
+    },
+    {
+      "enforced": true,
+      "min_exclusive": 0.0,
+      "note": "字号；别的长度都是 em，跟着字号变",
+      "on": [
+        "caption"
+      ],
+      "path": "/caption_style/second/size",
+      "type": "number",
+      "under": "/caption_style/second",
+      "unit": "舞台像素"
+    },
+    {
+      "note": "整个数组一起写，或者用 /序号 改一项、/序号 等于长度是加一项",
+      "on": [
+        "caption"
+      ],
+      "path": "/caption_style/second/strokes",
+      "type": "array",
+      "under": "/caption_style/second"
+    },
+    {
+      "note": "整个写给对象，required 里的要给",
+      "on": [
+        "caption"
+      ],
+      "path": "/caption_style/second/strokes/*",
+      "required": [
+        "color",
+        "width"
+      ],
+      "type": "object",
+      "under": "/caption_style/second"
+    },
+    {
+      "note": "#RRGGBB 或 #RRGGBBAA",
+      "on": [
+        "caption"
+      ],
+      "path": "/caption_style/second/strokes/*/color",
+      "type": "color",
+      "under": "/caption_style/second"
+    },
+    {
+      "min": 0.0,
+      "note": "从字边往外的厚度",
+      "on": [
+        "caption"
+      ],
+      "path": "/caption_style/second/strokes/*/width",
+      "type": "number",
+      "under": "/caption_style/second",
+      "unit": "em（字号的倍数）"
+    },
+    {
+      "on": [
+        "caption"
+      ],
+      "path": "/caption_style/second/underline",
+      "type": "bool",
+      "under": "/caption_style/second"
+    },
+    {
+      "on": [
+        "caption"
+      ],
+      "path": "/caption_style/second/vertical",
+      "type": "bool",
+      "under": "/caption_style/second"
+    },
+    {
+      "enforced": true,
+      "max": 900.0,
+      "min": 100.0,
+      "note": "字重，400 常规、700 粗；不是 bold 开关",
+      "on": [
+        "caption"
+      ],
+      "path": "/caption_style/second/weight",
+      "type": "integer",
+      "under": "/caption_style/second"
+    },
+    {
+      "default": "center",
+      "on": [
+        "caption"
+      ],
+      "path": "/caption_style/text/align",
+      "type": "enum",
+      "under": "/caption_style",
+      "values": [
+        "left",
+        "center",
+        "right"
+      ]
+    },
+    {
+      "note": "整个写给对象，required 里的要给",
+      "on": [
+        "caption"
+      ],
+      "optional": true,
+      "path": "/caption_style/text/background",
+      "required": [
+        "paint"
+      ],
+      "type": "object",
+      "under": "/caption_style"
+    },
+    {
+      "max": 1.0,
+      "min": 0.0,
+      "note": "底框不透明度",
+      "on": [
+        "caption"
+      ],
+      "path": "/caption_style/text/background/opacity",
+      "type": "number",
+      "under": "/caption_style/text/background",
+      "unit": "比例 0–1"
+    },
+    {
+      "min": 0.0,
+      "on": [
+        "caption"
+      ],
+      "path": "/caption_style/text/background/pad_x",
+      "type": "number",
+      "under": "/caption_style/text/background",
+      "unit": "em（字号的倍数）"
+    },
+    {
+      "min": 0.0,
+      "on": [
+        "caption"
+      ],
+      "path": "/caption_style/text/background/pad_y",
+      "type": "number",
+      "under": "/caption_style/text/background",
+      "unit": "em（字号的倍数）"
+    },
+    {
+      "on": [
+        "caption"
+      ],
+      "path": "/caption_style/text/background/paint",
+      "shape": "同 fill：{\"solid\": \"#RRGGBB\"} 或 {\"linear\": {…}}",
+      "type": "object",
+      "under": "/caption_style/text/background"
+    },
+    {
+      "min": 0.0,
+      "on": [
+        "caption"
+      ],
+      "path": "/caption_style/text/background/radius",
+      "type": "number",
+      "under": "/caption_style/text/background",
+      "unit": "em（字号的倍数）"
+    },
+    {
+      "on": [
+        "caption"
+      ],
+      "path": "/caption_style/text/fill",
+      "shape": "{\"solid\": \"#RRGGBB\"} 或 {\"linear\": {\"angle\": 度（CSS：0 从下往上、180 从上往下）, \"stops\": [[位置 0–1, \"#RRGGBB\"], …]}}",
+      "type": "object",
+      "under": "/caption_style"
+    },
+    {
+      "default": "",
+      "on": [
+        "caption"
+      ],
+      "path": "/caption_style/text/font",
+      "type": "string",
+      "under": "/caption_style"
+    },
+    {
+      "default": false,
+      "on": [
+        "caption"
+      ],
+      "path": "/caption_style/text/italic",
+      "type": "bool",
+      "under": "/caption_style"
+    },
+    {
+      "default": 0.0,
+      "note": "不是像素",
+      "on": [
+        "caption"
+      ],
+      "path": "/caption_style/text/letter_spacing",
+      "type": "number",
+      "under": "/caption_style",
+      "unit": "em（字号的倍数）"
+    },
+    {
+      "default": 1.2,
+      "min_exclusive": 0.0,
+      "on": [
+        "caption"
+      ],
+      "path": "/caption_style/text/line_height",
+      "type": "number",
+      "under": "/caption_style",
+      "unit": "倍（字号的倍数）"
+    },
+    {
+      "note": "整个数组一起写，或者用 /序号 改一项、/序号 等于长度是加一项",
+      "on": [
+        "caption"
+      ],
+      "path": "/caption_style/text/shadows",
+      "type": "array",
+      "under": "/caption_style"
+    },
+    {
+      "note": "整个写给对象，required 里的要给",
+      "on": [
+        "caption"
+      ],
+      "path": "/caption_style/text/shadows/*",
+      "required": [
+        "color"
+      ],
+      "type": "object",
+      "under": "/caption_style"
+    },
+    {
+      "min": 0.0,
+      "note": "不偏移的模糊阴影就是发光",
+      "on": [
+        "caption"
+      ],
+      "path": "/caption_style/text/shadows/*/blur",
+      "type": "number",
+      "under": "/caption_style",
+      "unit": "em（字号的倍数）"
+    },
+    {
+      "note": "#RRGGBB 或 #RRGGBBAA",
+      "on": [
+        "caption"
+      ],
+      "path": "/caption_style/text/shadows/*/color",
+      "type": "color",
+      "under": "/caption_style"
+    },
+    {
+      "on": [
+        "caption"
+      ],
+      "path": "/caption_style/text/shadows/*/x",
+      "type": "number",
+      "under": "/caption_style",
+      "unit": "em（字号的倍数）"
+    },
+    {
+      "on": [
+        "caption"
+      ],
+      "path": "/caption_style/text/shadows/*/y",
+      "type": "number",
+      "under": "/caption_style",
+      "unit": "em（字号的倍数）"
+    },
+    {
+      "default": 56.0,
+      "enforced": true,
+      "min_exclusive": 0.0,
+      "note": "字号；别的长度都是 em，跟着字号变",
+      "on": [
+        "caption"
+      ],
+      "path": "/caption_style/text/size",
+      "type": "number",
+      "under": "/caption_style",
+      "unit": "舞台像素"
+    },
+    {
+      "default": [
+        {
+          "color": "#000000",
+          "width": 0.08
+        }
+      ],
+      "note": "整个数组一起写，或者用 /序号 改一项、/序号 等于长度是加一项",
+      "on": [
+        "caption"
+      ],
+      "path": "/caption_style/text/strokes",
+      "type": "array",
+      "under": "/caption_style"
+    },
+    {
+      "note": "整个写给对象，required 里的要给",
+      "on": [
+        "caption"
+      ],
+      "path": "/caption_style/text/strokes/*",
+      "required": [
+        "color",
+        "width"
+      ],
+      "type": "object",
+      "under": "/caption_style"
+    },
+    {
+      "default": "#000000",
+      "note": "#RRGGBB 或 #RRGGBBAA",
+      "on": [
+        "caption"
+      ],
+      "path": "/caption_style/text/strokes/*/color",
+      "type": "color",
+      "under": "/caption_style"
+    },
+    {
+      "default": 0.08,
+      "min": 0.0,
+      "note": "从字边往外的厚度",
+      "on": [
+        "caption"
+      ],
+      "path": "/caption_style/text/strokes/*/width",
+      "type": "number",
+      "under": "/caption_style",
+      "unit": "em（字号的倍数）"
+    },
+    {
+      "default": false,
+      "on": [
+        "caption"
+      ],
+      "path": "/caption_style/text/underline",
+      "type": "bool",
+      "under": "/caption_style"
+    },
+    {
+      "default": false,
+      "on": [
+        "caption"
+      ],
+      "path": "/caption_style/text/vertical",
+      "type": "bool",
+      "under": "/caption_style"
+    },
+    {
+      "default": 700,
+      "enforced": true,
+      "max": 900.0,
+      "min": 100.0,
+      "note": "字重，400 常规、700 粗；不是 bold 开关",
+      "on": [
+        "caption"
+      ],
+      "path": "/caption_style/text/weight",
+      "type": "integer",
+      "under": "/caption_style"
+    },
+    {
+      "default": false,
+      "on": [
+        "caption"
+      ],
+      "path": "/caption_style/transform/flip_h",
+      "type": "bool",
+      "under": "/caption_style"
+    },
+    {
+      "default": false,
+      "on": [
+        "caption"
+      ],
+      "path": "/caption_style/transform/flip_v",
+      "type": "bool",
+      "under": "/caption_style"
+    },
+    {
+      "default": 0.0,
+      "on": [
+        "caption"
+      ],
+      "path": "/caption_style/transform/rotation",
+      "type": "number",
+      "under": "/caption_style",
+      "unit": "度，顺时针为正"
+    },
+    {
+      "default": 1.0,
+      "enforced": true,
+      "min_exclusive": 0.0,
+      "note": "1 = 原始框（contain 进舞台）；镜像用 flip_h",
+      "on": [
+        "caption"
+      ],
+      "path": "/caption_style/transform/scale_x",
+      "type": "number",
+      "under": "/caption_style",
+      "unit": "倍"
+    },
+    {
+      "default": 1.0,
+      "enforced": true,
+      "min_exclusive": 0.0,
+      "note": "1 = 原始框；翻转用 flip_v",
+      "on": [
+        "caption"
+      ],
+      "path": "/caption_style/transform/scale_y",
+      "type": "number",
+      "under": "/caption_style",
+      "unit": "倍"
+    },
+    {
+      "default": 0.0,
+      "note": "画面中心相对舞台中心，向右为正",
+      "on": [
+        "caption"
+      ],
+      "path": "/caption_style/transform/x",
+      "type": "number",
+      "under": "/caption_style",
+      "unit": "舞台像素"
+    },
+    {
+      "default": 0.0,
+      "note": "画面中心相对舞台中心，向下为正",
+      "on": [
+        "caption"
+      ],
+      "path": "/caption_style/transform/y",
+      "type": "number",
+      "under": "/caption_style",
+      "unit": "舞台像素"
+    },
+    {
+      "enforced": true,
+      "max": 160.0,
+      "min": 20.0,
+      "note": "轨道显示高度，恢复默认传 null",
+      "optional": true,
+      "path": "/height",
+      "type": "integer",
+      "unit": "像素"
+    },
+    {
+      "default": false,
+      "path": "/hidden",
+      "type": "bool"
+    },
+    {
+      "default": false,
+      "path": "/locked",
+      "type": "bool"
+    },
+    {
+      "default": false,
+      "path": "/main",
+      "type": "bool"
+    },
+    {
+      "default": false,
+      "path": "/muted",
+      "type": "bool"
+    },
+    {
+      "default": "",
+      "path": "/name",
+      "type": "string"
+    },
+    {
+      "default": false,
+      "path": "/solo",
+      "type": "bool"
+    }
+  ],
+  "version": 1
+}

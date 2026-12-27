@@ -1,0 +1,79 @@
+[package]
+name = "yunxin-templates"
+version = "0.1.0"
+edition = "2021"
+description = "帧穗 SpicaCut：模板格式（声明式 JSON）、30 套模板、文字模板、花字、贴纸、片段动画"
+license = "GPL-3.0-only"
+publish = false
+
+[lib]
+name = "yunxin_templates"
+
+[workspace]
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+# 下面这些只在 `gpu` 功能里用：把模板接进 A10 的合成器（导出、预览）。
+yunxin-core = { path = "../core", optional = true }
+yunxin-render = { path = "../render", optional = true }
+yunxin-render-text = { path = "../render-text", optional = true }
+yunxin-render-fx = { path = "../render-fx", optional = true }
+wgpu = { version = "31", optional = true }
+# 静态图形烤成位图（不带它的文字功能：字由 render-text 画）
+resvg = { version = "0.50", default-features = false, features = ["raster-images"], optional = true }
+
+[features]
+# 模板接进 GPU 合成器：`gpu::TemplateSources`（包住导出/预览自己的素材来源）
+gpu = ["dep:yunxin-core", "dep:yunxin-render", "dep:yunxin-render-text", "dep:yunxin-render-fx", "dep:wgpu", "dep:resvg"]
+
+[dev-dependencies]
+# 预览用：没有 GPU 画法之前，把一帧转成 SVG 交给 resvg（tiny-skia）画成 PNG。只在测试和工具里用。
+resvg = "0.50"
+ttf-parser = "0.25"
+
+# 从现版 HTML 页面搬模板的工具（只在开发时跑一次，产物是 assets/ 里的 JSON）
+[[example]]
+name = "import"
+path = "tools/import/main.rs"
+
+# 预览：模板在某一时刻画成 PNG、拼总览图
+[[example]]
+name = "preview"
+path = "tools/preview_main.rs"
+
+# 一键成片自查：每套每个配色每页几个时刻，CPU 和 GPU 各画一张拼成对照图
+[[example]]
+name = "make_check"
+path = "tools/make_check.rs"
+required-features = ["gpu"]
+
+[profile.dev]
+debug = 0
+
+[profile.test]
+debug = 0
+
+# resvg 在 debug 下太慢，依赖开优化
+
+# resvg 在 debug 下太慢，这几个依赖开优化（不能用 package."*"：会把 render-text 依赖的过程宏 include-flate 弄坏）
+[profile.dev.package.resvg]
+opt-level = 2
+[profile.dev.package.usvg]
+opt-level = 2
+[profile.dev.package.tiny-skia]
+opt-level = 2
+[profile.dev.package.tiny-skia-path]
+opt-level = 2
+[profile.dev.package.zune-jpeg]
+opt-level = 2
+[profile.dev.package.png]
+opt-level = 2
+[profile.dev.package.fdeflate]
+opt-level = 2
+[profile.dev.package.ttf-parser]
+opt-level = 2
+
+[[test]]
+name = "gpu"
+required-features = ["gpu"]

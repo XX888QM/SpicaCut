@@ -1,0 +1,97 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "帧穗 SpicaCut",
+  "version": "0.6.12",
+  "identifier": "com.yunxinzc.jianji.rs",
+  "build": {
+    "frontendDist": "../ui/dist",
+    "devUrl": "http://localhost:5173",
+    "beforeDevCommand": "cd ui && npm run dev",
+    "beforeBuildCommand": "cd ui && npm run build && cd .. && sh src-tauri/scripts/sidecars.sh"
+  },
+  "app": {
+    "withGlobalTauri": true,
+    "windows": [
+      {
+        "label": "main",
+        "title": "帧穗 SpicaCut",
+        "width": 1440,
+        "height": 900,
+        "minWidth": 1100,
+        "minHeight": 700,
+        "center": true,
+        "titleBarStyle": "Overlay",
+        "hiddenTitle": true,
+        "trafficLightPosition": {
+          "x": 16,
+          "y": 20
+        },
+        "dragDropEnabled": true,
+        "transparent": true
+      }
+    ],
+    "security": {
+      "csp": null,
+      "assetProtocol": {
+        "enable": true,
+        "scope": {
+          "allow": [],
+          "requireLiteralLeadingDot": true,
+          "deny": [
+            "$APPDATA/secrets.json",
+            "$APPDATA/mcp-bridge.json",
+            "$APPDATA/ai-folders.json",
+            "$APPDATA/mep/**",
+            "$HOME/Library/Application Support/com.yunxinzc.jianji.rs/secrets.json",
+            "$HOME/Library/Application Support/com.yunxinzc.jianji.rs/mcp-bridge.json",
+            "$HOME/Library/Application Support/com.yunxinzc.jianji.rs/ai-folders.json",
+            "$HOME/Library/Application Support/com.yunxinzc.jianji.rs/mep/**",
+            "$HOME/Library/Application Support/com.yunxinzc.jianji.rs.pro/secrets.json",
+            "$HOME/Library/Application Support/com.yunxinzc.jianji.rs.pro/mcp-bridge.json",
+            "$HOME/Library/Application Support/com.yunxinzc.jianji.rs.pro/ai-folders.json",
+            "$HOME/Library/Application Support/com.yunxinzc.jianji.rs.pro/mep/**",
+            "$HOME/.ssh/**",
+            "$HOME/.aws/**",
+            "$HOME/.gnupg/**",
+            "$HOME/Library/Keychains/**"
+          ]
+        }
+      }
+    },
+    "macOSPrivateApi": true
+  },
+  "bundle": {
+    "active": true,
+    "targets": [
+      "app"
+    ],
+    "category": "Video",
+    "copyright": "陕西云鑫实业有限公司",
+    "icon": [
+      "icons/icon.icns",
+      "icons/icon.png"
+    ],
+    "externalBin": [
+      "binaries/ffmpeg",
+      "binaries/ffprobe",
+      "binaries/yunxin-mcp"
+    ],
+    "resources": {
+      "binaries/FFMPEG-LICENSE.txt": "licenses/FFMPEG-LICENSE.txt",
+      "library/": "library/"
+    },
+    "macOS": {
+      "entitlements": "Entitlements.plist",
+      "minimumSystemVersion": "12.0"
+    }
+  },
+  "plugins": {
+    "deep-link": {
+      "desktop": {
+        "schemes": [
+          "yunxin-jianji-rs"
+        ]
+      }
+    }
+  }
+}

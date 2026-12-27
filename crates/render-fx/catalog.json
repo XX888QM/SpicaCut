@@ -1,0 +1,2185 @@
+{
+  "version": 1,
+  "transitions": [
+    {
+      "id": "dissolve",
+      "name": "叠化",
+      "name_en": "Dissolve",
+      "group": "basic",
+      "group_name": "基础",
+      "group_name_en": "Basic",
+      "duration_ms": 800
+    },
+    {
+      "id": "dip-black",
+      "name": "闪黑",
+      "name_en": "Dip to Black",
+      "group": "basic",
+      "group_name": "基础",
+      "group_name_en": "Basic",
+      "duration_ms": 1000
+    },
+    {
+      "id": "dip-white",
+      "name": "闪白",
+      "name_en": "Dip to White",
+      "group": "basic",
+      "group_name": "基础",
+      "group_name_en": "Basic",
+      "duration_ms": 1000
+    },
+    {
+      "id": "soft",
+      "name": "柔焦叠化",
+      "name_en": "Soft Dissolve",
+      "group": "basic",
+      "group_name": "基础",
+      "group_name_en": "Basic",
+      "duration_ms": 800
+    },
+    {
+      "id": "expose",
+      "name": "过曝",
+      "name_en": "Overexpose",
+      "group": "basic",
+      "group_name": "基础",
+      "group_name_en": "Basic",
+      "duration_ms": 560
+    },
+    {
+      "id": "push-left",
+      "name": "向左推",
+      "name_en": "Push Left",
+      "group": "move",
+      "group_name": "运镜",
+      "group_name_en": "Camera",
+      "duration_ms": 600,
+      "aliases": [
+        "左移"
+      ]
+    },
+    {
+      "id": "push-up",
+      "name": "向上推",
+      "name_en": "Push Up",
+      "group": "move",
+      "group_name": "运镜",
+      "group_name_en": "Camera",
+      "duration_ms": 600,
+      "aliases": [
+        "上移"
+      ]
+    },
+    {
+      "id": "cover",
+      "name": "盖上来",
+      "name_en": "Cover",
+      "group": "move",
+      "group_name": "运镜",
+      "group_name_en": "Camera",
+      "duration_ms": 600
+    },
+    {
+      "id": "through",
+      "name": "穿过去",
+      "name_en": "Pass Through",
+      "group": "move",
+      "group_name": "运镜",
+      "group_name_en": "Camera",
+      "duration_ms": 700
+    },
+    {
+      "id": "whirl",
+      "name": "旋进去",
+      "name_en": "Whirl",
+      "group": "move",
+      "group_name": "运镜",
+      "group_name_en": "Camera",
+      "duration_ms": 750
+    },
+    {
+      "id": "bounce",
+      "name": "落下弹住",
+      "name_en": "Drop & Bounce",
+      "group": "move",
+      "group_name": "运镜",
+      "group_name_en": "Camera",
+      "duration_ms": 800
+    },
+    {
+      "id": "flip",
+      "name": "翻个面",
+      "name_en": "Flip",
+      "group": "move",
+      "group_name": "运镜",
+      "group_name_en": "Camera",
+      "duration_ms": 640
+    },
+    {
+      "id": "jolt",
+      "name": "震一下",
+      "name_en": "Jolt",
+      "group": "move",
+      "group_name": "运镜",
+      "group_name_en": "Camera",
+      "duration_ms": 680
+    },
+    {
+      "id": "circle",
+      "name": "圆形展开",
+      "name_en": "Circle Open",
+      "group": "shape",
+      "group_name": "形状",
+      "group_name_en": "Shape",
+      "duration_ms": 600,
+      "aliases": [
+        "圆形"
+      ]
+    },
+    {
+      "id": "diamond",
+      "name": "菱形展开",
+      "name_en": "Diamond Open",
+      "group": "shape",
+      "group_name": "形状",
+      "group_name_en": "Shape",
+      "duration_ms": 600
+    },
+    {
+      "id": "star",
+      "name": "星星展开",
+      "name_en": "Star Open",
+      "group": "shape",
+      "group_name": "形状",
+      "group_name_en": "Shape",
+      "duration_ms": 800
+    },
+    {
+      "id": "slash",
+      "name": "斜着划开",
+      "name_en": "Slash",
+      "group": "shape",
+      "group_name": "形状",
+      "group_name_en": "Shape",
+      "duration_ms": 600
+    },
+    {
+      "id": "blinds",
+      "name": "百叶窗",
+      "name_en": "Blinds",
+      "group": "shape",
+      "group_name": "形状",
+      "group_name_en": "Shape",
+      "duration_ms": 700
+    },
+    {
+      "id": "clock",
+      "name": "转一圈",
+      "name_en": "Clock Wipe",
+      "group": "shape",
+      "group_name": "形状",
+      "group_name_en": "Shape",
+      "duration_ms": 900
+    },
+    {
+      "id": "doors",
+      "name": "左右拉开",
+      "name_en": "Doors Open",
+      "group": "shape",
+      "group_name": "形状",
+      "group_name_en": "Shape",
+      "duration_ms": 600
+    },
+    {
+      "id": "flare",
+      "name": "漏光闪过",
+      "name_en": "Light Leak",
+      "group": "light",
+      "group_name": "光影",
+      "group_name_en": "Light",
+      "duration_ms": 900
+    },
+    {
+      "id": "iris",
+      "name": "快门",
+      "name_en": "Shutter",
+      "group": "light",
+      "group_name": "光影",
+      "group_name_en": "Light",
+      "duration_ms": 700
+    },
+    {
+      "id": "mist",
+      "name": "云雾",
+      "name_en": "Mist",
+      "group": "light",
+      "group_name": "光影",
+      "group_name_en": "Light",
+      "duration_ms": 1300
+    },
+    {
+      "id": "stripes",
+      "name": "三色彩条",
+      "name_en": "Color Bars",
+      "group": "graphic",
+      "group_name": "图形",
+      "group_name_en": "Graphic",
+      "duration_ms": 1000
+    },
+    {
+      "id": "dots",
+      "name": "波点",
+      "name_en": "Polka Dots",
+      "group": "graphic",
+      "group_name": "图形",
+      "group_name_en": "Graphic",
+      "duration_ms": 1000
+    },
+    {
+      "id": "tiles",
+      "name": "小方块",
+      "name_en": "Tiles",
+      "group": "graphic",
+      "group_name": "图形",
+      "group_name_en": "Graphic",
+      "duration_ms": 900
+    },
+    {
+      "id": "glitch",
+      "name": "信号故障",
+      "name_en": "Signal Glitch",
+      "group": "graphic",
+      "group_name": "图形",
+      "group_name_en": "Graphic",
+      "duration_ms": 600
+    },
+    {
+      "id": "zoom-in",
+      "name": "推近",
+      "name_en": "Zoom In",
+      "group": "common",
+      "group_name": "常用",
+      "group_name_en": "Popular",
+      "duration_ms": 600
+    },
+    {
+      "id": "zoom-out",
+      "name": "拉远",
+      "name_en": "Zoom Out",
+      "group": "common",
+      "group_name": "常用",
+      "group_name_en": "Popular",
+      "duration_ms": 600
+    },
+    {
+      "id": "wipe",
+      "name": "擦除",
+      "name_en": "Wipe",
+      "group": "common",
+      "group_name": "常用",
+      "group_name_en": "Popular",
+      "duration_ms": 600
+    },
+    {
+      "id": "page-curl",
+      "name": "翻页",
+      "name_en": "Page Curl",
+      "group": "common",
+      "group_name": "常用",
+      "group_name_en": "Popular",
+      "duration_ms": 900
+    },
+    {
+      "id": "rotate",
+      "name": "旋转",
+      "name_en": "Rotate",
+      "group": "common",
+      "group_name": "常用",
+      "group_name_en": "Popular",
+      "duration_ms": 600
+    },
+    {
+      "id": "blur",
+      "name": "模糊",
+      "name_en": "Blur",
+      "group": "common",
+      "group_name": "常用",
+      "group_name_en": "Popular",
+      "duration_ms": 700
+    },
+    {
+      "id": "glitch-rgb",
+      "name": "故障",
+      "name_en": "Glitch",
+      "group": "common",
+      "group_name": "常用",
+      "group_name_en": "Popular",
+      "duration_ms": 500
+    },
+    {
+      "id": "light-sweep",
+      "name": "光效",
+      "name_en": "Light Sweep",
+      "group": "common",
+      "group_name": "常用",
+      "group_name_en": "Popular",
+      "duration_ms": 800
+    }
+  ],
+  "effects": [
+    {
+      "id": "bokeh",
+      "name": "光斑",
+      "name_en": "Bokeh",
+      "group": "mood",
+      "group_name": "氛围",
+      "group_name_en": "Mood",
+      "params": [
+        {
+          "key": "intensity",
+          "name": "强度",
+          "name_en": "Strength",
+          "min": 0.0,
+          "max": 1.0,
+          "default": 1.0
+        },
+        {
+          "key": "speed",
+          "name": "快慢",
+          "name_en": "Speed",
+          "min": 0.25,
+          "max": 4.0,
+          "default": 1.0
+        },
+        {
+          "key": "seed",
+          "name": "随机种子",
+          "name_en": "Random Seed",
+          "min": 0.0,
+          "max": 999.0,
+          "default": 0.0
+        }
+      ]
+    },
+    {
+      "id": "gold",
+      "name": "金粉",
+      "name_en": "Gold Dust",
+      "group": "mood",
+      "group_name": "氛围",
+      "group_name_en": "Mood",
+      "params": [
+        {
+          "key": "intensity",
+          "name": "强度",
+          "name_en": "Strength",
+          "min": 0.0,
+          "max": 1.0,
+          "default": 1.0
+        },
+        {
+          "key": "speed",
+          "name": "快慢",
+          "name_en": "Speed",
+          "min": 0.25,
+          "max": 4.0,
+          "default": 1.0
+        },
+        {
+          "key": "seed",
+          "name": "随机种子",
+          "name_en": "Random Seed",
+          "min": 0.0,
+          "max": 999.0,
+          "default": 0.0
+        }
+      ]
+    },
+    {
+      "id": "stars",
+      "name": "星光",
+      "name_en": "Starlight",
+      "group": "mood",
+      "group_name": "氛围",
+      "group_name_en": "Mood",
+      "params": [
+        {
+          "key": "intensity",
+          "name": "强度",
+          "name_en": "Strength",
+          "min": 0.0,
+          "max": 1.0,
+          "default": 1.0
+        },
+        {
+          "key": "speed",
+          "name": "快慢",
+          "name_en": "Speed",
+          "min": 0.25,
+          "max": 4.0,
+          "default": 1.0
+        },
+        {
+          "key": "seed",
+          "name": "随机种子",
+          "name_en": "Random Seed",
+          "min": 0.0,
+          "max": 999.0,
+          "default": 0.0
+        }
+      ]
+    },
+    {
+      "id": "fireflies",
+      "name": "萤火",
+      "name_en": "Fireflies",
+      "group": "mood",
+      "group_name": "氛围",
+      "group_name_en": "Mood",
+      "params": [
+        {
+          "key": "intensity",
+          "name": "强度",
+          "name_en": "Strength",
+          "min": 0.0,
+          "max": 1.0,
+          "default": 1.0
+        },
+        {
+          "key": "speed",
+          "name": "快慢",
+          "name_en": "Speed",
+          "min": 0.25,
+          "max": 4.0,
+          "default": 1.0
+        },
+        {
+          "key": "seed",
+          "name": "随机种子",
+          "name_en": "Random Seed",
+          "min": 0.0,
+          "max": 999.0,
+          "default": 0.0
+        }
+      ]
+    },
+    {
+      "id": "leak",
+      "name": "漏光",
+      "name_en": "Light Leak",
+      "group": "mood",
+      "group_name": "氛围",
+      "group_name_en": "Mood",
+      "params": [
+        {
+          "key": "intensity",
+          "name": "强度",
+          "name_en": "Strength",
+          "min": 0.0,
+          "max": 1.0,
+          "default": 1.0
+        },
+        {
+          "key": "speed",
+          "name": "快慢",
+          "name_en": "Speed",
+          "min": 0.25,
+          "max": 4.0,
+          "default": 1.0
+        },
+        {
+          "key": "seed",
+          "name": "随机种子",
+          "name_en": "Random Seed",
+          "min": 0.0,
+          "max": 999.0,
+          "default": 0.0
+        }
+      ]
+    },
+    {
+      "id": "rays",
+      "name": "光束",
+      "name_en": "Light Rays",
+      "group": "mood",
+      "group_name": "氛围",
+      "group_name_en": "Mood",
+      "params": [
+        {
+          "key": "intensity",
+          "name": "强度",
+          "name_en": "Strength",
+          "min": 0.0,
+          "max": 1.0,
+          "default": 1.0
+        },
+        {
+          "key": "speed",
+          "name": "快慢",
+          "name_en": "Speed",
+          "min": 0.25,
+          "max": 4.0,
+          "default": 1.0
+        },
+        {
+          "key": "seed",
+          "name": "随机种子",
+          "name_en": "Random Seed",
+          "min": 0.0,
+          "max": 999.0,
+          "default": 0.0
+        }
+      ]
+    },
+    {
+      "id": "bubbles",
+      "name": "气泡",
+      "name_en": "Bubbles",
+      "group": "mood",
+      "group_name": "氛围",
+      "group_name_en": "Mood",
+      "params": [
+        {
+          "key": "intensity",
+          "name": "强度",
+          "name_en": "Strength",
+          "min": 0.0,
+          "max": 1.0,
+          "default": 1.0
+        },
+        {
+          "key": "speed",
+          "name": "快慢",
+          "name_en": "Speed",
+          "min": 0.25,
+          "max": 4.0,
+          "default": 1.0
+        },
+        {
+          "key": "seed",
+          "name": "随机种子",
+          "name_en": "Random Seed",
+          "min": 0.0,
+          "max": 999.0,
+          "default": 0.0
+        }
+      ]
+    },
+    {
+      "id": "snow",
+      "name": "下雪",
+      "name_en": "Snow",
+      "group": "season",
+      "group_name": "天气节日",
+      "group_name_en": "Weather & Holidays",
+      "params": [
+        {
+          "key": "intensity",
+          "name": "强度",
+          "name_en": "Strength",
+          "min": 0.0,
+          "max": 1.0,
+          "default": 1.0
+        },
+        {
+          "key": "speed",
+          "name": "快慢",
+          "name_en": "Speed",
+          "min": 0.25,
+          "max": 4.0,
+          "default": 1.0
+        },
+        {
+          "key": "seed",
+          "name": "随机种子",
+          "name_en": "Random Seed",
+          "min": 0.0,
+          "max": 999.0,
+          "default": 0.0
+        }
+      ]
+    },
+    {
+      "id": "rain",
+      "name": "下雨",
+      "name_en": "Rain",
+      "group": "season",
+      "group_name": "天气节日",
+      "group_name_en": "Weather & Holidays",
+      "params": [
+        {
+          "key": "intensity",
+          "name": "强度",
+          "name_en": "Strength",
+          "min": 0.0,
+          "max": 1.0,
+          "default": 1.0
+        },
+        {
+          "key": "speed",
+          "name": "快慢",
+          "name_en": "Speed",
+          "min": 0.25,
+          "max": 4.0,
+          "default": 1.0
+        },
+        {
+          "key": "seed",
+          "name": "随机种子",
+          "name_en": "Random Seed",
+          "min": 0.0,
+          "max": 999.0,
+          "default": 0.0
+        }
+      ]
+    },
+    {
+      "id": "petals",
+      "name": "花瓣",
+      "name_en": "Petals",
+      "group": "season",
+      "group_name": "天气节日",
+      "group_name_en": "Weather & Holidays",
+      "params": [
+        {
+          "key": "intensity",
+          "name": "强度",
+          "name_en": "Strength",
+          "min": 0.0,
+          "max": 1.0,
+          "default": 1.0
+        },
+        {
+          "key": "speed",
+          "name": "快慢",
+          "name_en": "Speed",
+          "min": 0.25,
+          "max": 4.0,
+          "default": 1.0
+        },
+        {
+          "key": "seed",
+          "name": "随机种子",
+          "name_en": "Random Seed",
+          "min": 0.0,
+          "max": 999.0,
+          "default": 0.0
+        }
+      ]
+    },
+    {
+      "id": "confetti",
+      "name": "彩带",
+      "name_en": "Confetti",
+      "group": "season",
+      "group_name": "天气节日",
+      "group_name_en": "Weather & Holidays",
+      "params": [
+        {
+          "key": "intensity",
+          "name": "强度",
+          "name_en": "Strength",
+          "min": 0.0,
+          "max": 1.0,
+          "default": 1.0
+        },
+        {
+          "key": "speed",
+          "name": "快慢",
+          "name_en": "Speed",
+          "min": 0.25,
+          "max": 4.0,
+          "default": 1.0
+        },
+        {
+          "key": "seed",
+          "name": "随机种子",
+          "name_en": "Random Seed",
+          "min": 0.0,
+          "max": 999.0,
+          "default": 0.0
+        }
+      ]
+    },
+    {
+      "id": "fireworks",
+      "name": "烟花",
+      "name_en": "Fireworks",
+      "group": "season",
+      "group_name": "天气节日",
+      "group_name_en": "Weather & Holidays",
+      "params": [
+        {
+          "key": "intensity",
+          "name": "强度",
+          "name_en": "Strength",
+          "min": 0.0,
+          "max": 1.0,
+          "default": 1.0
+        },
+        {
+          "key": "speed",
+          "name": "快慢",
+          "name_en": "Speed",
+          "min": 0.25,
+          "max": 4.0,
+          "default": 1.0
+        },
+        {
+          "key": "seed",
+          "name": "随机种子",
+          "name_en": "Random Seed",
+          "min": 0.0,
+          "max": 999.0,
+          "default": 0.0
+        }
+      ]
+    },
+    {
+      "id": "hearts",
+      "name": "爱心",
+      "name_en": "Hearts",
+      "group": "season",
+      "group_name": "天气节日",
+      "group_name_en": "Weather & Holidays",
+      "params": [
+        {
+          "key": "intensity",
+          "name": "强度",
+          "name_en": "Strength",
+          "min": 0.0,
+          "max": 1.0,
+          "default": 1.0
+        },
+        {
+          "key": "speed",
+          "name": "快慢",
+          "name_en": "Speed",
+          "min": 0.25,
+          "max": 4.0,
+          "default": 1.0
+        },
+        {
+          "key": "seed",
+          "name": "随机种子",
+          "name_en": "Random Seed",
+          "min": 0.0,
+          "max": 999.0,
+          "default": 0.0
+        }
+      ]
+    },
+    {
+      "id": "speckle",
+      "name": "颗粒",
+      "name_en": "Grain",
+      "group": "film",
+      "group_name": "胶片复古",
+      "group_name_en": "Film & Retro",
+      "params": [
+        {
+          "key": "intensity",
+          "name": "强度",
+          "name_en": "Strength",
+          "min": 0.0,
+          "max": 1.0,
+          "default": 1.0
+        },
+        {
+          "key": "speed",
+          "name": "快慢",
+          "name_en": "Speed",
+          "min": 0.25,
+          "max": 4.0,
+          "default": 1.0
+        },
+        {
+          "key": "seed",
+          "name": "随机种子",
+          "name_en": "Random Seed",
+          "min": 0.0,
+          "max": 999.0,
+          "default": 0.0
+        }
+      ]
+    },
+    {
+      "id": "oldfilm",
+      "name": "老电影",
+      "name_en": "Old Film",
+      "group": "film",
+      "group_name": "胶片复古",
+      "group_name_en": "Film & Retro",
+      "params": [
+        {
+          "key": "intensity",
+          "name": "强度",
+          "name_en": "Strength",
+          "min": 0.0,
+          "max": 1.0,
+          "default": 1.0
+        },
+        {
+          "key": "speed",
+          "name": "快慢",
+          "name_en": "Speed",
+          "min": 0.25,
+          "max": 4.0,
+          "default": 1.0
+        },
+        {
+          "key": "seed",
+          "name": "随机种子",
+          "name_en": "Random Seed",
+          "min": 0.0,
+          "max": 999.0,
+          "default": 0.0
+        }
+      ]
+    },
+    {
+      "id": "camcorder",
+      "name": "录像机",
+      "name_en": "Camcorder",
+      "group": "film",
+      "group_name": "胶片复古",
+      "group_name_en": "Film & Retro",
+      "params": [
+        {
+          "key": "intensity",
+          "name": "强度",
+          "name_en": "Strength",
+          "min": 0.0,
+          "max": 1.0,
+          "default": 1.0
+        },
+        {
+          "key": "speed",
+          "name": "快慢",
+          "name_en": "Speed",
+          "min": 0.25,
+          "max": 4.0,
+          "default": 1.0
+        },
+        {
+          "key": "seed",
+          "name": "随机种子",
+          "name_en": "Random Seed",
+          "min": 0.0,
+          "max": 999.0,
+          "default": 0.0
+        }
+      ]
+    },
+    {
+      "id": "bars",
+      "name": "电影宽屏",
+      "name_en": "Widescreen",
+      "group": "film",
+      "group_name": "胶片复古",
+      "group_name_en": "Film & Retro",
+      "params": [
+        {
+          "key": "intensity",
+          "name": "强度",
+          "name_en": "Strength",
+          "min": 0.0,
+          "max": 1.0,
+          "default": 1.0
+        },
+        {
+          "key": "speed",
+          "name": "快慢",
+          "name_en": "Speed",
+          "min": 0.25,
+          "max": 4.0,
+          "default": 1.0
+        },
+        {
+          "key": "seed",
+          "name": "随机种子",
+          "name_en": "Random Seed",
+          "min": 0.0,
+          "max": 999.0,
+          "default": 0.0
+        }
+      ]
+    },
+    {
+      "id": "vignette",
+      "name": "暗角",
+      "name_en": "Vignette",
+      "group": "film",
+      "group_name": "胶片复古",
+      "group_name_en": "Film & Retro",
+      "params": [
+        {
+          "key": "intensity",
+          "name": "强度",
+          "name_en": "Strength",
+          "min": 0.0,
+          "max": 1.0,
+          "default": 1.0
+        },
+        {
+          "key": "speed",
+          "name": "快慢",
+          "name_en": "Speed",
+          "min": 0.25,
+          "max": 4.0,
+          "default": 1.0
+        },
+        {
+          "key": "seed",
+          "name": "随机种子",
+          "name_en": "Random Seed",
+          "min": 0.0,
+          "max": 999.0,
+          "default": 0.0
+        }
+      ]
+    },
+    {
+      "id": "focus",
+      "name": "聚焦线",
+      "name_en": "Focus Lines",
+      "group": "power",
+      "group_name": "动感",
+      "group_name_en": "Energetic",
+      "params": [
+        {
+          "key": "intensity",
+          "name": "强度",
+          "name_en": "Strength",
+          "min": 0.0,
+          "max": 1.0,
+          "default": 1.0
+        },
+        {
+          "key": "speed",
+          "name": "快慢",
+          "name_en": "Speed",
+          "min": 0.25,
+          "max": 4.0,
+          "default": 1.0
+        },
+        {
+          "key": "seed",
+          "name": "随机种子",
+          "name_en": "Random Seed",
+          "min": 0.0,
+          "max": 999.0,
+          "default": 0.0
+        }
+      ]
+    },
+    {
+      "id": "neon",
+      "name": "霓虹边框",
+      "name_en": "Neon Frame",
+      "group": "power",
+      "group_name": "动感",
+      "group_name_en": "Energetic",
+      "params": [
+        {
+          "key": "intensity",
+          "name": "强度",
+          "name_en": "Strength",
+          "min": 0.0,
+          "max": 1.0,
+          "default": 1.0
+        },
+        {
+          "key": "speed",
+          "name": "快慢",
+          "name_en": "Speed",
+          "min": 0.25,
+          "max": 4.0,
+          "default": 1.0
+        },
+        {
+          "key": "seed",
+          "name": "随机种子",
+          "name_en": "Random Seed",
+          "min": 0.0,
+          "max": 999.0,
+          "default": 0.0
+        }
+      ]
+    },
+    {
+      "id": "strobe",
+      "name": "节拍闪光",
+      "name_en": "Beat Flash",
+      "group": "power",
+      "group_name": "动感",
+      "group_name_en": "Energetic",
+      "params": [
+        {
+          "key": "intensity",
+          "name": "强度",
+          "name_en": "Strength",
+          "min": 0.0,
+          "max": 1.0,
+          "default": 1.0
+        },
+        {
+          "key": "speed",
+          "name": "快慢",
+          "name_en": "Speed",
+          "min": 0.25,
+          "max": 4.0,
+          "default": 1.0
+        },
+        {
+          "key": "seed",
+          "name": "随机种子",
+          "name_en": "Random Seed",
+          "min": 0.0,
+          "max": 999.0,
+          "default": 0.0
+        }
+      ]
+    },
+    {
+      "id": "glitch-shake",
+      "name": "故障",
+      "name_en": "Glitch",
+      "group": "common",
+      "group_name": "常用",
+      "group_name_en": "Popular",
+      "params": [
+        {
+          "key": "intensity",
+          "name": "强度",
+          "name_en": "Strength",
+          "min": 0.0,
+          "max": 1.0,
+          "default": 1.0
+        },
+        {
+          "key": "speed",
+          "name": "快慢",
+          "name_en": "Speed",
+          "min": 0.25,
+          "max": 4.0,
+          "default": 1.0
+        },
+        {
+          "key": "seed",
+          "name": "随机种子",
+          "name_en": "Random Seed",
+          "min": 0.0,
+          "max": 999.0,
+          "default": 0.0
+        }
+      ]
+    },
+    {
+      "id": "rgb-split",
+      "name": "RGB分离",
+      "name_en": "RGB Split",
+      "group": "common",
+      "group_name": "常用",
+      "group_name_en": "Popular",
+      "params": [
+        {
+          "key": "intensity",
+          "name": "强度",
+          "name_en": "Strength",
+          "min": 0.0,
+          "max": 1.0,
+          "default": 1.0
+        },
+        {
+          "key": "speed",
+          "name": "快慢",
+          "name_en": "Speed",
+          "min": 0.25,
+          "max": 4.0,
+          "default": 1.0
+        },
+        {
+          "key": "seed",
+          "name": "随机种子",
+          "name_en": "Random Seed",
+          "min": 0.0,
+          "max": 999.0,
+          "default": 0.0
+        }
+      ]
+    },
+    {
+      "id": "shake",
+      "name": "抖动",
+      "name_en": "Shake",
+      "group": "common",
+      "group_name": "常用",
+      "group_name_en": "Popular",
+      "params": [
+        {
+          "key": "intensity",
+          "name": "强度",
+          "name_en": "Strength",
+          "min": 0.0,
+          "max": 1.0,
+          "default": 1.0
+        },
+        {
+          "key": "speed",
+          "name": "快慢",
+          "name_en": "Speed",
+          "min": 0.25,
+          "max": 4.0,
+          "default": 1.0
+        },
+        {
+          "key": "seed",
+          "name": "随机种子",
+          "name_en": "Random Seed",
+          "min": 0.0,
+          "max": 999.0,
+          "default": 0.0
+        }
+      ]
+    },
+    {
+      "id": "zoom-pulse",
+      "name": "缩放脉冲",
+      "name_en": "Zoom Pulse",
+      "group": "common",
+      "group_name": "常用",
+      "group_name_en": "Popular",
+      "params": [
+        {
+          "key": "intensity",
+          "name": "强度",
+          "name_en": "Strength",
+          "min": 0.0,
+          "max": 1.0,
+          "default": 1.0
+        },
+        {
+          "key": "speed",
+          "name": "快慢",
+          "name_en": "Speed",
+          "min": 0.25,
+          "max": 4.0,
+          "default": 1.0
+        },
+        {
+          "key": "seed",
+          "name": "随机种子",
+          "name_en": "Random Seed",
+          "min": 0.0,
+          "max": 999.0,
+          "default": 0.0
+        }
+      ]
+    },
+    {
+      "id": "vignette-pulse",
+      "name": "暗角呼吸",
+      "name_en": "Vignette Pulse",
+      "group": "common",
+      "group_name": "常用",
+      "group_name_en": "Popular",
+      "params": [
+        {
+          "key": "intensity",
+          "name": "强度",
+          "name_en": "Strength",
+          "min": 0.0,
+          "max": 1.0,
+          "default": 1.0
+        },
+        {
+          "key": "speed",
+          "name": "快慢",
+          "name_en": "Speed",
+          "min": 0.25,
+          "max": 4.0,
+          "default": 1.0
+        },
+        {
+          "key": "seed",
+          "name": "随机种子",
+          "name_en": "Random Seed",
+          "min": 0.0,
+          "max": 999.0,
+          "default": 0.0
+        }
+      ]
+    }
+  ],
+  "filters": [
+    {
+      "id": "cream",
+      "name": "奶油肌",
+      "name_en": "Creamy",
+      "group": "people",
+      "group_name": "人像",
+      "group_name_en": "Portrait",
+      "about": "提亮、偏暖、柔一点，适合拍人和探店",
+      "about_en": "Brighter, warmer and softer. Good for people and shops",
+      "params": [
+        {
+          "key": "intensity",
+          "name": "强度",
+          "name_en": "Strength",
+          "min": 0.0,
+          "max": 1.0,
+          "default": 1.0
+        }
+      ]
+    },
+    {
+      "id": "clear",
+      "name": "透白",
+      "name_en": "Clear",
+      "group": "people",
+      "group_name": "人像",
+      "group_name_en": "Portrait",
+      "about": "干净的冷白皮，显得清爽",
+      "about_en": "Clean, cool fair skin",
+      "params": [
+        {
+          "key": "intensity",
+          "name": "强度",
+          "name_en": "Strength",
+          "min": 0.0,
+          "max": 1.0,
+          "default": 1.0
+        }
+      ]
+    },
+    {
+      "id": "rosy",
+      "name": "气色",
+      "name_en": "Rosy",
+      "group": "people",
+      "group_name": "人像",
+      "group_name_en": "Portrait",
+      "about": "肤色红润，背景压一点",
+      "about_en": "Rosy skin with a slightly darker background",
+      "params": [
+        {
+          "key": "intensity",
+          "name": "强度",
+          "name_en": "Strength",
+          "min": 0.0,
+          "max": 1.0,
+          "default": 1.0
+        }
+      ]
+    },
+    {
+      "id": "fresh",
+      "name": "鲜亮",
+      "name_en": "Vivid",
+      "group": "food",
+      "group_name": "美食",
+      "group_name_en": "Food",
+      "about": "颜色饱满、看着有食欲",
+      "about_en": "Rich colors that look delicious",
+      "params": [
+        {
+          "key": "intensity",
+          "name": "强度",
+          "name_en": "Strength",
+          "min": 0.0,
+          "max": 1.0,
+          "default": 1.0
+        }
+      ]
+    },
+    {
+      "id": "warmth",
+      "name": "暖灯",
+      "name_en": "Warm Light",
+      "group": "food",
+      "group_name": "美食",
+      "group_name_en": "Food",
+      "about": "像小馆子里的暖光",
+      "about_en": "Like warm light in a small restaurant",
+      "params": [
+        {
+          "key": "intensity",
+          "name": "强度",
+          "name_en": "Strength",
+          "min": 0.0,
+          "max": 1.0,
+          "default": 1.0
+        }
+      ]
+    },
+    {
+      "id": "sky",
+      "name": "晴空",
+      "name_en": "Clear Sky",
+      "group": "scene",
+      "group_name": "风景",
+      "group_name_en": "Scenery",
+      "about": "天更蓝、云更白",
+      "about_en": "Bluer sky, whiter clouds",
+      "params": [
+        {
+          "key": "intensity",
+          "name": "强度",
+          "name_en": "Strength",
+          "min": 0.0,
+          "max": 1.0,
+          "default": 1.0
+        }
+      ]
+    },
+    {
+      "id": "hill",
+      "name": "青山",
+      "name_en": "Green Hills",
+      "group": "scene",
+      "group_name": "风景",
+      "group_name_en": "Scenery",
+      "about": "绿得清透，不发黄",
+      "about_en": "Clear greens, not yellowish",
+      "params": [
+        {
+          "key": "intensity",
+          "name": "强度",
+          "name_en": "Strength",
+          "min": 0.0,
+          "max": 1.0,
+          "default": 1.0
+        }
+      ]
+    },
+    {
+      "id": "dusk",
+      "name": "落日",
+      "name_en": "Sunset",
+      "group": "scene",
+      "group_name": "风景",
+      "group_name_en": "Scenery",
+      "about": "傍晚那种橙红",
+      "about_en": "Evening orange-red",
+      "params": [
+        {
+          "key": "intensity",
+          "name": "强度",
+          "name_en": "Strength",
+          "min": 0.0,
+          "max": 1.0,
+          "default": 1.0
+        }
+      ]
+    },
+    {
+      "id": "teal",
+      "name": "青橙",
+      "name_en": "Teal & Orange",
+      "group": "film",
+      "group_name": "电影",
+      "group_name_en": "Film",
+      "about": "暗处偏青、亮处偏橙，大片常用",
+      "about_en": "Teal shadows and orange highlights, the blockbuster look",
+      "params": [
+        {
+          "key": "intensity",
+          "name": "强度",
+          "name_en": "Strength",
+          "min": 0.0,
+          "max": 1.0,
+          "default": 1.0
+        }
+      ]
+    },
+    {
+      "id": "night",
+      "name": "夜蓝",
+      "name_en": "Night Blue",
+      "group": "film",
+      "group_name": "电影",
+      "group_name_en": "Film",
+      "about": "晚上的冷蓝，灯还是暖的",
+      "about_en": "Cool night blue with warm lights",
+      "params": [
+        {
+          "key": "intensity",
+          "name": "强度",
+          "name_en": "Strength",
+          "min": 0.0,
+          "max": 1.0,
+          "default": 1.0
+        }
+      ]
+    },
+    {
+      "id": "slate",
+      "name": "冷灰",
+      "name_en": "Slate",
+      "group": "film",
+      "group_name": "电影",
+      "group_name_en": "Film",
+      "about": "颜色淡、反差硬，有分量",
+      "about_en": "Muted colors with hard contrast",
+      "params": [
+        {
+          "key": "intensity",
+          "name": "强度",
+          "name_en": "Strength",
+          "min": 0.0,
+          "max": 1.0,
+          "default": 1.0
+        }
+      ]
+    },
+    {
+      "id": "kraft",
+      "name": "旧胶片",
+      "name_en": "Old Film",
+      "group": "retro",
+      "group_name": "复古",
+      "group_name_en": "Retro",
+      "about": "暗部发灰、亮部发黄",
+      "about_en": "Gray shadows and yellow highlights",
+      "params": [
+        {
+          "key": "intensity",
+          "name": "强度",
+          "name_en": "Strength",
+          "min": 0.0,
+          "max": 1.0,
+          "default": 1.0
+        }
+      ]
+    },
+    {
+      "id": "alley",
+      "name": "老街",
+      "name_en": "Old Street",
+      "group": "retro",
+      "group_name": "复古",
+      "group_name_en": "Retro",
+      "about": "绿中带红，像老香港的街",
+      "about_en": "Green with red, like an old Hong Kong street",
+      "params": [
+        {
+          "key": "intensity",
+          "name": "强度",
+          "name_en": "Strength",
+          "min": 0.0,
+          "max": 1.0,
+          "default": 1.0
+        }
+      ]
+    },
+    {
+      "id": "faded",
+      "name": "褪色",
+      "name_en": "Faded",
+      "group": "retro",
+      "group_name": "复古",
+      "group_name_en": "Retro",
+      "about": "淡淡的，像放久了的照片",
+      "about_en": "Soft, like an old photo",
+      "params": [
+        {
+          "key": "intensity",
+          "name": "强度",
+          "name_en": "Strength",
+          "min": 0.0,
+          "max": 1.0,
+          "default": 1.0
+        }
+      ]
+    },
+    {
+      "id": "ink",
+      "name": "墨色",
+      "name_en": "Ink",
+      "group": "mono",
+      "group_name": "黑白",
+      "group_name_en": "B&W",
+      "about": "黑白分明，有力",
+      "about_en": "Strong black and white",
+      "params": [
+        {
+          "key": "intensity",
+          "name": "强度",
+          "name_en": "Strength",
+          "min": 0.0,
+          "max": 1.0,
+          "default": 1.0
+        }
+      ]
+    },
+    {
+      "id": "silver",
+      "name": "银灰",
+      "name_en": "Silver",
+      "group": "mono",
+      "group_name": "黑白",
+      "group_name_en": "B&W",
+      "about": "柔和的灰，安静",
+      "about_en": "Soft, quiet gray",
+      "params": [
+        {
+          "key": "intensity",
+          "name": "强度",
+          "name_en": "Strength",
+          "min": 0.0,
+          "max": 1.0,
+          "default": 1.0
+        }
+      ]
+    },
+    {
+      "id": "lacquer",
+      "name": "亮漆",
+      "name_en": "Lacquer",
+      "group": "shop",
+      "group_name": "门店",
+      "group_name_en": "Store",
+      "about": "拍车、拍家电：反差大、高光干净",
+      "about_en": "For cars and appliances: high contrast, clean highlights",
+      "params": [
+        {
+          "key": "intensity",
+          "name": "强度",
+          "name_en": "Strength",
+          "min": 0.0,
+          "max": 1.0,
+          "default": 1.0
+        }
+      ]
+    },
+    {
+      "id": "lobby",
+      "name": "明亮店堂",
+      "name_en": "Bright Store",
+      "group": "shop",
+      "group_name": "门店",
+      "group_name_en": "Store",
+      "about": "店里太暗时用，整体提亮",
+      "about_en": "Brightens everything when the store is too dark",
+      "params": [
+        {
+          "key": "intensity",
+          "name": "强度",
+          "name_en": "Strength",
+          "min": 0.0,
+          "max": 1.0,
+          "default": 1.0
+        }
+      ]
+    }
+  ],
+  "looks": [
+    {
+      "id": "look-cinema",
+      "name": "电影感",
+      "name_en": "Cinematic",
+      "group": "look",
+      "group_name": "风格",
+      "group_name_en": "Looks",
+      "overlay": "look-cinema",
+      "motions": [
+        "push",
+        "pull"
+      ],
+      "params": [
+        {
+          "key": "intensity",
+          "name": "强度",
+          "name_en": "Strength",
+          "min": 0.0,
+          "max": 1.0,
+          "default": 1.0
+        }
+      ]
+    },
+    {
+      "id": "look-warm",
+      "name": "温暖日常",
+      "name_en": "Warm Daily",
+      "group": "look",
+      "group_name": "风格",
+      "group_name_en": "Looks",
+      "overlay": "look-warm",
+      "motions": [
+        "pull",
+        "push"
+      ],
+      "params": [
+        {
+          "key": "intensity",
+          "name": "强度",
+          "name_en": "Strength",
+          "min": 0.0,
+          "max": 1.0,
+          "default": 1.0
+        }
+      ]
+    },
+    {
+      "id": "look-dynamic",
+      "name": "动感",
+      "name_en": "Dynamic",
+      "group": "look",
+      "group_name": "风格",
+      "group_name_en": "Looks",
+      "overlay": "look-dynamic",
+      "motions": [
+        "punch"
+      ],
+      "params": [
+        {
+          "key": "intensity",
+          "name": "强度",
+          "name_en": "Strength",
+          "min": 0.0,
+          "max": 1.0,
+          "default": 1.0
+        }
+      ]
+    },
+    {
+      "id": "look-fresh",
+      "name": "日系清新",
+      "name_en": "Fresh",
+      "group": "look",
+      "group_name": "风格",
+      "group_name_en": "Looks",
+      "overlay": "look-fresh",
+      "motions": [
+        "pull"
+      ],
+      "params": [
+        {
+          "key": "intensity",
+          "name": "强度",
+          "name_en": "Strength",
+          "min": 0.0,
+          "max": 1.0,
+          "default": 1.0
+        }
+      ]
+    },
+    {
+      "id": "look-retro",
+      "name": "复古胶片",
+      "name_en": "Retro Film",
+      "group": "look",
+      "group_name": "风格",
+      "group_name_en": "Looks",
+      "overlay": "look-retro",
+      "params": [
+        {
+          "key": "intensity",
+          "name": "强度",
+          "name_en": "Strength",
+          "min": 0.0,
+          "max": 1.0,
+          "default": 1.0
+        }
+      ]
+    },
+    {
+      "id": "look-mono",
+      "name": "黑白纪实",
+      "name_en": "B&W Documentary",
+      "group": "look",
+      "group_name": "风格",
+      "group_name_en": "Looks",
+      "overlay": "look-mono",
+      "motions": [
+        "push"
+      ],
+      "params": [
+        {
+          "key": "intensity",
+          "name": "强度",
+          "name_en": "Strength",
+          "min": 0.0,
+          "max": 1.0,
+          "default": 1.0
+        }
+      ]
+    },
+    {
+      "id": "look-cyber",
+      "name": "赛博",
+      "name_en": "Cyber",
+      "group": "look",
+      "group_name": "风格",
+      "group_name_en": "Looks",
+      "overlay": "look-cyber",
+      "motions": [
+        "punch",
+        "push"
+      ],
+      "params": [
+        {
+          "key": "intensity",
+          "name": "强度",
+          "name_en": "Strength",
+          "min": 0.0,
+          "max": 1.0,
+          "default": 1.0
+        }
+      ]
+    }
+  ],
+  "animations": [
+    {
+      "id": "in-fade",
+      "name": "渐显",
+      "name_en": "Fade In",
+      "group": "in",
+      "group_name": "入场",
+      "group_name_en": "In",
+      "duration_ms": 500,
+      "slot": "in"
+    },
+    {
+      "id": "in-up",
+      "name": "从下滑入",
+      "name_en": "Slide Up",
+      "group": "in",
+      "group_name": "入场",
+      "group_name_en": "In",
+      "duration_ms": 600,
+      "slot": "in"
+    },
+    {
+      "id": "in-down",
+      "name": "从上滑入",
+      "name_en": "Slide Down",
+      "group": "in",
+      "group_name": "入场",
+      "group_name_en": "In",
+      "duration_ms": 600,
+      "slot": "in"
+    },
+    {
+      "id": "in-left",
+      "name": "从左滑入",
+      "name_en": "Slide from Left",
+      "group": "in",
+      "group_name": "入场",
+      "group_name_en": "In",
+      "duration_ms": 600,
+      "slot": "in"
+    },
+    {
+      "id": "in-right",
+      "name": "从右滑入",
+      "name_en": "Slide from Right",
+      "group": "in",
+      "group_name": "入场",
+      "group_name_en": "In",
+      "duration_ms": 600,
+      "slot": "in"
+    },
+    {
+      "id": "in-grow",
+      "name": "放大出现",
+      "name_en": "Grow In",
+      "group": "in",
+      "group_name": "入场",
+      "group_name_en": "In",
+      "duration_ms": 500,
+      "slot": "in"
+    },
+    {
+      "id": "in-shrink",
+      "name": "缩小出现",
+      "name_en": "Shrink In",
+      "group": "in",
+      "group_name": "入场",
+      "group_name_en": "In",
+      "duration_ms": 600,
+      "slot": "in"
+    },
+    {
+      "id": "in-blur",
+      "name": "由虚变实",
+      "name_en": "Blur In",
+      "group": "in",
+      "group_name": "入场",
+      "group_name_en": "In",
+      "duration_ms": 700,
+      "slot": "in"
+    },
+    {
+      "id": "in-spin",
+      "name": "转着进来",
+      "name_en": "Spin In",
+      "group": "in",
+      "group_name": "入场",
+      "group_name_en": "In",
+      "duration_ms": 700,
+      "slot": "in"
+    },
+    {
+      "id": "in-flip",
+      "name": "翻进来",
+      "name_en": "Flip In",
+      "group": "in",
+      "group_name": "入场",
+      "group_name_en": "In",
+      "duration_ms": 600,
+      "slot": "in"
+    },
+    {
+      "id": "in-circle",
+      "name": "圆形展开",
+      "name_en": "Circle Open",
+      "group": "in",
+      "group_name": "入场",
+      "group_name_en": "In",
+      "duration_ms": 700,
+      "slot": "in"
+    },
+    {
+      "id": "in-curtain",
+      "name": "拉开",
+      "name_en": "Curtain Open",
+      "group": "in",
+      "group_name": "入场",
+      "group_name_en": "In",
+      "duration_ms": 600,
+      "slot": "in"
+    },
+    {
+      "id": "in-bounce",
+      "name": "弹进来",
+      "name_en": "Bounce In",
+      "group": "in",
+      "group_name": "入场",
+      "group_name_en": "In",
+      "duration_ms": 700,
+      "slot": "in"
+    },
+    {
+      "id": "out-fade",
+      "name": "渐隐",
+      "name_en": "Fade Out",
+      "group": "out",
+      "group_name": "出场",
+      "group_name_en": "Out",
+      "duration_ms": 500,
+      "slot": "out"
+    },
+    {
+      "id": "out-up",
+      "name": "向下滑出",
+      "name_en": "Slide Down Out",
+      "group": "out",
+      "group_name": "出场",
+      "group_name_en": "Out",
+      "duration_ms": 600,
+      "slot": "out"
+    },
+    {
+      "id": "out-down",
+      "name": "向上滑出",
+      "name_en": "Slide Up Out",
+      "group": "out",
+      "group_name": "出场",
+      "group_name_en": "Out",
+      "duration_ms": 600,
+      "slot": "out"
+    },
+    {
+      "id": "out-left",
+      "name": "向左滑出",
+      "name_en": "Slide Out Left",
+      "group": "out",
+      "group_name": "出场",
+      "group_name_en": "Out",
+      "duration_ms": 600,
+      "slot": "out"
+    },
+    {
+      "id": "out-right",
+      "name": "向右滑出",
+      "name_en": "Slide Out Right",
+      "group": "out",
+      "group_name": "出场",
+      "group_name_en": "Out",
+      "duration_ms": 600,
+      "slot": "out"
+    },
+    {
+      "id": "out-grow",
+      "name": "缩小消失",
+      "name_en": "Shrink Out",
+      "group": "out",
+      "group_name": "出场",
+      "group_name_en": "Out",
+      "duration_ms": 500,
+      "slot": "out"
+    },
+    {
+      "id": "out-shrink",
+      "name": "放大消失",
+      "name_en": "Grow Out",
+      "group": "out",
+      "group_name": "出场",
+      "group_name_en": "Out",
+      "duration_ms": 600,
+      "slot": "out"
+    },
+    {
+      "id": "out-blur",
+      "name": "由实变虚",
+      "name_en": "Blur Out",
+      "group": "out",
+      "group_name": "出场",
+      "group_name_en": "Out",
+      "duration_ms": 700,
+      "slot": "out"
+    },
+    {
+      "id": "out-spin",
+      "name": "转着出去",
+      "name_en": "Spin Out",
+      "group": "out",
+      "group_name": "出场",
+      "group_name_en": "Out",
+      "duration_ms": 700,
+      "slot": "out"
+    },
+    {
+      "id": "out-flip",
+      "name": "翻出去",
+      "name_en": "Flip Out",
+      "group": "out",
+      "group_name": "出场",
+      "group_name_en": "Out",
+      "duration_ms": 600,
+      "slot": "out"
+    },
+    {
+      "id": "out-circle",
+      "name": "圆形收起",
+      "name_en": "Circle Close",
+      "group": "out",
+      "group_name": "出场",
+      "group_name_en": "Out",
+      "duration_ms": 700,
+      "slot": "out"
+    },
+    {
+      "id": "out-curtain",
+      "name": "合上",
+      "name_en": "Curtain Close",
+      "group": "out",
+      "group_name": "出场",
+      "group_name_en": "Out",
+      "duration_ms": 600,
+      "slot": "out"
+    },
+    {
+      "id": "loop-push",
+      "name": "慢慢推近",
+      "name_en": "Slow Push",
+      "group": "loop",
+      "group_name": "循环",
+      "group_name_en": "Loop",
+      "duration_ms": 6000,
+      "slot": "loop"
+    },
+    {
+      "id": "loop-float",
+      "name": "漂浮",
+      "name_en": "Float",
+      "group": "loop",
+      "group_name": "循环",
+      "group_name_en": "Loop",
+      "duration_ms": 3000,
+      "slot": "loop"
+    },
+    {
+      "id": "loop-sway",
+      "name": "摇摆",
+      "name_en": "Sway",
+      "group": "loop",
+      "group_name": "循环",
+      "group_name_en": "Loop",
+      "duration_ms": 2400,
+      "slot": "loop"
+    },
+    {
+      "id": "loop-beat",
+      "name": "心跳",
+      "name_en": "Heartbeat",
+      "group": "loop",
+      "group_name": "循环",
+      "group_name_en": "Loop",
+      "duration_ms": 1000,
+      "slot": "loop"
+    },
+    {
+      "id": "loop-shake",
+      "name": "抖动",
+      "name_en": "Shake",
+      "group": "loop",
+      "group_name": "循环",
+      "group_name_en": "Loop",
+      "duration_ms": 400,
+      "slot": "loop"
+    },
+    {
+      "id": "loop-blink",
+      "name": "一明一暗",
+      "name_en": "Blink",
+      "group": "loop",
+      "group_name": "循环",
+      "group_name_en": "Loop",
+      "duration_ms": 1600,
+      "slot": "loop"
+    },
+    {
+      "id": "in-swing",
+      "name": "摇摆进入",
+      "name_en": "Swing In",
+      "group": "in",
+      "group_name": "入场",
+      "group_name_en": "In",
+      "duration_ms": 800,
+      "slot": "in"
+    },
+    {
+      "id": "in-drop",
+      "name": "向下甩入",
+      "name_en": "Drop In",
+      "group": "in",
+      "group_name": "入场",
+      "group_name_en": "In",
+      "duration_ms": 600,
+      "slot": "in"
+    },
+    {
+      "id": "out-swing",
+      "name": "摇摆退出",
+      "name_en": "Swing Out",
+      "group": "out",
+      "group_name": "出场",
+      "group_name_en": "Out",
+      "duration_ms": 800,
+      "slot": "out"
+    },
+    {
+      "id": "out-pop",
+      "name": "弹出消失",
+      "name_en": "Pop Out",
+      "group": "out",
+      "group_name": "出场",
+      "group_name_en": "Out",
+      "duration_ms": 500,
+      "slot": "out"
+    },
+    {
+      "id": "loop-pulse",
+      "name": "脉冲",
+      "name_en": "Pulse",
+      "group": "loop",
+      "group_name": "循环",
+      "group_name_en": "Loop",
+      "duration_ms": 800,
+      "slot": "loop"
+    },
+    {
+      "id": "loop-rotate",
+      "name": "旋转",
+      "name_en": "Rotate",
+      "group": "loop",
+      "group_name": "循环",
+      "group_name_en": "Loop",
+      "duration_ms": 4000,
+      "slot": "loop"
+    },
+    {
+      "id": "loop-pendulum",
+      "name": "钟摆",
+      "name_en": "Pendulum",
+      "group": "loop",
+      "group_name": "循环",
+      "group_name_en": "Loop",
+      "duration_ms": 1600,
+      "slot": "loop"
+    },
+    {
+      "id": "sticker-pop",
+      "name": "弹出",
+      "name_en": "Pop",
+      "group": "sticker",
+      "group_name": "贴纸",
+      "group_name_en": "Sticker",
+      "duration_ms": 450,
+      "slot": "in"
+    },
+    {
+      "id": "sticker-draw",
+      "name": "一笔画出",
+      "name_en": "Draw On",
+      "group": "sticker",
+      "group_name": "贴纸",
+      "group_name_en": "Sticker",
+      "duration_ms": 600,
+      "slot": "in"
+    },
+    {
+      "id": "sticker-float",
+      "name": "漂",
+      "name_en": "Float",
+      "group": "sticker",
+      "group_name": "贴纸",
+      "group_name_en": "Sticker",
+      "duration_ms": 2000,
+      "slot": "loop"
+    },
+    {
+      "id": "sticker-bounce",
+      "name": "跳",
+      "name_en": "Hop",
+      "group": "sticker",
+      "group_name": "贴纸",
+      "group_name_en": "Sticker",
+      "duration_ms": 1000,
+      "slot": "loop"
+    },
+    {
+      "id": "sticker-wiggle",
+      "name": "晃",
+      "name_en": "Wiggle",
+      "group": "sticker",
+      "group_name": "贴纸",
+      "group_name_en": "Sticker",
+      "duration_ms": 1200,
+      "slot": "loop"
+    },
+    {
+      "id": "sticker-pulse",
+      "name": "一大一小",
+      "name_en": "Pulse",
+      "group": "sticker",
+      "group_name": "贴纸",
+      "group_name_en": "Sticker",
+      "duration_ms": 1100,
+      "slot": "loop"
+    },
+    {
+      "id": "sticker-spin",
+      "name": "转",
+      "name_en": "Spin",
+      "group": "sticker",
+      "group_name": "贴纸",
+      "group_name_en": "Sticker",
+      "duration_ms": 6000,
+      "slot": "loop"
+    }
+  ]
+}

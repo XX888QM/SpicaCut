@@ -1,0 +1,29 @@
+[package]
+name = "yunxin-audio"
+version = "0.1.0"
+edition = "2021"
+description = "帧穗 SpicaCut 声音：混音、配乐自动变小、响度、踩点、降噪、变声、保音调变速、停顿检测"
+license = "MIT"
+publish = false
+
+[workspace]
+
+[dependencies]
+yunxin-core = { path = "../core" }
+ebur128 = "0.1.11"
+nnnoiseless = { version = "0.5.2", default-features = false }
+rustfft = "6.4"
+
+[profile.dev]
+debug = 0
+opt-level = 1
+
+[profile.dev.package."*"]
+opt-level = 3
+
+[profile.test]
+debug = 0
+opt-level = 2
+
+[dev-dependencies]
+serde_json = "1"

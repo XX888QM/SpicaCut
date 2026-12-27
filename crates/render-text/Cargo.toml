@@ -1,0 +1,35 @@
+[package]
+name = "yunxin-render-text"
+version = "0.1.0"
+edition = "2021"
+description = "帧穗 SpicaCut文字：中文排版、花字、字幕、逐字高亮、文字动画，画成预乘 RGBA 位图"
+license = "GPL-3.0-only"
+publish = false
+
+[lib]
+name = "yunxin_render_text"
+
+[workspace]
+
+[dependencies]
+yunxin-core = { path = "../core" }
+cosmic-text = "0.19"
+swash = "0.2"
+unicode-script = "0.5.8"
+tiny-skia = "0.11"
+wuff = "0.2"
+jieba-rs = "0.12"
+serde = { version = "1", features = ["derive"] }
+
+[dev-dependencies]
+serde_json = "1"
+
+[profile.dev]
+debug = 0
+
+[profile.test]
+debug = 0
+opt-level = 2
+
+[profile.release]
+debug = 0

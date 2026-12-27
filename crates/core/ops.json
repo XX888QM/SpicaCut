@@ -1,0 +1,853 @@
+{
+  "about": "core 的编辑操作（Op）每一种的字段：type 见 ops_manifest.rs；required 是必填的；不在 fields 里的字段 core 报错（“delete 没有 rippl 这一项，是不是 ripple？”），整批不做。internal 是撤销重做自己用的，界面不许发。",
+  "internal": [
+    "patch"
+  ],
+  "ops": {
+    "add_clip": {
+      "fields": {
+        "clip": {
+          "of": "Clip",
+          "required": [
+            "source",
+            "src_out",
+            "start"
+          ],
+          "type": "object"
+        },
+        "track": {
+          "type": "id"
+        }
+      },
+      "required": [
+        "clip",
+        "track"
+      ]
+    },
+    "add_cue": {
+      "fields": {
+        "cue": {
+          "of": "CueInput",
+          "required": [
+            "end",
+            "start",
+            "text"
+          ],
+          "type": "object"
+        },
+        "id": {
+          "type": "id"
+        },
+        "track": {
+          "type": "id"
+        }
+      },
+      "required": [
+        "cue",
+        "track"
+      ]
+    },
+    "add_marker": {
+      "fields": {
+        "at": {
+          "type": "integer"
+        },
+        "id": {
+          "type": "id"
+        },
+        "label": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "at"
+      ]
+    },
+    "add_timeline": {
+      "fields": {
+        "id": {
+          "type": "id"
+        },
+        "name": {
+          "type": "string"
+        }
+      },
+      "required": []
+    },
+    "add_track": {
+      "fields": {
+        "at": {
+          "type": "integer"
+        },
+        "id": {
+          "type": "id"
+        },
+        "kind": {
+          "type": "enum",
+          "values": [
+            "video",
+            "text",
+            "sticker",
+            "effect",
+            "audio",
+            "caption"
+          ]
+        },
+        "name": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "kind"
+      ]
+    },
+    "add_transition": {
+      "fields": {
+        "clip": {
+          "type": "id"
+        },
+        "duration": {
+          "type": "integer"
+        },
+        "kind": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "clip",
+        "duration",
+        "kind"
+      ]
+    },
+    "break_compound": {
+      "fields": {
+        "clip": {
+          "type": "id"
+        }
+      },
+      "required": [
+        "clip"
+      ]
+    },
+    "crop": {
+      "fields": {
+        "clip": {
+          "type": "id"
+        },
+        "crop": {
+          "of": "Crop",
+          "required": [],
+          "type": "object"
+        }
+      },
+      "required": [
+        "clip",
+        "crop"
+      ]
+    },
+    "cut_range": {
+      "fields": {
+        "end": {
+          "type": "integer"
+        },
+        "start": {
+          "type": "integer"
+        }
+      },
+      "required": [
+        "end",
+        "start"
+      ]
+    },
+    "delete": {
+      "fields": {
+        "clips": {
+          "type": "ids"
+        },
+        "ripple": {
+          "type": "bool"
+        }
+      },
+      "required": [
+        "clips"
+      ]
+    },
+    "detach_audio": {
+      "fields": {
+        "clip": {
+          "type": "id"
+        },
+        "id": {
+          "type": "id"
+        }
+      },
+      "required": [
+        "clip"
+      ]
+    },
+    "duplicate": {
+      "fields": {
+        "clips": {
+          "type": "ids"
+        }
+      },
+      "required": [
+        "clips"
+      ]
+    },
+    "duplicate_timeline": {
+      "fields": {
+        "id": {
+          "type": "id"
+        },
+        "name": {
+          "type": "string"
+        },
+        "timeline": {
+          "type": "string"
+        }
+      },
+      "required": []
+    },
+    "edit_cue": {
+      "fields": {
+        "clip": {
+          "type": "id"
+        },
+        "second": {
+          "type": "string"
+        },
+        "text": {
+          "type": "string"
+        },
+        "words": {
+          "of": "WordTime[]",
+          "required": [
+            "end",
+            "start",
+            "text"
+          ],
+          "type": "array"
+        }
+      },
+      "required": [
+        "clip"
+      ]
+    },
+    "freeze": {
+      "fields": {
+        "at": {
+          "type": "integer"
+        },
+        "clip": {
+          "type": "id"
+        },
+        "duration": {
+          "type": "integer"
+        },
+        "id": {
+          "type": "id"
+        }
+      },
+      "required": [
+        "at",
+        "clip"
+      ]
+    },
+    "insert_clip": {
+      "fields": {
+        "at": {
+          "type": "integer"
+        },
+        "clip": {
+          "of": "Clip",
+          "required": [
+            "source",
+            "src_out",
+            "start"
+          ],
+          "type": "object"
+        },
+        "track": {
+          "type": "id"
+        }
+      },
+      "required": [
+        "at",
+        "clip",
+        "track"
+      ]
+    },
+    "link": {
+      "fields": {
+        "clips": {
+          "type": "ids"
+        }
+      },
+      "required": [
+        "clips"
+      ]
+    },
+    "make_compound": {
+      "fields": {
+        "clips": {
+          "type": "ids"
+        },
+        "id": {
+          "type": "id"
+        }
+      },
+      "required": [
+        "clips"
+      ]
+    },
+    "mirror": {
+      "fields": {
+        "clip": {
+          "type": "id"
+        },
+        "vertical": {
+          "type": "bool"
+        }
+      },
+      "required": [
+        "clip"
+      ]
+    },
+    "move": {
+      "fields": {
+        "clip": {
+          "type": "id"
+        },
+        "start": {
+          "type": "integer"
+        },
+        "track": {
+          "type": "id"
+        }
+      },
+      "required": [
+        "clip",
+        "start"
+      ]
+    },
+    "move_timeline": {
+      "fields": {
+        "timeline": {
+          "type": "string"
+        },
+        "to": {
+          "type": "integer"
+        }
+      },
+      "required": [
+        "timeline",
+        "to"
+      ]
+    },
+    "move_track": {
+      "fields": {
+        "to": {
+          "type": "integer"
+        },
+        "track": {
+          "type": "id"
+        }
+      },
+      "required": [
+        "to",
+        "track"
+      ]
+    },
+    "nest_timeline": {
+      "fields": {
+        "at": {
+          "type": "integer"
+        },
+        "id": {
+          "type": "id"
+        },
+        "timeline": {
+          "type": "string"
+        },
+        "track": {
+          "type": "id"
+        }
+      },
+      "required": [
+        "at",
+        "timeline"
+      ]
+    },
+    "open_compound": {
+      "fields": {
+        "clip": {
+          "type": "id"
+        },
+        "id": {
+          "type": "id"
+        }
+      },
+      "required": [
+        "clip"
+      ]
+    },
+    "overwrite_clip": {
+      "fields": {
+        "at": {
+          "type": "integer"
+        },
+        "clip": {
+          "of": "Clip",
+          "required": [
+            "source",
+            "src_out",
+            "start"
+          ],
+          "type": "object"
+        },
+        "track": {
+          "type": "id"
+        }
+      },
+      "required": [
+        "at",
+        "clip",
+        "track"
+      ]
+    },
+    "paste": {
+      "fields": {
+        "at": {
+          "type": "integer"
+        },
+        "clips": {
+          "of": "Clip[]",
+          "required": [
+            "source",
+            "src_out",
+            "start"
+          ],
+          "type": "array"
+        },
+        "track": {
+          "type": "id"
+        }
+      },
+      "required": [
+        "at",
+        "clips",
+        "track"
+      ]
+    },
+    "remove_keyframe": {
+      "fields": {
+        "at": {
+          "type": "integer"
+        },
+        "clip": {
+          "type": "id"
+        },
+        "prop": {
+          "type": "enum",
+          "values": [
+            "x",
+            "y",
+            "scale_x",
+            "scale_y",
+            "rotation",
+            "opacity",
+            "volume",
+            "brightness",
+            "contrast",
+            "saturation",
+            "exposure",
+            "highlights",
+            "shadows",
+            "temperature",
+            "tint",
+            "sharpen",
+            "vignette",
+            "grain",
+            "blur",
+            "glow",
+            "hue",
+            "grayscale",
+            "invert",
+            "crop_left",
+            "crop_top",
+            "crop_right",
+            "crop_bottom",
+            "mask_x",
+            "mask_y",
+            "mask_w",
+            "mask_h",
+            "mask_rotation",
+            "mask_feather"
+          ]
+        }
+      },
+      "required": [
+        "at",
+        "clip",
+        "prop"
+      ]
+    },
+    "remove_marker": {
+      "fields": {
+        "marker": {
+          "type": "id"
+        }
+      },
+      "required": [
+        "marker"
+      ]
+    },
+    "remove_timeline": {
+      "fields": {
+        "timeline": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "timeline"
+      ]
+    },
+    "remove_track": {
+      "fields": {
+        "track": {
+          "type": "id"
+        }
+      },
+      "required": [
+        "track"
+      ]
+    },
+    "remove_transition": {
+      "fields": {
+        "clip": {
+          "type": "id"
+        }
+      },
+      "required": [
+        "clip"
+      ]
+    },
+    "rename_marker": {
+      "fields": {
+        "label": {
+          "type": "string"
+        },
+        "marker": {
+          "type": "id"
+        }
+      },
+      "required": [
+        "label",
+        "marker"
+      ]
+    },
+    "rename_timeline": {
+      "fields": {
+        "name": {
+          "type": "string"
+        },
+        "timeline": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "name"
+      ]
+    },
+    "replace_source": {
+      "fields": {
+        "clip": {
+          "type": "id"
+        },
+        "source": {
+          "of": "Source",
+          "required": [
+            "path",
+            "type"
+          ],
+          "type": "object"
+        }
+      },
+      "required": [
+        "clip",
+        "source"
+      ]
+    },
+    "reverse": {
+      "fields": {
+        "clip": {
+          "type": "id"
+        }
+      },
+      "required": [
+        "clip"
+      ]
+    },
+    "rotate": {
+      "fields": {
+        "clip": {
+          "type": "id"
+        },
+        "degrees": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "clip",
+        "degrees"
+      ]
+    },
+    "set": {
+      "fields": {
+        "clip": {
+          "type": "id"
+        },
+        "path": {
+          "type": "string"
+        },
+        "value": {
+          "type": "any"
+        }
+      },
+      "required": [
+        "clip",
+        "path",
+        "value"
+      ]
+    },
+    "set_cues": {
+      "fields": {
+        "cues": {
+          "of": "CueInput[]",
+          "required": [
+            "end",
+            "start",
+            "text"
+          ],
+          "type": "array"
+        },
+        "track": {
+          "type": "id"
+        }
+      },
+      "required": [
+        "cues",
+        "track"
+      ]
+    },
+    "set_keyframe": {
+      "fields": {
+        "at": {
+          "type": "integer"
+        },
+        "clip": {
+          "type": "id"
+        },
+        "ease": {
+          "type": "enum",
+          "values": [
+            "linear",
+            "ease_in",
+            "ease_out",
+            "ease_in_out",
+            "hold"
+          ]
+        },
+        "prop": {
+          "type": "enum",
+          "values": [
+            "x",
+            "y",
+            "scale_x",
+            "scale_y",
+            "rotation",
+            "opacity",
+            "volume",
+            "brightness",
+            "contrast",
+            "saturation",
+            "exposure",
+            "highlights",
+            "shadows",
+            "temperature",
+            "tint",
+            "sharpen",
+            "vignette",
+            "grain",
+            "blur",
+            "glow",
+            "hue",
+            "grayscale",
+            "invert",
+            "crop_left",
+            "crop_top",
+            "crop_right",
+            "crop_bottom",
+            "mask_x",
+            "mask_y",
+            "mask_w",
+            "mask_h",
+            "mask_rotation",
+            "mask_feather"
+          ]
+        },
+        "value": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "at",
+        "clip",
+        "prop",
+        "value"
+      ]
+    },
+    "set_marker": {
+      "fields": {
+        "at": {
+          "type": "integer"
+        },
+        "color": {
+          "type": "color"
+        },
+        "marker": {
+          "type": "id"
+        }
+      },
+      "required": [
+        "marker"
+      ]
+    },
+    "set_project": {
+      "fields": {
+        "path": {
+          "type": "string"
+        },
+        "value": {
+          "type": "any"
+        }
+      },
+      "required": [
+        "path",
+        "value"
+      ]
+    },
+    "set_speed": {
+      "fields": {
+        "clip": {
+          "type": "id"
+        },
+        "ripple": {
+          "type": "bool"
+        },
+        "speed": {
+          "of": "Speed",
+          "required": [],
+          "type": "object"
+        }
+      },
+      "required": [
+        "clip",
+        "speed"
+      ]
+    },
+    "set_track": {
+      "fields": {
+        "path": {
+          "type": "string"
+        },
+        "track": {
+          "type": "id"
+        },
+        "value": {
+          "type": "any"
+        }
+      },
+      "required": [
+        "path",
+        "track",
+        "value"
+      ]
+    },
+    "slip": {
+      "fields": {
+        "by": {
+          "type": "integer"
+        },
+        "clip": {
+          "type": "id"
+        }
+      },
+      "required": [
+        "by",
+        "clip"
+      ]
+    },
+    "split": {
+      "fields": {
+        "at": {
+          "type": "integer"
+        },
+        "clip": {
+          "type": "id"
+        }
+      },
+      "required": [
+        "at",
+        "clip"
+      ]
+    },
+    "switch_timeline": {
+      "fields": {
+        "timeline": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "timeline"
+      ]
+    },
+    "trim": {
+      "fields": {
+        "clip": {
+          "type": "id"
+        },
+        "edge": {
+          "type": "enum",
+          "values": [
+            "start",
+            "end"
+          ]
+        },
+        "ripple": {
+          "type": "bool"
+        },
+        "to": {
+          "type": "integer"
+        }
+      },
+      "required": [
+        "clip",
+        "edge",
+        "to"
+      ]
+    },
+    "unlink": {
+      "fields": {
+        "clips": {
+          "type": "ids"
+        }
+      },
+      "required": [
+        "clips"
+      ]
+    }
+  },
+  "version": 1
+}

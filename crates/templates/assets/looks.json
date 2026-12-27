@@ -1,0 +1,702 @@
+[
+  {
+    "id": "outline",
+    "name": "白字黑边",
+    "about": "什么画面上都看得清",
+    "style": {
+      "font": "smiley",
+      "size": "1em",
+      "weight": 800,
+      "color": "#ffffff",
+      "stroke": [
+        "0.13em",
+        "#141414"
+      ],
+      "stroke_under": true,
+      "spacing": "0.02em",
+      "line_height": 1.15
+    }
+  },
+  {
+    "id": "pop",
+    "name": "黄字黑边",
+    "about": "热闹，抓眼睛",
+    "style": {
+      "font": "smiley",
+      "size": "1em",
+      "weight": 800,
+      "color": "#ffd60a",
+      "stroke": [
+        "0.14em",
+        "#1a1204"
+      ],
+      "stroke_under": true,
+      "shadows": [
+        {
+          "x": "0.06em",
+          "y": "0.08em",
+          "color": "#1a1204"
+        }
+      ],
+      "spacing": "0.02em",
+      "line_height": 1.15
+    }
+  },
+  {
+    "id": "tag-red",
+    "name": "红底白字",
+    "about": "促销、特价",
+    "style": {
+      "font": "hei",
+      "size": "1em",
+      "weight": 800,
+      "color": "#ffffff",
+      "stroke_under": true,
+      "spacing": "0.02em",
+      "line_height": 1.15
+    },
+    "plate": {
+      "fill": [
+        {
+          "paint": {
+            "type": "solid",
+            "color": "#e5252a"
+          }
+        }
+      ],
+      "padding": [
+        "0.12em",
+        "0.42em",
+        "0.12em",
+        "0.42em"
+      ],
+      "radius": "0.16em"
+    }
+  },
+  {
+    "id": "tag-yellow",
+    "name": "黄底黑字",
+    "about": "提示、重点",
+    "style": {
+      "font": "hei",
+      "size": "1em",
+      "weight": 800,
+      "color": "#1c1500",
+      "stroke_under": true,
+      "spacing": "0.02em",
+      "line_height": 1.15
+    },
+    "plate": {
+      "fill": [
+        {
+          "paint": {
+            "type": "solid",
+            "color": "#ffd60a"
+          }
+        }
+      ],
+      "padding": [
+        "0.12em",
+        "0.42em",
+        "0.12em",
+        "0.42em"
+      ],
+      "radius": "0.1em"
+    }
+  },
+  {
+    "id": "tag-leaf",
+    "name": "叶绿招牌",
+    "about": "清爽，像店招",
+    "style": {
+      "font": "hei",
+      "size": "1em",
+      "weight": 800,
+      "color": "#172000",
+      "stroke_under": true,
+      "spacing": "0.02em",
+      "line_height": 1.15
+    },
+    "plate": {
+      "fill": [
+        {
+          "paint": {
+            "type": "linear",
+            "angle": 180.0,
+            "stops": [
+              {
+                "color": "#c8ee53"
+              },
+              {
+                "color": "#9cca1f"
+              }
+            ]
+          }
+        }
+      ],
+      "padding": [
+        "0.14em",
+        "0.5em",
+        "0.14em",
+        "0.5em"
+      ],
+      "radius": "0.6em"
+    }
+  },
+  {
+    "id": "marker",
+    "name": "荧光笔",
+    "about": "划重点",
+    "style": {
+      "font": "hei",
+      "size": "1em",
+      "weight": 800,
+      "color": "#14170b",
+      "stroke_under": true,
+      "spacing": "0.02em",
+      "line_height": 1.15
+    },
+    "plate": {
+      "fill": [
+        {
+          "paint": {
+            "type": "linear",
+            "angle": 176.0,
+            "stops": [
+              {
+                "color": "#00000000",
+                "at": "12%"
+              },
+              {
+                "color": "#d7f36a",
+                "at": "13%"
+              },
+              {
+                "color": "#c4ea42",
+                "at": "88%"
+              },
+              {
+                "color": "#00000000",
+                "at": "89%"
+              }
+            ]
+          }
+        }
+      ],
+      "padding": [
+        "0.06em",
+        "0.4em",
+        "0.06em",
+        "0.4em"
+      ],
+      "radius": "0.3em"
+    }
+  },
+  {
+    "id": "gold",
+    "name": "鎏金",
+    "about": "贵气，适合片名",
+    "style": {
+      "font": "song",
+      "size": "1em",
+      "weight": 900,
+      "color": "#00000000",
+      "gradient": {
+        "type": "linear",
+        "angle": 180.0,
+        "stops": [
+          {
+            "color": "#fff6d0",
+            "at": "8%"
+          },
+          {
+            "color": "#f3cf6b",
+            "at": "38%"
+          },
+          {
+            "color": "#b9832a",
+            "at": "56%"
+          },
+          {
+            "color": "#ffe9a6",
+            "at": "78%"
+          },
+          {
+            "color": "#c98f33",
+            "at": "100%"
+          }
+        ]
+      },
+      "stroke_under": true,
+      "spacing": "0.02em",
+      "line_height": 1.15
+    },
+    "filters": [
+      {
+        "type": "drop_shadow",
+        "shadow": {
+          "x": 0.0,
+          "y": "0.03em",
+          "color": "#5a3508"
+        }
+      },
+      {
+        "type": "drop_shadow",
+        "shadow": {
+          "x": 0.0,
+          "y": "0.06em",
+          "blur": "0.1em",
+          "color": "#00000000"
+        }
+      }
+    ]
+  },
+  {
+    "id": "chrome",
+    "name": "银亮",
+    "about": "冷、有质感",
+    "style": {
+      "font": "smiley",
+      "size": "1em",
+      "weight": 800,
+      "color": "#00000000",
+      "gradient": {
+        "type": "linear",
+        "angle": 180.0,
+        "stops": [
+          {
+            "color": "#ffffff",
+            "at": "10%"
+          },
+          {
+            "color": "#cfd6df",
+            "at": "42%"
+          },
+          {
+            "color": "#7d8896",
+            "at": "54%"
+          },
+          {
+            "color": "#eef2f6",
+            "at": "74%"
+          },
+          {
+            "color": "#a5aebb",
+            "at": "100%"
+          }
+        ]
+      },
+      "stroke_under": true,
+      "spacing": "0.02em",
+      "line_height": 1.15
+    },
+    "filters": [
+      {
+        "type": "drop_shadow",
+        "shadow": {
+          "x": 0.0,
+          "y": "0.025em",
+          "color": "#2b323c"
+        }
+      },
+      {
+        "type": "drop_shadow",
+        "shadow": {
+          "x": 0.0,
+          "y": "0.06em",
+          "blur": "0.1em",
+          "color": "#00000000"
+        }
+      }
+    ]
+  },
+  {
+    "id": "sunset",
+    "name": "晚霞",
+    "about": "橙到粉的渐变",
+    "style": {
+      "font": "smiley",
+      "size": "1em",
+      "weight": 800,
+      "color": "#00000000",
+      "gradient": {
+        "type": "linear",
+        "angle": 120.0,
+        "stops": [
+          {
+            "color": "#ffd166"
+          },
+          {
+            "color": "#ff7b54",
+            "at": "45%"
+          },
+          {
+            "color": "#f5418f"
+          }
+        ]
+      },
+      "stroke_under": true,
+      "spacing": "0.02em",
+      "line_height": 1.15
+    },
+    "filters": [
+      {
+        "type": "drop_shadow",
+        "shadow": {
+          "x": 0.0,
+          "y": "0.04em",
+          "blur": "0.07em",
+          "color": "#00000000"
+        }
+      }
+    ]
+  },
+  {
+    "id": "lagoon",
+    "name": "海水",
+    "about": "蓝到绿的渐变",
+    "style": {
+      "font": "smiley",
+      "size": "1em",
+      "weight": 800,
+      "color": "#00000000",
+      "gradient": {
+        "type": "linear",
+        "angle": 120.0,
+        "stops": [
+          {
+            "color": "#9bf6e1"
+          },
+          {
+            "color": "#2fc3f0",
+            "at": "50%"
+          },
+          {
+            "color": "#4a6cf7"
+          }
+        ]
+      },
+      "stroke_under": true,
+      "spacing": "0.02em",
+      "line_height": 1.15
+    },
+    "filters": [
+      {
+        "type": "drop_shadow",
+        "shadow": {
+          "x": 0.0,
+          "y": "0.04em",
+          "blur": "0.07em",
+          "color": "#00000000"
+        }
+      }
+    ]
+  },
+  {
+    "id": "neon-pink",
+    "name": "霓虹粉",
+    "about": "夜店、夜景",
+    "style": {
+      "font": "smiley",
+      "size": "1em",
+      "weight": 800,
+      "color": "#fff0f8",
+      "stroke_under": true,
+      "shadows": [
+        {
+          "x": 0.0,
+          "y": 0.0,
+          "blur": "0.06em",
+          "color": "#ff5cb3"
+        },
+        {
+          "x": 0.0,
+          "y": 0.0,
+          "blur": "0.16em",
+          "color": "#ff2d95"
+        },
+        {
+          "x": 0.0,
+          "y": 0.0,
+          "blur": "0.38em",
+          "color": "#ff2d95"
+        },
+        {
+          "x": 0.0,
+          "y": 0.0,
+          "blur": "0.7em",
+          "color": "#c4007a"
+        }
+      ],
+      "spacing": "0.02em",
+      "line_height": 1.15
+    }
+  },
+  {
+    "id": "neon-green",
+    "name": "霓虹绿",
+    "about": "亮、有科技感",
+    "style": {
+      "font": "smiley",
+      "size": "1em",
+      "weight": 800,
+      "color": "#f6ffe4",
+      "stroke_under": true,
+      "shadows": [
+        {
+          "x": 0.0,
+          "y": 0.0,
+          "blur": "0.06em",
+          "color": "#c5f04a"
+        },
+        {
+          "x": 0.0,
+          "y": 0.0,
+          "blur": "0.16em",
+          "color": "#8ad100"
+        },
+        {
+          "x": 0.0,
+          "y": 0.0,
+          "blur": "0.38em",
+          "color": "#6db800"
+        },
+        {
+          "x": 0.0,
+          "y": 0.0,
+          "blur": "0.7em",
+          "color": "#3f7a00"
+        }
+      ],
+      "spacing": "0.02em",
+      "line_height": 1.15
+    }
+  },
+  {
+    "id": "block-red",
+    "name": "立体红",
+    "about": "大标题，喜庆",
+    "style": {
+      "font": "smiley",
+      "size": "1em",
+      "weight": 800,
+      "color": "#fff3d6",
+      "stroke_under": true,
+      "shadows": [
+        {
+          "x": "0.014em",
+          "y": "0.014em",
+          "color": "#c3131a"
+        },
+        {
+          "x": "0.028em",
+          "y": "0.028em",
+          "color": "#c3131a"
+        },
+        {
+          "x": "0.042em",
+          "y": "0.042em",
+          "color": "#c3131a"
+        },
+        {
+          "x": "0.056em",
+          "y": "0.056em",
+          "color": "#c3131a"
+        },
+        {
+          "x": "0.07em",
+          "y": "0.07em",
+          "color": "#c3131a"
+        },
+        {
+          "x": "0.084em",
+          "y": "0.084em",
+          "color": "#c3131a"
+        },
+        {
+          "x": "0.098em",
+          "y": "0.098em",
+          "color": "#c3131a"
+        },
+        {
+          "x": "0.112em",
+          "y": "0.112em",
+          "color": "#c3131a"
+        }
+      ],
+      "spacing": "0.02em",
+      "line_height": 1.15
+    }
+  },
+  {
+    "id": "block-blue",
+    "name": "立体蓝",
+    "about": "大标题，稳重",
+    "style": {
+      "font": "smiley",
+      "size": "1em",
+      "weight": 800,
+      "color": "#ffffff",
+      "stroke_under": true,
+      "shadows": [
+        {
+          "x": "0.014em",
+          "y": "0.014em",
+          "color": "#1a48c9"
+        },
+        {
+          "x": "0.028em",
+          "y": "0.028em",
+          "color": "#1a48c9"
+        },
+        {
+          "x": "0.042em",
+          "y": "0.042em",
+          "color": "#1a48c9"
+        },
+        {
+          "x": "0.056em",
+          "y": "0.056em",
+          "color": "#1a48c9"
+        },
+        {
+          "x": "0.07em",
+          "y": "0.07em",
+          "color": "#1a48c9"
+        },
+        {
+          "x": "0.084em",
+          "y": "0.084em",
+          "color": "#1a48c9"
+        },
+        {
+          "x": "0.098em",
+          "y": "0.098em",
+          "color": "#1a48c9"
+        },
+        {
+          "x": "0.112em",
+          "y": "0.112em",
+          "color": "#1a48c9"
+        }
+      ],
+      "spacing": "0.02em",
+      "line_height": 1.15
+    }
+  },
+  {
+    "id": "shift",
+    "name": "错位",
+    "about": "红蓝错开，年轻",
+    "style": {
+      "font": "smiley",
+      "size": "1em",
+      "weight": 800,
+      "color": "#ffffff",
+      "stroke_under": true,
+      "shadows": [
+        {
+          "x": "-0.045em",
+          "y": "-0.02em",
+          "color": "#00d9e8"
+        },
+        {
+          "x": "0.045em",
+          "y": "0.03em",
+          "color": "#ff2e63"
+        }
+      ],
+      "spacing": "0.02em",
+      "line_height": 1.15
+    }
+  },
+  {
+    "id": "hollow",
+    "name": "空心字",
+    "about": "只有一圈边",
+    "style": {
+      "font": "hei",
+      "size": "1em",
+      "weight": 900,
+      "color": "#00000000",
+      "stroke": [
+        "0.035em",
+        "#ffffff"
+      ],
+      "stroke_under": true,
+      "spacing": "0.06em",
+      "line_height": 1.15
+    },
+    "filters": [
+      {
+        "type": "drop_shadow",
+        "shadow": {
+          "x": 0.0,
+          "y": "0.02em",
+          "blur": "0.05em",
+          "color": "#00000000"
+        }
+      }
+    ]
+  },
+  {
+    "id": "cute",
+    "name": "奶糖",
+    "about": "圆滚滚，适合吃的、孩子",
+    "style": {
+      "font": "smiley",
+      "size": "1em",
+      "weight": 400,
+      "color": "#ff7aa2",
+      "stroke": [
+        "0.16em",
+        "#ffffff"
+      ],
+      "stroke_under": true,
+      "spacing": "0.02em",
+      "line_height": 1.15
+    },
+    "filters": [
+      {
+        "type": "drop_shadow",
+        "shadow": {
+          "x": 0.0,
+          "y": "0.05em",
+          "blur": "0.03em",
+          "color": "#ff7aa2"
+        }
+      }
+    ]
+  },
+  {
+    "id": "paper",
+    "name": "报纸",
+    "about": "宋体，像老报纸的标题",
+    "style": {
+      "font": "song",
+      "size": "1em",
+      "weight": 900,
+      "color": "#241b12",
+      "stroke_under": true,
+      "spacing": "0.08em",
+      "line_height": 1.15
+    },
+    "plate": {
+      "fill": [
+        {
+          "paint": {
+            "type": "solid",
+            "color": "#f1e6cf"
+          }
+        }
+      ],
+      "padding": [
+        "0.12em",
+        "0.4em",
+        "0.12em",
+        "0.4em"
+      ],
+      "radius": 0.0
+    }
+  }
+]

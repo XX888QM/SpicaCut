@@ -1,0 +1,39 @@
+[package]
+name = "yunxin-ui-contract"
+version = "0.1.0"
+edition = "2021"
+description = "属性面板和真 core 的合同：从 core 和画面引擎的素材表生成字段表、素材表，拿属性面板发的每个改动去真 core 上过一遍"
+license = "GPL-3.0-only"
+publish = false
+
+[workspace]
+
+[dependencies]
+yunxin-core = { path = "../../../../../../crates/core" }
+yunxin-render-text = { path = "../../../../../../crates/render-text" }
+serde = "1"
+serde_json = "1"
+
+[profile.dev]
+debug = 0
+
+[profile.test]
+debug = 0
+
+[dev-dependencies]
+yunxin-render = { path = "../../../../../../crates/render" }
+# 模板片段、库贴纸照软件里一样画（TemplateSources）；模板填素材改字的重放
+yunxin-templates = { path = "../../../../../../crates/templates", features = ["gpu"] }
+# 读外壳的 #[tauri::command] 签名（外壳的 Cargo.lock 里本来就有 syn 2，不新下载）
+syn = { version = "2", features = ["full", "visit"] }
+proc-macro2 = "1"
+
+# 模板里的静态图形用 resvg 烤，不开优化太慢（同 engine、templates 的 Cargo.toml）
+[profile.dev.package.resvg]
+opt-level = 2
+[profile.dev.package.usvg]
+opt-level = 2
+[profile.dev.package.tiny-skia]
+opt-level = 2
+[profile.dev.package.tiny-skia-path]
+opt-level = 2

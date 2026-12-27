@@ -1,0 +1,63 @@
+.ed-color-page { display: flex; flex-direction: column; gap: 6px; }
+.ed-color-head { display: flex; flex-direction: column; gap: 6px; padding-bottom: 6px; border-bottom: 1px solid var(--ed-line); margin-bottom: 4px; }
+.ed-color-head .ed-hint { margin: 0; line-height: 1.5; }
+.ed-color-tools { display: flex; gap: 6px; justify-content: flex-end; }
+.ed-color-foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.ed-color-foot .ed-hint { margin: 0; line-height: 1.45; }
+.ed-color-foot .ed-chip { flex: none; }
+
+.ed-hsl-dots { display: flex; justify-content: space-between; padding: 4px 2px 10px; }
+.ed-hsl-dot { position: relative; width: 28px; height: 28px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; padding: 0 !important; box-shadow: 0 0 0 1px transparent; transition: box-shadow .12s; }
+.ed-hsl-dot i { width: 18px; height: 18px; border-radius: 50%; background: var(--dot); box-shadow: inset 0 0 0 1px var(--ed-insp-edge); }
+.ed-hsl-dot:hover { box-shadow: 0 0 0 1px var(--ed-line); }
+.ed-hsl-dot[aria-checked='true'] { box-shadow: 0 0 0 1.5px var(--ed-text); }
+.ed-hsl-dot[data-changed]::after { content: ''; position: absolute; bottom: -5px; left: 50%; width: 4px; height: 4px; margin-left: -2px; border-radius: 50%; background: var(--ed-accent); }
+
+.ed-seg-dot { display: inline-block; width: 6px; height: 6px; border-radius: 50%; margin-right: 5px; vertical-align: 1px; }
+.ed-seg-mark { display: inline-block; width: 4px; height: 4px; border-radius: 50%; margin-left: 4px; vertical-align: 3px; background: var(--ed-accent); }
+.ed-tone-wrap { margin: 4px 0 2px; }
+.ed-tone { position: relative; width: 100%; border-radius: 6px; background: var(--ed-curve-bg); box-shadow: inset 0 0 0 1px var(--ed-line); cursor: crosshair; touch-action: none; user-select: none; overflow: visible; }
+.ed-tone svg { display: block; overflow: visible; }
+.ed-tone-grid line { stroke: var(--ed-curve-grid); stroke-width: 1; }
+.ed-tone-diag { stroke: var(--ed-curve-diag); stroke-dasharray: 3 4; }
+.ed-tone-mark { stroke: var(--ed-curve-mark); }
+.ed-tone-line { fill: none; stroke-width: 1.75; stroke-linejoin: round; filter: drop-shadow(0 0 2px var(--ed-curve-glow)); }
+.ed-tone-pt { fill: var(--ed-curve-bg); stroke: var(--c); stroke-width: 1.5; cursor: grab; transition: r .08s; }
+.ed-tone-pt[data-hot] { fill: var(--c); }
+.ed-tone-pt:focus { outline: none; fill: var(--c); stroke: var(--ed-accent); stroke-width: 2.5; }
+.ed-tone-ramp { position: relative; height: 6px; margin-top: 5px; border-radius: 3px; background: linear-gradient(90deg, var(--ed-color-black) 0, var(--ed-color-black) 7.3%, var(--ed-color-white) 95.4%, var(--ed-color-white) 100%); box-shadow: inset 0 0 0 1px var(--ed-curve-ramp-edge); }
+.ed-tone-ramp i { position: absolute; top: 8px; transform: translateX(-50%); font-style: normal; font-size: 10px; color: var(--ed-faint); line-height: 1; }
+.ed-tone-wrap + .ed-color-foot { margin-top: 14px; }
+
+.ed-wheels { display: flex; flex-wrap: wrap; justify-content: center; padding: 4px 0 2px; }
+.ed-wheel { display: flex; flex-direction: column; align-items: stretch; gap: 4px; }
+.ed-wheel-head { display: flex; align-items: center; justify-content: space-between; height: 22px; font-size: 12px; color: var(--ed-muted); }
+.ed-wheel-blank { width: 22px; }
+.ed-wheel-disc { position: relative; border-radius: 50%; cursor: crosshair; touch-action: none; user-select: none; box-shadow: var(--ed-wheel-shadow); }
+.ed-wheel-disc:focus-visible { outline: 2px solid var(--ed-accent); outline-offset: 2px; border-radius: 50%; }
+.ed-wheel-svg { position: absolute; inset: 0; pointer-events: none; }
+.ed-wheel-guide { fill: none; stroke: var(--ed-wheel-guide); }
+.ed-wheel-cross { stroke: var(--ed-wheel-cross); }
+.ed-wheel-arm { stroke: var(--ed-wheel-arm); stroke-width: 1; }
+.ed-wheel-puck { position: absolute; width: 12px; height: 12px; margin: -6px 0 0 -6px; border-radius: 50%; border: 1.5px solid var(--ed-wheel-puck); box-shadow: var(--ed-wheel-puck-shadow); pointer-events: none; }
+.ed-wheel-puck[data-plain] { background: var(--ed-wheel-puck-plain); }
+.ed-wheel-rgb { display: flex; justify-content: space-between; font-size: 10.5px; font-variant-numeric: tabular-nums; line-height: 1; padding: 0 2px; }
+.ed-wheel-rgb [data-c='r'] { color: var(--ed-rgb-r); }
+.ed-wheel-rgb [data-c='g'] { color: var(--ed-rgb-g); }
+.ed-wheel-rgb [data-c='b'] { color: var(--ed-rgb-b); }
+.ed-row-compact { grid-template-columns: 1fr auto; gap: 6px; min-height: 24px; }
+.ed-row-compact .ed-ctl-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.ed-row-compact .ed-step { display: none; }
+.ed-row-compact .ed-num input { width: 34px; padding-right: 5px; }
+
+.ed-try-row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.ed-try { display: inline-flex; align-items: center; gap: 4px; height: 24px; padding: 0 9px !important; border-radius: 12px; font-size: 12px !important; color: var(--ed-muted) !important; background: var(--ed-overlay) !important; }
+.ed-try:hover:not(:disabled) { color: var(--ed-accent) !important; }
+.ed-try-player { display: flex; flex-direction: column; gap: 4px; margin-top: 6px; padding: 6px 8px; border-radius: 6px; background: var(--ed-app); box-shadow: inset 0 0 0 1px var(--ed-line); }
+.ed-try-player span { font-size: 11px; color: var(--ed-faint); }
+.ed-try-player audio { width: 100%; height: 28px; }
+.ed-check-row { display: inline-flex; align-items: center; gap: 8px; font-size: 12px; color: var(--ed-muted); cursor: pointer; }
+
+.ed-slider[data-mid]::-webkit-slider-runnable-track { background: linear-gradient(to right, var(--ed-slider-rail) min(var(--p), var(--z)), var(--ed-text) min(var(--p), var(--z)), var(--ed-text) max(var(--p), var(--z)), var(--ed-slider-rail) max(var(--p), var(--z))); }
+.ed-slider[data-track]::-webkit-slider-runnable-track { background: var(--track); height: 4px; box-shadow: inset 0 0 0 1px var(--ed-insp-track-edge); }
+.ed-slider[data-track]::-webkit-slider-thumb { margin-top: -3.5px; box-shadow: 0 0 0 1.5px var(--ed-insp-thumb-ring); }

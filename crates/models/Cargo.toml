@@ -1,0 +1,30 @@
+[package]
+name = "yunxin-models"
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+description = "帧穗 SpicaCut：模型/字体/素材包的目录、下载、存放"
+
+[workspace]
+
+[profile.dev]
+debug = 0
+
+[dependencies]
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "fs", "time", "sync", "io-util"] }
+tokio-util = "0.7"
+reqwest = { version = "0.12", default-features = false, features = ["rustls-tls", "stream"] }
+futures-util = "0.3"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sha2 = "0.10"
+hex = "0.4"
+tar = "0.4"
+bzip2 = "0.5"
+zip = { version = "2", default-features = false, features = ["deflate"] }
+thiserror = "2"
+fs4 = "0.13"
+
+[dev-dependencies]
+tokio = { version = "1", features = ["net", "rt-multi-thread", "macros", "io-util", "time"] }
+tempfile = "3"

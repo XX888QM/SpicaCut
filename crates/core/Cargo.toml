@@ -1,0 +1,22 @@
+[package]
+name = "yunxin-core"
+version = "0.1.0"
+edition = "2021"
+description = "帧穗 SpicaCut核心：草稿数据、时间线编辑操作、撤销重做、查询"
+license = "GPL-3.0-only"
+publish = false
+
+[lib]
+name = "yunxin_core"
+
+[workspace]
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1", features = ["float_roundtrip", "unbounded_depth"] }
+
+[profile.dev]
+debug = 0
+
+[profile.test]
+debug = 0

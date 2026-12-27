@@ -1,0 +1,19 @@
+.ed-props .ed-font-trigger { flex: 1; min-width: 0; display: flex; align-items: center; gap: 6px; height: 28px; padding: 0 8px; border-radius: 5px; background: var(--ed-app); box-shadow: inset 0 0 0 1px var(--ed-line); color: var(--ed-text); font-size: 13px; text-align: left; }
+.ed-props .ed-font-trigger[aria-expanded='true'] { box-shadow: inset 0 0 0 1px var(--ed-accent); }
+.ed-props .ed-font-trigger > svg:last-child { flex: none; color: var(--ed-faint); }
+.ed-font-trigger[data-gone] .ed-font-name { color: var(--ed-muted); }
+.ed-font-name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ed-font-warn { flex: none; color: var(--warn); }
+.ed-menu.ed-font-pop { width: 288px; padding: 0; overflow: hidden; }
+.ed-font-search { flex: none; height: 34px; padding: 0 12px; border: 0; border-bottom: 1px solid var(--ed-line); background: transparent; color: var(--ed-text); font: inherit; font-size: 12px; outline: none; }
+.ed-font-search::placeholder { color: var(--ed-faint); }
+.ed-font-list { position: relative; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; }
+.ed-font-list > div { position: relative; }
+.ed-font-head { position: absolute; left: 0; right: 0; display: flex; align-items: flex-end; padding: 0 12px 5px; font-size: 11px; color: var(--ed-faint); pointer-events: none; }
+.ed-font-opt { position: absolute; left: 4px; right: 4px; display: flex; align-items: center; gap: 8px; padding: 0 8px; border-radius: 5px; font-size: 15px; cursor: default; }
+.ed-font-opt[data-active] { background: var(--ed-hover-soft); }
+.ed-font-opt[aria-selected='true'] { color: var(--ed-accent); }
+.ed-font-tick { flex: none; visibility: hidden; }
+.ed-font-opt[aria-selected='true'] .ed-font-tick { visibility: visible; }
+.ed-font-none { padding: 6px 12px; }
+.ed-menu .ed-font-search:focus-visible { outline: none; border-bottom-color: var(--ed-accent); }

@@ -1,0 +1,22 @@
+const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+const until = async (f, ms = 30000) => { const t = Date.now(); for (;;) { const v = await f(); if (v) return v; if (Date.now() - t > ms) throw new Error('等不到：' + f); await wait(150); } };
+const $ = (s) => document.querySelector(s), $$ = (s) => [...document.querySelectorAll(s)];
+const byText = (sel, t) => $$(sel).find((b) => b.textContent.includes(t));
+const ok = (v, why) => { if (!v) throw new Error(why); };
+const run = (name, input) => inv('feature_run', { id: ID, name, input });
+const tracks = async () => (await inv('project_snapshot', { id: ID })).project.tracks;
+const main = async () => (await tracks()).find((t) => t.main);
+const length = (clips) => clips.reduce((s, c) => s + (c.len ?? c.src_out - c.src_in), 0) / 1e6;
+const summary = () => $('[data-testid=talk-summary]')?.textContent ?? '';
+const lineEl = (n) => $(`[data-testid=talk-lines] li[data-line="${n}"]`);
+const lines = () => $$('[data-testid=talk-lines] li[data-line]');
+const reds = () => $$('[data-testid=talk-lines] button[aria-label^="留下："]');
+const said = () => $('[data-testid=make-said]')?.innerText ?? '';
+const idle = () => !$('[data-testid=talk-running]');
+const setValue = (el, v) => { Object.getOwnPropertyDescriptor(Object.getPrototypeOf(el), 'value').set.call(el, v); el.dispatchEvent(new Event('input', { bubbles: true })); };
+const openTalk = async () => {
+  (await until(() => byText('.ed-tb-ai:enabled', '剪口播'))).click();
+  await until(() => $('[data-testid=talk-panel]'));
+  await until(() => idle() && /要剪 \d+ 处|没有标要剪的/.test(summary()));
+};
+const tab = async (id) => { (await until(() => $(`[data-tab=${id}]`))).click(); };

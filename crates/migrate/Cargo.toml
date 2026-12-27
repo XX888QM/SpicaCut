@@ -1,0 +1,62 @@
+[package]
+name = "yunxin-migrate"
+version = "0.1.0"
+edition = "2021"
+description = "帧穗 SpicaCut迁移：把现版草稿（film.html）导入成新版 .yxproj"
+license = "GPL-3.0-only"
+publish = false
+
+[lib]
+name = "yunxin_migrate"
+
+[[bin]]
+name = "yunxin-migrate"
+path = "src/main.rs"
+required-features = ["core"]
+
+[workspace]
+
+[features]
+# 转成 core 的草稿类型。core 还没出 lib.rs 时可以 --no-default-features 只编解析部分。
+default = ["core"]
+core = ["dep:yunxin-core", "dep:yunxin-templates", "dep:sha1_smol"]
+
+[dependencies]
+scraper = "0.22"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+yunxin-core = { path = "../core", optional = true }
+# 一键成片的镜头页（口播包装、产品、车辆、促销）换成新版的 make:<套> 模板片段：按找回的输入重排一遍对照（不带 gpu）
+yunxin-templates = { path = "../templates", optional = true }
+# 镜头页文件名里的 6 位指纹（sha1）：对得上才是一键做出来的原样
+sha1_smol = { version = "1", optional = true }
+
+[dev-dependencies]
+# tests/manifest.rs：迁移写的模板片段，模板模块认不认得；tests/make.rs：迁移出来的模板片段在合成器里真画一帧
+yunxin-templates = { path = "../templates", features = ["gpu"] }
+yunxin-render = { path = "../render" }
+yunxin-render-text = { path = "../render-text" }
+
+[profile.dev]
+debug = 0
+
+[profile.test]
+debug = 0
+
+# 测试里画模板帧：模板的静态图形用 resvg 烤，调试版不开优化太慢（跟 templates、engine 一样；不能用 package."*"）
+[profile.dev.package.resvg]
+opt-level = 2
+[profile.dev.package.usvg]
+opt-level = 2
+[profile.dev.package.tiny-skia]
+opt-level = 2
+[profile.dev.package.tiny-skia-path]
+opt-level = 2
+[profile.dev.package.zune-jpeg]
+opt-level = 2
+[profile.dev.package.png]
+opt-level = 2
+[profile.dev.package.fdeflate]
+opt-level = 2
+[profile.dev.package.ttf-parser]
+opt-level = 2

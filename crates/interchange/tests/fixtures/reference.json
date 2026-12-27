@@ -1,0 +1,1168 @@
+{
+ "30": {
+  "xml": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<!DOCTYPE xmeml>\n<xmeml version=\"4\">\n  <sequence id=\"sequence-1\" explodedTracks=\"true\">\n    <name>门店宣传 &amp; 新品</name>\n    <duration>195</duration>\n    <rate>\n      <timebase>30</timebase>\n      <ntsc>FALSE</ntsc>\n    </rate>\n    <timecode>\n      <rate>\n        <timebase>30</timebase>\n        <ntsc>FALSE</ntsc>\n      </rate>\n      <string>00:00:00:00</string>\n      <frame>0</frame>\n      <displayformat>NDF</displayformat>\n    </timecode>\n    <in>-1</in>\n    <out>-1</out>\n    <media>\n      <video>\n        <format>\n          <samplecharacteristics>\n            <rate>\n              <timebase>30</timebase>\n              <ntsc>FALSE</ntsc>\n            </rate>\n            <width>1920</width>\n            <height>1080</height>\n            <anamorphic>FALSE</anamorphic>\n            <pixelaspectratio>square</pixelaspectratio>\n            <fielddominance>none</fielddominance>\n          </samplecharacteristics>\n        </format>\n        <track>\n          <clipitem id=\"clipitem-1\">\n            <name>A</name>\n            <enabled>TRUE</enabled>\n            <duration>300</duration>\n            <rate>\n              <timebase>30</timebase>\n              <ntsc>FALSE</ntsc>\n            </rate>\n            <start>0</start>\n            <end>120</end>\n            <in>60</in>\n            <out>180</out>\n            <alphatype>none</alphatype>\n            <pixelaspectratio>square</pixelaspectratio>\n            <anamorphic>FALSE</anamorphic>\n            <file id=\"file-1\">\n              <name>a.mp4</name>\n              <pathurl>file://localhost/p/%E7%B4%A0%E6%9D%90/a.mp4</pathurl>\n              <rate>\n                <timebase>30</timebase>\n                <ntsc>FALSE</ntsc>\n              </rate>\n              <duration>300</duration>\n              <timecode>\n                <rate>\n                  <timebase>30</timebase>\n                  <ntsc>FALSE</ntsc>\n                </rate>\n                <string>00:00:00:00</string>\n                <frame>0</frame>\n                <displayformat>NDF</displayformat>\n              </timecode>\n              <media>\n                <video>\n                  <samplecharacteristics>\n                    <rate>\n                      <timebase>30</timebase>\n                      <ntsc>FALSE</ntsc>\n                    </rate>\n                    <width>1920</width>\n                    <height>1080</height>\n                    <anamorphic>FALSE</anamorphic>\n                    <pixelaspectratio>square</pixelaspectratio>\n                    <fielddominance>none</fielddominance>\n                  </samplecharacteristics>\n                </video>\n                <audio>\n                  <samplecharacteristics>\n                    <depth>16</depth>\n                    <samplerate>48000</samplerate>\n                  </samplecharacteristics>\n                  <channelcount>2</channelcount>\n                </audio>\n              </media>\n            </file>\n            <link>\n              <linkclipref>clipitem-1</linkclipref>\n              <mediatype>video</mediatype>\n              <trackindex>1</trackindex>\n              <clipindex>1</clipindex>\n            </link>\n            <link>\n              <linkclipref>clipitem-4</linkclipref>\n              <mediatype>audio</mediatype>\n              <trackindex>1</trackindex>\n              <clipindex>1</clipindex>\n              <groupindex>1</groupindex>\n            </link>\n            <link>\n              <linkclipref>clipitem-4-ch2</linkclipref>\n              <mediatype>audio</mediatype>\n              <trackindex>2</trackindex>\n              <clipindex>1</clipindex>\n              <groupindex>1</groupindex>\n            </link>\n          </clipitem>\n          <clipitem id=\"clipitem-2\">\n            <name>B</name>\n            <enabled>TRUE</enabled>\n            <duration>300</duration>\n            <rate>\n              <timebase>25</timebase>\n              <ntsc>FALSE</ntsc>\n            </rate>\n            <start>135</start>\n            <end>195</end>\n            <in>0</in>\n            <out>100</out>\n            <alphatype>none</alphatype>\n            <pixelaspectratio>square</pixelaspectratio>\n            <anamorphic>FALSE</anamorphic>\n            <file id=\"file-2\">\n              <name>b clip.mp4</name>\n              <pathurl>file://localhost/p/%E7%B4%A0%E6%9D%90/b%20clip.mp4</pathurl>\n              <rate>\n                <timebase>25</timebase>\n                <ntsc>FALSE</ntsc>\n              </rate>\n              <duration>300</duration>\n              <timecode>\n                <rate>\n                  <timebase>25</timebase>\n                  <ntsc>FALSE</ntsc>\n                </rate>\n                <string>00:00:00:00</string>\n                <frame>0</frame>\n                <displayformat>NDF</displayformat>\n              </timecode>\n              <media>\n                <video>\n                  <samplecharacteristics>\n                    <rate>\n                      <timebase>25</timebase>\n                      <ntsc>FALSE</ntsc>\n                    </rate>\n                    <width>1280</width>\n                    <height>720</height>\n                    <anamorphic>FALSE</anamorphic>\n                    <pixelaspectratio>square</pixelaspectratio>\n                    <fielddominance>none</fielddominance>\n                  </samplecharacteristics>\n                </video>\n                <audio>\n                  <samplecharacteristics>\n                    <depth>16</depth>\n                    <samplerate>44100</samplerate>\n                  </samplecharacteristics>\n                  <channelcount>1</channelcount>\n                </audio>\n              </media>\n            </file>\n            <filter>\n              <effect>\n                <name>Basic Motion</name>\n                <effectid>basic</effectid>\n                <effectcategory>motion</effectcategory>\n                <effecttype>motion</effecttype>\n                <mediatype>video</mediatype>\n                <parameter>\n                  <parameterid>scale</parameterid>\n                  <name>Scale</name>\n                  <valuemin>0</valuemin>\n                  <valuemax>1000</valuemax>\n                  <value>150</value>\n                </parameter>\n                <parameter>\n                  <parameterid>center</parameterid>\n                  <name>Center</name>\n                  <value>\n                    <horiz>0</horiz>\n                    <vert>0</vert>\n                  </value>\n                </parameter>\n              </effect>\n            </filter>\n            <filter>\n              <effect>\n                <name>Time Remap</name>\n                <effectid>timeremap</effectid>\n                <effectcategory>motion</effectcategory>\n                <effecttype>motion</effecttype>\n                <mediatype>video</mediatype>\n                <parameter authoringApp=\"PremierePro\">\n                  <parameterid>variablespeed</parameterid>\n                  <name>variablespeed</name>\n                  <value>0</value>\n                </parameter>\n                <parameter authoringApp=\"PremierePro\">\n                  <parameterid>speed</parameterid>\n                  <name>speed</name>\n                  <value>200</value>\n                </parameter>\n                <parameter authoringApp=\"PremierePro\">\n                  <parameterid>reverse</parameterid>\n                  <name>reverse</name>\n                  <value>FALSE</value>\n                </parameter>\n                <parameter authoringApp=\"PremierePro\">\n                  <parameterid>frameblending</parameterid>\n                  <name>frameblending</name>\n                  <value>FALSE</value>\n                </parameter>\n              </effect>\n            </filter>\n            <link>\n              <linkclipref>clipitem-2</linkclipref>\n              <mediatype>video</mediatype>\n              <trackindex>1</trackindex>\n              <clipindex>2</clipindex>\n            </link>\n            <link>\n              <linkclipref>clipitem-5</linkclipref>\n              <mediatype>audio</mediatype>\n              <trackindex>1</trackindex>\n              <clipindex>2</clipindex>\n              <groupindex>1</groupindex>\n            </link>\n          </clipitem>\n          <enabled>TRUE</enabled>\n          <locked>FALSE</locked>\n        </track>\n        <track>\n          <clipitem id=\"clipitem-3\">\n            <name>C</name>\n            <enabled>TRUE</enabled>\n            <duration>60</duration>\n            <rate>\n              <timebase>30</timebase>\n              <ntsc>FALSE</ntsc>\n            </rate>\n            <start>30</start>\n            <end>90</end>\n            <in>0</in>\n            <out>60</out>\n            <alphatype>straight</alphatype>\n            <pixelaspectratio>square</pixelaspectratio>\n            <anamorphic>FALSE</anamorphic>\n            <file id=\"file-3\">\n              <name>c.png</name>\n              <pathurl>file://localhost/p/%E7%B4%A0%E6%9D%90/c.png</pathurl>\n              <rate>\n                <timebase>30</timebase>\n                <ntsc>FALSE</ntsc>\n              </rate>\n              <duration>60</duration>\n              <timecode>\n                <rate>\n                  <timebase>30</timebase>\n                  <ntsc>FALSE</ntsc>\n                </rate>\n                <string>00:00:00:00</string>\n                <frame>0</frame>\n                <displayformat>NDF</displayformat>\n              </timecode>\n              <media>\n                <video>\n                  <samplecharacteristics>\n                    <rate>\n                      <timebase>30</timebase>\n                      <ntsc>FALSE</ntsc>\n                    </rate>\n                    <width>1080</width>\n                    <height>1080</height>\n                    <anamorphic>FALSE</anamorphic>\n                    <pixelaspectratio>square</pixelaspectratio>\n                    <fielddominance>none</fielddominance>\n                  </samplecharacteristics>\n                </video>\n              </media>\n            </file>\n            <filter>\n              <effect>\n                <name>Basic Motion</name>\n                <effectid>basic</effectid>\n                <effectcategory>motion</effectcategory>\n                <effecttype>motion</effecttype>\n                <mediatype>video</mediatype>\n                <parameter>\n                  <parameterid>scale</parameterid>\n                  <name>Scale</name>\n                  <valuemin>0</valuemin>\n                  <valuemax>1000</valuemax>\n                  <value>50</value>\n                </parameter>\n                <parameter>\n                  <parameterid>center</parameterid>\n                  <name>Center</name>\n                  <value>\n                    <horiz>0.25</horiz>\n                    <vert>0</vert>\n                  </value>\n                </parameter>\n              </effect>\n            </filter>\n          </clipitem>\n          <enabled>TRUE</enabled>\n          <locked>FALSE</locked>\n        </track>\n      </video>\n      <audio>\n        <numOutputChannels>2</numOutputChannels>\n        <format>\n          <samplecharacteristics>\n            <depth>16</depth>\n            <samplerate>48000</samplerate>\n          </samplecharacteristics>\n        </format>\n        <outputs>\n          <group><index>1</index><numchannels>1</numchannels><downmix>0</downmix><channel><index>1</index></channel></group>\n          <group><index>2</index><numchannels>1</numchannels><downmix>0</downmix><channel><index>2</index></channel></group>\n        </outputs>\n        <track currentExplodedTrackIndex=\"0\" totalExplodedTrackCount=\"2\" premiereTrackType=\"Stereo\">\n          <outputchannelindex>1</outputchannelindex>\n          <clipitem id=\"clipitem-4\" premiereChannelType=\"stereo\">\n            <name>A</name>\n            <enabled>TRUE</enabled>\n            <duration>300</duration>\n            <rate>\n              <timebase>30</timebase>\n              <ntsc>FALSE</ntsc>\n            </rate>\n            <start>0</start>\n            <end>120</end>\n            <in>60</in>\n            <out>180</out>\n            <file id=\"file-1\"/>\n            <sourcetrack>\n              <mediatype>audio</mediatype>\n              <trackindex>1</trackindex>\n            </sourcetrack>\n            <filter>\n              <effect>\n                <name>Audio Levels</name>\n                <effectid>audiolevels</effectid>\n                <effectcategory>audiolevels</effectcategory>\n                <effecttype>audiolevels</effecttype>\n                <mediatype>audio</mediatype>\n                <parameter>\n                  <parameterid>level</parameterid>\n                  <name>Level</name>\n                  <valuemin>0</valuemin>\n                  <valuemax>3.98109</valuemax>\n                  <value>0.5</value>\n                  <keyframe>\n                    <when>60</when>\n                    <value>0</value>\n                  </keyframe>\n                  <keyframe>\n                    <when>66</when>\n                    <value>0.5</value>\n                  </keyframe>\n                  <keyframe>\n                    <when>165</when>\n                    <value>0.5</value>\n                  </keyframe>\n                  <keyframe>\n                    <when>180</when>\n                    <value>0</value>\n                  </keyframe>\n                </parameter>\n              </effect>\n            </filter>\n            <link>\n              <linkclipref>clipitem-1</linkclipref>\n              <mediatype>video</mediatype>\n              <trackindex>1</trackindex>\n              <clipindex>1</clipindex>\n            </link>\n            <link>\n              <linkclipref>clipitem-4</linkclipref>\n              <mediatype>audio</mediatype>\n              <trackindex>1</trackindex>\n              <clipindex>1</clipindex>\n              <groupindex>1</groupindex>\n            </link>\n            <link>\n              <linkclipref>clipitem-4-ch2</linkclipref>\n              <mediatype>audio</mediatype>\n              <trackindex>2</trackindex>\n              <clipindex>1</clipindex>\n              <groupindex>1</groupindex>\n            </link>\n          </clipitem>\n          <clipitem id=\"clipitem-5\" premiereChannelType=\"mono\">\n            <name>B</name>\n            <enabled>TRUE</enabled>\n            <duration>300</duration>\n            <rate>\n              <timebase>25</timebase>\n              <ntsc>FALSE</ntsc>\n            </rate>\n            <start>135</start>\n            <end>195</end>\n            <in>0</in>\n            <out>100</out>\n            <file id=\"file-2\"/>\n            <sourcetrack>\n              <mediatype>audio</mediatype>\n              <trackindex>1</trackindex>\n            </sourcetrack>\n            <filter>\n              <effect>\n                <name>Time Remap</name>\n                <effectid>timeremap</effectid>\n                <effectcategory>motion</effectcategory>\n                <effecttype>motion</effecttype>\n                <mediatype>audio</mediatype>\n                <parameter authoringApp=\"PremierePro\">\n                  <parameterid>variablespeed</parameterid>\n                  <name>variablespeed</name>\n                  <value>0</value>\n                </parameter>\n                <parameter authoringApp=\"PremierePro\">\n                  <parameterid>speed</parameterid>\n                  <name>speed</name>\n                  <value>200</value>\n                </parameter>\n                <parameter authoringApp=\"PremierePro\">\n                  <parameterid>reverse</parameterid>\n                  <name>reverse</name>\n                  <value>FALSE</value>\n                </parameter>\n                <parameter authoringApp=\"PremierePro\">\n                  <parameterid>frameblending</parameterid>\n                  <name>frameblending</name>\n                  <value>FALSE</value>\n                </parameter>\n              </effect>\n            </filter>\n            <link>\n              <linkclipref>clipitem-2</linkclipref>\n              <mediatype>video</mediatype>\n              <trackindex>1</trackindex>\n              <clipindex>2</clipindex>\n            </link>\n            <link>\n              <linkclipref>clipitem-5</linkclipref>\n              <mediatype>audio</mediatype>\n              <trackindex>1</trackindex>\n              <clipindex>2</clipindex>\n              <groupindex>1</groupindex>\n            </link>\n          </clipitem>\n          <enabled>TRUE</enabled>\n          <locked>FALSE</locked>\n        </track>\n        <track currentExplodedTrackIndex=\"1\" totalExplodedTrackCount=\"2\" premiereTrackType=\"Stereo\">\n          <outputchannelindex>2</outputchannelindex>\n          <clipitem id=\"clipitem-4-ch2\" premiereChannelType=\"stereo\">\n            <name>A</name>\n            <enabled>TRUE</enabled>\n            <duration>300</duration>\n            <rate>\n              <timebase>30</timebase>\n              <ntsc>FALSE</ntsc>\n            </rate>\n            <start>0</start>\n            <end>120</end>\n            <in>60</in>\n            <out>180</out>\n            <file id=\"file-1\"/>\n            <sourcetrack>\n              <mediatype>audio</mediatype>\n              <trackindex>2</trackindex>\n            </sourcetrack>\n            <filter>\n              <effect>\n                <name>Audio Levels</name>\n                <effectid>audiolevels</effectid>\n                <effectcategory>audiolevels</effectcategory>\n                <effecttype>audiolevels</effecttype>\n                <mediatype>audio</mediatype>\n                <parameter>\n                  <parameterid>level</parameterid>\n                  <name>Level</name>\n                  <valuemin>0</valuemin>\n                  <valuemax>3.98109</valuemax>\n                  <value>0.5</value>\n                  <keyframe>\n                    <when>60</when>\n                    <value>0</value>\n                  </keyframe>\n                  <keyframe>\n                    <when>66</when>\n                    <value>0.5</value>\n                  </keyframe>\n                  <keyframe>\n                    <when>165</when>\n                    <value>0.5</value>\n                  </keyframe>\n                  <keyframe>\n                    <when>180</when>\n                    <value>0</value>\n                  </keyframe>\n                </parameter>\n              </effect>\n            </filter>\n            <link>\n              <linkclipref>clipitem-1</linkclipref>\n              <mediatype>video</mediatype>\n              <trackindex>1</trackindex>\n              <clipindex>1</clipindex>\n            </link>\n            <link>\n              <linkclipref>clipitem-4</linkclipref>\n              <mediatype>audio</mediatype>\n              <trackindex>1</trackindex>\n              <clipindex>1</clipindex>\n              <groupindex>1</groupindex>\n            </link>\n            <link>\n              <linkclipref>clipitem-4-ch2</linkclipref>\n              <mediatype>audio</mediatype>\n              <trackindex>2</trackindex>\n              <clipindex>1</clipindex>\n              <groupindex>1</groupindex>\n            </link>\n          </clipitem>\n          <enabled>TRUE</enabled>\n          <locked>FALSE</locked>\n        </track>\n        <track currentExplodedTrackIndex=\"0\" totalExplodedTrackCount=\"2\" premiereTrackType=\"Stereo\">\n          <outputchannelindex>1</outputchannelindex>\n          <clipitem id=\"clipitem-6\" premiereChannelType=\"stereo\">\n            <name>M</name>\n            <enabled>TRUE</enabled>\n            <duration>1800</duration>\n            <rate>\n              <timebase>30</timebase>\n              <ntsc>FALSE</ntsc>\n            </rate>\n            <start>0</start>\n            <end>195</end>\n            <in>0</in>\n            <out>195</out>\n            <file id=\"file-4\">\n              <name>music.wav</name>\n              <pathurl>file://localhost/p/%E7%B4%A0%E6%9D%90/music.wav</pathurl>\n              <rate>\n                <timebase>30</timebase>\n                <ntsc>FALSE</ntsc>\n              </rate>\n              <duration>1800</duration>\n              <timecode>\n                <rate>\n                  <timebase>30</timebase>\n                  <ntsc>FALSE</ntsc>\n                </rate>\n                <string>00:00:00:00</string>\n                <frame>0</frame>\n                <displayformat>NDF</displayformat>\n              </timecode>\n              <media>\n                <audio>\n                  <samplecharacteristics>\n                    <depth>16</depth>\n                    <samplerate>48000</samplerate>\n                  </samplecharacteristics>\n                  <channelcount>2</channelcount>\n                </audio>\n              </media>\n            </file>\n            <sourcetrack>\n              <mediatype>audio</mediatype>\n              <trackindex>1</trackindex>\n            </sourcetrack>\n            <filter>\n              <effect>\n                <name>Audio Levels</name>\n                <effectid>audiolevels</effectid>\n                <effectcategory>audiolevels</effectcategory>\n                <effecttype>audiolevels</effecttype>\n                <mediatype>audio</mediatype>\n                <parameter>\n                  <parameterid>level</parameterid>\n                  <name>Level</name>\n                  <valuemin>0</valuemin>\n                  <valuemax>3.98109</valuemax>\n                  <value>0.8</value>\n                  <keyframe>\n                    <when>0</when>\n                    <value>0.8</value>\n                  </keyframe>\n                  <keyframe>\n                    <when>30</when>\n                    <value>0.8</value>\n                  </keyframe>\n                  <keyframe>\n                    <when>38</when>\n                    <value>0.687334</value>\n                  </keyframe>\n                  <keyframe>\n                    <when>45</when>\n                    <value>0.597882</value>\n                  </keyframe>\n                  <keyframe>\n                    <when>53</when>\n                    <value>0.505571</value>\n                  </keyframe>\n                  <keyframe>\n                    <when>60</when>\n                    <value>0.433043</value>\n                  </keyframe>\n                  <keyframe>\n                    <when>68</when>\n                    <value>0.35906</value>\n                  </keyframe>\n                  <keyframe>\n                    <when>75</when>\n                    <value>0.301683</value>\n                  </keyframe>\n                  <keyframe>\n                    <when>83</when>\n                    <value>0.244</value>\n                  </keyframe>\n                  <keyframe>\n                    <when>90</when>\n                    <value>0.2</value>\n                  </keyframe>\n                  <keyframe>\n                    <when>195</when>\n                    <value>0.2</value>\n                  </keyframe>\n                </parameter>\n              </effect>\n            </filter>\n            <link>\n              <linkclipref>clipitem-6</linkclipref>\n              <mediatype>audio</mediatype>\n              <trackindex>3</trackindex>\n              <clipindex>1</clipindex>\n              <groupindex>1</groupindex>\n            </link>\n            <link>\n              <linkclipref>clipitem-6-ch2</linkclipref>\n              <mediatype>audio</mediatype>\n              <trackindex>4</trackindex>\n              <clipindex>1</clipindex>\n              <groupindex>1</groupindex>\n            </link>\n          </clipitem>\n          <enabled>TRUE</enabled>\n          <locked>FALSE</locked>\n        </track>\n        <track currentExplodedTrackIndex=\"1\" totalExplodedTrackCount=\"2\" premiereTrackType=\"Stereo\">\n          <outputchannelindex>2</outputchannelindex>\n          <clipitem id=\"clipitem-6-ch2\" premiereChannelType=\"stereo\">\n            <name>M</name>\n            <enabled>TRUE</enabled>\n            <duration>1800</duration>\n            <rate>\n              <timebase>30</timebase>\n              <ntsc>FALSE</ntsc>\n            </rate>\n            <start>0</start>\n            <end>195</end>\n            <in>0</in>\n            <out>195</out>\n            <file id=\"file-4\"/>\n            <sourcetrack>\n              <mediatype>audio</mediatype>\n              <trackindex>2</trackindex>\n            </sourcetrack>\n            <filter>\n              <effect>\n                <name>Audio Levels</name>\n                <effectid>audiolevels</effectid>\n                <effectcategory>audiolevels</effectcategory>\n                <effecttype>audiolevels</effecttype>\n                <mediatype>audio</mediatype>\n                <parameter>\n                  <parameterid>level</parameterid>\n                  <name>Level</name>\n                  <valuemin>0</valuemin>\n                  <valuemax>3.98109</valuemax>\n                  <value>0.8</value>\n                  <keyframe>\n                    <when>0</when>\n                    <value>0.8</value>\n                  </keyframe>\n                  <keyframe>\n                    <when>30</when>\n                    <value>0.8</value>\n                  </keyframe>\n                  <keyframe>\n                    <when>38</when>\n                    <value>0.687334</value>\n                  </keyframe>\n                  <keyframe>\n                    <when>45</when>\n                    <value>0.597882</value>\n                  </keyframe>\n                  <keyframe>\n                    <when>53</when>\n                    <value>0.505571</value>\n                  </keyframe>\n                  <keyframe>\n                    <when>60</when>\n                    <value>0.433043</value>\n                  </keyframe>\n                  <keyframe>\n                    <when>68</when>\n                    <value>0.35906</value>\n                  </keyframe>\n                  <keyframe>\n                    <when>75</when>\n                    <value>0.301683</value>\n                  </keyframe>\n                  <keyframe>\n                    <when>83</when>\n                    <value>0.244</value>\n                  </keyframe>\n                  <keyframe>\n                    <when>90</when>\n                    <value>0.2</value>\n                  </keyframe>\n                  <keyframe>\n                    <when>195</when>\n                    <value>0.2</value>\n                  </keyframe>\n                </parameter>\n              </effect>\n            </filter>\n            <link>\n              <linkclipref>clipitem-6</linkclipref>\n              <mediatype>audio</mediatype>\n              <trackindex>3</trackindex>\n              <clipindex>1</clipindex>\n              <groupindex>1</groupindex>\n            </link>\n            <link>\n              <linkclipref>clipitem-6-ch2</linkclipref>\n              <mediatype>audio</mediatype>\n              <trackindex>4</trackindex>\n              <clipindex>1</clipindex>\n              <groupindex>1</groupindex>\n            </link>\n          </clipitem>\n          <enabled>TRUE</enabled>\n          <locked>FALSE</locked>\n        </track>\n      </audio>\n    </media>\n  </sequence>\n</xmeml>\n",
+  "fcpxml": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<!DOCTYPE fcpxml>\n<fcpxml version=\"1.10\">\n  <resources>\n    <format id=\"sequence-format\" frameDuration=\"1/30s\" width=\"1920\" height=\"1080\" colorSpace=\"1-1-1 (Rec. 709)\"/>\n    <format id=\"format-file-1\" frameDuration=\"1/30s\" width=\"1920\" height=\"1080\" colorSpace=\"1-1-1 (Rec. 709)\"/>\n    <asset id=\"file-1\" name=\"a.mp4\" start=\"0s\" duration=\"300/30s\" hasVideo=\"1\" format=\"format-file-1\" videoSources=\"1\" hasAudio=\"1\" audioSources=\"1\" audioChannels=\"2\" audioRate=\"48000\">\n      <media-rep kind=\"original-media\" src=\"file:///p/%E7%B4%A0%E6%9D%90/a.mp4\"/>\n    </asset>\n    <format id=\"format-file-2\" frameDuration=\"1/25s\" width=\"1280\" height=\"720\" colorSpace=\"1-1-1 (Rec. 709)\"/>\n    <asset id=\"file-2\" name=\"b clip.mp4\" start=\"0s\" duration=\"360/30s\" hasVideo=\"1\" format=\"format-file-2\" videoSources=\"1\" hasAudio=\"1\" audioSources=\"1\" audioChannels=\"1\" audioRate=\"44100\">\n      <media-rep kind=\"original-media\" src=\"file:///p/%E7%B4%A0%E6%9D%90/b%20clip.mp4\"/>\n    </asset>\n    <format id=\"format-file-3\" frameDuration=\"1/30s\" width=\"1080\" height=\"1080\" colorSpace=\"1-1-1 (Rec. 709)\"/>\n    <asset id=\"file-3\" name=\"c.png\" start=\"0s\" duration=\"60/30s\" hasVideo=\"1\" format=\"format-file-3\" videoSources=\"1\">\n      <media-rep kind=\"original-media\" src=\"file:///p/%E7%B4%A0%E6%9D%90/c.png\"/>\n    </asset>\n    <asset id=\"file-4\" name=\"music.wav\" start=\"0s\" duration=\"1800/30s\" hasAudio=\"1\" audioSources=\"1\" audioChannels=\"2\" audioRate=\"48000\">\n      <media-rep kind=\"original-media\" src=\"file:///p/%E7%B4%A0%E6%9D%90/music.wav\"/>\n    </asset>\n    <effect id=\"subtitle-title\" name=\"Basic Title\" uid=\".../Titles.localized/Bumper:Opener.localized/Basic Title.localized/Basic Title.moti\"/>\n  </resources>\n  <library>\n    <event name=\"门店宣传 &amp; 新品\">\n      <project name=\"门店宣传 &amp; 新品\">\n        <sequence format=\"sequence-format\" duration=\"195/30s\" tcStart=\"0s\" tcFormat=\"NDF\" audioLayout=\"stereo\" audioRate=\"48k\">\n          <spine>\n            <clip format=\"sequence-format\" name=\"A\" lane=\"0\" offset=\"0/30s\" start=\"60/30s\" duration=\"120/30s\" enabled=\"1\">\n              <video ref=\"file-1\" name=\"A\" offset=\"60/30s\" start=\"60/30s\" duration=\"120/30s\">\n              <adjust-conform type=\"none\"/>\n              <audio ref=\"file-1\" name=\"A\" lane=\"-1\" offset=\"60/30s\" start=\"60/30s\" duration=\"120/30s\" enabled=\"1\" role=\"OpenFilm A1\">\n                <adjust-volume>\n                  <param name=\"amount\">\n                    <keyframeAnimation>\n                      <keyframe time=\"60/30s\" value=\"-120dB\"/>\n                      <keyframe time=\"66/30s\" value=\"-6.0206dB\"/>\n                      <keyframe time=\"165/30s\" value=\"-6.0206dB\"/>\n                      <keyframe time=\"180/30s\" value=\"-120dB\"/>\n                    </keyframeAnimation>\n                  </param>\n                </adjust-volume>\n              </audio>\n              </video>\n              <audio ref=\"file-4\" name=\"M\" lane=\"-2\" offset=\"60/30s\" start=\"0/30s\" duration=\"195/30s\" enabled=\"1\" role=\"OpenFilm A2\">\n                <adjust-volume>\n                  <param name=\"amount\">\n                    <keyframeAnimation>\n                      <keyframe time=\"0/30s\" value=\"-1.9382dB\"/>\n                      <keyframe time=\"30/30s\" value=\"-1.9382dB\"/>\n                      <keyframe time=\"38/30s\" value=\"-3.256643dB\"/>\n                      <keyframe time=\"45/30s\" value=\"-4.46769dB\"/>\n                      <keyframe time=\"53/30s\" value=\"-5.924357dB\"/>\n                      <keyframe time=\"60/30s\" value=\"-7.26938dB\"/>\n                      <keyframe time=\"68/30s\" value=\"-8.896659dB\"/>\n                      <keyframe time=\"75/30s\" value=\"-10.408983dB\"/>\n                      <keyframe time=\"83/30s\" value=\"-12.252203dB\"/>\n                      <keyframe time=\"90/30s\" value=\"-13.9794dB\"/>\n                      <keyframe time=\"195/30s\" value=\"-13.9794dB\"/>\n                    </keyframeAnimation>\n                  </param>\n                </adjust-volume>\n              </audio>\n              <clip format=\"sequence-format\" name=\"C\" lane=\"1\" offset=\"90/30s\" start=\"0/30s\" duration=\"60/30s\" enabled=\"1\">\n                <video ref=\"file-3\" name=\"C\" offset=\"0/30s\" start=\"0/30s\" duration=\"60/30s\">\n                <adjust-conform type=\"none\"/>\n                <adjust-transform position=\"44.444444 0\" scale=\"0.5 0.5\"/>\n                </video>\n              </clip>\n              <title ref=\"subtitle-title\" name=\"大家好\" lane=\"2\" offset=\"75/30s\" start=\"0s\" duration=\"45/30s\" role=\"titles.OpenFilm Subtitles\">\n                <text><text-style ref=\"subtitle-style-1\">大家好</text-style></text>\n                <text-style-def id=\"subtitle-style-1\">\n                  <text-style font=\"Helvetica\" fontSize=\"48\" fontColor=\"1 1 1 1\" strokeColor=\"0 0 0 1\" strokeWidth=\"-2\" shadowColor=\"0 0 0 0.72\" shadowOffset=\"2.4 270\" shadowBlurRadius=\"21.12\" alignment=\"center\"/>\n                </text-style-def>\n                <adjust-transform position=\"0 -40\"/>\n              </title>\n              <title ref=\"subtitle-title\" name=\"欢迎来到星河租车\" lane=\"2\" offset=\"120/30s\" start=\"0s\" duration=\"60/30s\" role=\"titles.OpenFilm Subtitles\">\n                <text><text-style ref=\"subtitle-style-2\">欢迎来到星河租车</text-style></text>\n                <text-style-def id=\"subtitle-style-2\">\n                  <text-style font=\"Helvetica\" fontSize=\"48\" fontColor=\"1 1 1 1\" strokeColor=\"0 0 0 1\" strokeWidth=\"-2\" shadowColor=\"0 0 0 0.72\" shadowOffset=\"2.4 270\" shadowBlurRadius=\"21.12\" alignment=\"center\"/>\n                </text-style-def>\n                <adjust-transform position=\"0 -40\"/>\n              </title>\n            </clip>\n            <gap name=\"OpenFilm\" offset=\"120/30s\" start=\"0s\" duration=\"15/30s\">\n            </gap>\n            <clip format=\"sequence-format\" name=\"B\" lane=\"0\" offset=\"135/30s\" start=\"0/30s\" duration=\"60/30s\" enabled=\"1\">\n              <video ref=\"file-2\" name=\"B\" offset=\"0/30s\" start=\"0/30s\" duration=\"60/30s\">\n              <timeMap preservesPitch=\"1\">\n                <timept time=\"0s\" value=\"0s\" interp=\"linear\"/>\n                <timept time=\"180/30s\" value=\"360/30s\" interp=\"linear\"/>\n              </timeMap>\n              <adjust-conform type=\"none\"/>\n              <adjust-transform position=\"0 0\" scale=\"1.5 1.5\"/>\n              <audio ref=\"file-2\" name=\"B\" lane=\"-1\" offset=\"0/30s\" start=\"0/30s\" duration=\"120/30s\" enabled=\"1\" role=\"OpenFilm A1\">\n              </audio>\n              </video>\n            </clip>\n          </spine>\n        </sequence>\n      </project>\n    </event>\n  </library>\n</fcpxml>\n",
+  "otio": {
+   "OTIO_SCHEMA": "Timeline.1",
+   "name": "门店宣传 & 新品",
+   "global_start_time": {
+    "OTIO_SCHEMA": "RationalTime.1",
+    "value": 0,
+    "rate": 30
+   },
+   "source_range": null,
+   "markers": [
+    {
+     "OTIO_SCHEMA": "Marker.1",
+     "name": "检查",
+     "comment": "检查",
+     "colors": "Red",
+     "metadata": {
+      "openfilm": {
+       "id": "m1"
+      }
+     },
+     "marked_range": {
+      "OTIO_SCHEMA": "TimeRange.1",
+      "start_time": {
+       "OTIO_SCHEMA": "RationalTime.1",
+       "value": 60,
+       "rate": 30
+      },
+      "duration": {
+       "OTIO_SCHEMA": "RationalTime.1",
+       "value": 0,
+       "rate": 30
+      }
+     },
+     "style": "Marker"
+    }
+   ],
+   "metadata": {
+    "openfilm": {
+     "stage": {
+      "w": 1920,
+      "h": 1080
+     },
+     "fps": 30
+    }
+   },
+   "tracks": {
+    "OTIO_SCHEMA": "Stack.1",
+    "name": "Tracks",
+    "children": [
+     {
+      "OTIO_SCHEMA": "Track.1",
+      "name": "Track 2",
+      "kind": "Video",
+      "enabled": true,
+      "children": [
+       {
+        "OTIO_SCHEMA": "Clip.2",
+        "name": "A",
+        "enabled": true,
+        "active_media_reference_key": "MAIN",
+        "media_references": {
+         "MAIN": {
+          "OTIO_SCHEMA": "ExternalReference.1",
+          "target_url": "/p/素材/a.mp4",
+          "available_range": {
+           "OTIO_SCHEMA": "TimeRange.1",
+           "start_time": {
+            "OTIO_SCHEMA": "RationalTime.1",
+            "value": 0,
+            "rate": 30
+           },
+           "duration": {
+            "OTIO_SCHEMA": "RationalTime.1",
+            "value": 300,
+            "rate": 30
+           }
+          },
+          "media_reference_mask": null,
+          "metadata": {}
+         }
+        },
+        "source_range": {
+         "OTIO_SCHEMA": "TimeRange.1",
+         "start_time": {
+          "OTIO_SCHEMA": "RationalTime.1",
+          "value": 60,
+          "rate": 30
+         },
+         "duration": {
+          "OTIO_SCHEMA": "RationalTime.1",
+          "value": 120,
+          "rate": 30
+         }
+        },
+        "effects": [],
+        "markers": [],
+        "metadata": {
+         "openfilm": {
+          "link_group": "footage-A",
+          "enabled": true
+         }
+        }
+       },
+       {
+        "OTIO_SCHEMA": "Gap.1",
+        "name": "Gap",
+        "enabled": true,
+        "source_range": {
+         "OTIO_SCHEMA": "TimeRange.1",
+         "start_time": {
+          "OTIO_SCHEMA": "RationalTime.1",
+          "value": 0,
+          "rate": 30
+         },
+         "duration": {
+          "OTIO_SCHEMA": "RationalTime.1",
+          "value": 15,
+          "rate": 30
+         }
+        },
+        "metadata": {}
+       },
+       {
+        "OTIO_SCHEMA": "Clip.2",
+        "name": "B",
+        "enabled": true,
+        "active_media_reference_key": "MAIN",
+        "media_references": {
+         "MAIN": {
+          "OTIO_SCHEMA": "ExternalReference.1",
+          "target_url": "/p/素材/b clip.mp4",
+          "available_range": {
+           "OTIO_SCHEMA": "TimeRange.1",
+           "start_time": {
+            "OTIO_SCHEMA": "RationalTime.1",
+            "value": 0,
+            "rate": 25
+           },
+           "duration": {
+            "OTIO_SCHEMA": "RationalTime.1",
+            "value": 300,
+            "rate": 25
+           }
+          },
+          "media_reference_mask": null,
+          "metadata": {}
+         }
+        },
+        "source_range": {
+         "OTIO_SCHEMA": "TimeRange.1",
+         "start_time": {
+          "OTIO_SCHEMA": "RationalTime.1",
+          "value": 0,
+          "rate": 25
+         },
+         "duration": {
+          "OTIO_SCHEMA": "RationalTime.1",
+          "value": 50,
+          "rate": 25
+         }
+        },
+        "effects": [
+         {
+          "OTIO_SCHEMA": "LinearTimeWarp.1",
+          "name": "OpenFilm speed",
+          "enabled": true,
+          "time_scalar": 2
+         }
+        ],
+        "markers": [],
+        "metadata": {
+         "openfilm": {
+          "motion": {
+           "scale": 150,
+           "center": {
+            "h": 0,
+            "v": 0
+           }
+          },
+          "link_group": "footage-B",
+          "enabled": true,
+          "speed": 2
+         }
+        }
+       }
+      ],
+      "markers": [],
+      "metadata": {
+       "openfilm": {
+        "enabled": true,
+        "source_track": 1
+       }
+      }
+     },
+     {
+      "OTIO_SCHEMA": "Track.1",
+      "name": "Track 1",
+      "kind": "Video",
+      "enabled": true,
+      "children": [
+       {
+        "OTIO_SCHEMA": "Gap.1",
+        "name": "Gap",
+        "enabled": true,
+        "source_range": {
+         "OTIO_SCHEMA": "TimeRange.1",
+         "start_time": {
+          "OTIO_SCHEMA": "RationalTime.1",
+          "value": 0,
+          "rate": 30
+         },
+         "duration": {
+          "OTIO_SCHEMA": "RationalTime.1",
+          "value": 30,
+          "rate": 30
+         }
+        },
+        "metadata": {}
+       },
+       {
+        "OTIO_SCHEMA": "Clip.2",
+        "name": "C",
+        "enabled": true,
+        "active_media_reference_key": "MAIN",
+        "media_references": {
+         "MAIN": {
+          "OTIO_SCHEMA": "ExternalReference.1",
+          "target_url": "/p/素材/c.png",
+          "available_range": {
+           "OTIO_SCHEMA": "TimeRange.1",
+           "start_time": {
+            "OTIO_SCHEMA": "RationalTime.1",
+            "value": 0,
+            "rate": 30
+           },
+           "duration": {
+            "OTIO_SCHEMA": "RationalTime.1",
+            "value": 60,
+            "rate": 30
+           }
+          },
+          "media_reference_mask": null,
+          "metadata": {}
+         }
+        },
+        "source_range": {
+         "OTIO_SCHEMA": "TimeRange.1",
+         "start_time": {
+          "OTIO_SCHEMA": "RationalTime.1",
+          "value": 0,
+          "rate": 30
+         },
+         "duration": {
+          "OTIO_SCHEMA": "RationalTime.1",
+          "value": 60,
+          "rate": 30
+         }
+        },
+        "effects": [],
+        "markers": [],
+        "metadata": {
+         "openfilm": {
+          "motion": {
+           "scale": 50,
+           "center": {
+            "h": 0.25,
+            "v": 0
+           }
+          },
+          "enabled": true
+         }
+        }
+       }
+      ],
+      "markers": [],
+      "metadata": {
+       "openfilm": {
+        "enabled": true,
+        "source_track": 0
+       }
+      }
+     },
+     {
+      "OTIO_SCHEMA": "Track.1",
+      "name": "A1",
+      "kind": "Audio",
+      "enabled": true,
+      "children": [
+       {
+        "OTIO_SCHEMA": "Clip.2",
+        "name": "A",
+        "enabled": true,
+        "active_media_reference_key": "MAIN",
+        "media_references": {
+         "MAIN": {
+          "OTIO_SCHEMA": "ExternalReference.1",
+          "target_url": "/p/素材/a.mp4",
+          "available_range": {
+           "OTIO_SCHEMA": "TimeRange.1",
+           "start_time": {
+            "OTIO_SCHEMA": "RationalTime.1",
+            "value": 0,
+            "rate": 30
+           },
+           "duration": {
+            "OTIO_SCHEMA": "RationalTime.1",
+            "value": 300,
+            "rate": 30
+           }
+          },
+          "media_reference_mask": null,
+          "metadata": {}
+         }
+        },
+        "source_range": {
+         "OTIO_SCHEMA": "TimeRange.1",
+         "start_time": {
+          "OTIO_SCHEMA": "RationalTime.1",
+          "value": 60,
+          "rate": 30
+         },
+         "duration": {
+          "OTIO_SCHEMA": "RationalTime.1",
+          "value": 120,
+          "rate": 30
+         }
+        },
+        "effects": [],
+        "markers": [],
+        "metadata": {
+         "openfilm": {
+          "gain": 0.5,
+          "levels": [
+           {
+            "when": 0,
+            "value": 0
+           },
+           {
+            "when": 6,
+            "value": 0.5
+           },
+           {
+            "when": 105,
+            "value": 0.5
+           },
+           {
+            "when": 120,
+            "value": 0
+           }
+          ],
+          "link_group": "footage-A",
+          "enabled": true
+         }
+        }
+       },
+       {
+        "OTIO_SCHEMA": "Gap.1",
+        "name": "Gap",
+        "enabled": true,
+        "source_range": {
+         "OTIO_SCHEMA": "TimeRange.1",
+         "start_time": {
+          "OTIO_SCHEMA": "RationalTime.1",
+          "value": 0,
+          "rate": 30
+         },
+         "duration": {
+          "OTIO_SCHEMA": "RationalTime.1",
+          "value": 15,
+          "rate": 30
+         }
+        },
+        "metadata": {}
+       },
+       {
+        "OTIO_SCHEMA": "Clip.2",
+        "name": "B",
+        "enabled": true,
+        "active_media_reference_key": "MAIN",
+        "media_references": {
+         "MAIN": {
+          "OTIO_SCHEMA": "ExternalReference.1",
+          "target_url": "/p/素材/b clip.mp4",
+          "available_range": {
+           "OTIO_SCHEMA": "TimeRange.1",
+           "start_time": {
+            "OTIO_SCHEMA": "RationalTime.1",
+            "value": 0,
+            "rate": 25
+           },
+           "duration": {
+            "OTIO_SCHEMA": "RationalTime.1",
+            "value": 300,
+            "rate": 25
+           }
+          },
+          "media_reference_mask": null,
+          "metadata": {}
+         }
+        },
+        "source_range": {
+         "OTIO_SCHEMA": "TimeRange.1",
+         "start_time": {
+          "OTIO_SCHEMA": "RationalTime.1",
+          "value": 0,
+          "rate": 25
+         },
+         "duration": {
+          "OTIO_SCHEMA": "RationalTime.1",
+          "value": 50,
+          "rate": 25
+         }
+        },
+        "effects": [
+         {
+          "OTIO_SCHEMA": "LinearTimeWarp.1",
+          "name": "OpenFilm speed",
+          "enabled": true,
+          "time_scalar": 2
+         }
+        ],
+        "markers": [],
+        "metadata": {
+         "openfilm": {
+          "link_group": "footage-B",
+          "enabled": true,
+          "speed": 2
+         }
+        }
+       }
+      ],
+      "markers": [],
+      "metadata": {
+       "openfilm": {
+        "enabled": true,
+        "source_track": 1
+       }
+      }
+     },
+     {
+      "OTIO_SCHEMA": "Track.1",
+      "name": "A2",
+      "kind": "Audio",
+      "enabled": true,
+      "children": [
+       {
+        "OTIO_SCHEMA": "Clip.2",
+        "name": "M",
+        "enabled": true,
+        "active_media_reference_key": "MAIN",
+        "media_references": {
+         "MAIN": {
+          "OTIO_SCHEMA": "ExternalReference.1",
+          "target_url": "/p/素材/music.wav",
+          "available_range": {
+           "OTIO_SCHEMA": "TimeRange.1",
+           "start_time": {
+            "OTIO_SCHEMA": "RationalTime.1",
+            "value": 0,
+            "rate": 30
+           },
+           "duration": {
+            "OTIO_SCHEMA": "RationalTime.1",
+            "value": 1800,
+            "rate": 30
+           }
+          },
+          "media_reference_mask": null,
+          "metadata": {}
+         }
+        },
+        "source_range": {
+         "OTIO_SCHEMA": "TimeRange.1",
+         "start_time": {
+          "OTIO_SCHEMA": "RationalTime.1",
+          "value": 0,
+          "rate": 30
+         },
+         "duration": {
+          "OTIO_SCHEMA": "RationalTime.1",
+          "value": 195,
+          "rate": 30
+         }
+        },
+        "effects": [],
+        "markers": [],
+        "metadata": {
+         "openfilm": {
+          "gain": 0.8,
+          "levels": [
+           {
+            "when": 0,
+            "value": 0.8
+           },
+           {
+            "when": 30,
+            "value": 0.8
+           },
+           {
+            "when": 38,
+            "value": 0.687334
+           },
+           {
+            "when": 45,
+            "value": 0.597882
+           },
+           {
+            "when": 53,
+            "value": 0.505571
+           },
+           {
+            "when": 60,
+            "value": 0.433043
+           },
+           {
+            "when": 68,
+            "value": 0.35906
+           },
+           {
+            "when": 75,
+            "value": 0.301683
+           },
+           {
+            "when": 83,
+            "value": 0.244
+           },
+           {
+            "when": 90,
+            "value": 0.2
+           },
+           {
+            "when": 195,
+            "value": 0.2
+           }
+          ],
+          "enabled": true
+         }
+        }
+       }
+      ],
+      "markers": [],
+      "metadata": {
+       "openfilm": {
+        "enabled": true,
+        "source_track": 2
+       }
+      }
+     }
+    ],
+    "markers": [
+     {
+      "OTIO_SCHEMA": "Marker.1",
+      "name": "检查",
+      "comment": "检查",
+      "colors": "Red",
+      "metadata": {
+       "openfilm": {
+        "id": "m1"
+       }
+      },
+      "marked_range": {
+       "OTIO_SCHEMA": "TimeRange.1",
+       "start_time": {
+        "OTIO_SCHEMA": "RationalTime.1",
+        "value": 60,
+        "rate": 30
+       },
+       "duration": {
+        "OTIO_SCHEMA": "RationalTime.1",
+        "value": 0,
+        "rate": 30
+       }
+      },
+      "style": "Marker"
+     }
+    ],
+    "metadata": {}
+   }
+  }
+ },
+ "29.97": {
+  "xml": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<!DOCTYPE xmeml>\n<xmeml version=\"4\">\n  <sequence id=\"sequence-1\" explodedTracks=\"true\">\n    <name>门店宣传 &amp; 新品</name>\n    <duration>195</duration>\n    <rate>\n      <timebase>30</timebase>\n      <ntsc>TRUE</ntsc>\n    </rate>\n    <timecode>\n      <rate>\n        <timebase>30</timebase>\n        <ntsc>TRUE</ntsc>\n      </rate>\n      <string>00:00:00:00</string>\n      <frame>0</frame>\n      <displayformat>NDF</displayformat>\n    </timecode>\n    <in>-1</in>\n    <out>-1</out>\n    <media>\n      <video>\n        <format>\n          <samplecharacteristics>\n            <rate>\n              <timebase>30</timebase>\n              <ntsc>TRUE</ntsc>\n            </rate>\n            <width>1920</width>\n            <height>1080</height>\n            <anamorphic>FALSE</anamorphic>\n            <pixelaspectratio>square</pixelaspectratio>\n            <fielddominance>none</fielddominance>\n          </samplecharacteristics>\n        </format>\n        <track>\n          <clipitem id=\"clipitem-1\">\n            <name>A</name>\n            <enabled>TRUE</enabled>\n            <duration>300</duration>\n            <rate>\n              <timebase>30</timebase>\n              <ntsc>FALSE</ntsc>\n            </rate>\n            <start>0</start>\n            <end>120</end>\n            <in>60</in>\n            <out>180</out>\n            <alphatype>none</alphatype>\n            <pixelaspectratio>square</pixelaspectratio>\n            <anamorphic>FALSE</anamorphic>\n            <file id=\"file-1\">\n              <name>a.mp4</name>\n              <pathurl>file://localhost/p/%E7%B4%A0%E6%9D%90/a.mp4</pathurl>\n              <rate>\n                <timebase>30</timebase>\n                <ntsc>FALSE</ntsc>\n              </rate>\n              <duration>300</duration>\n              <timecode>\n                <rate>\n                  <timebase>30</timebase>\n                  <ntsc>FALSE</ntsc>\n                </rate>\n                <string>00:00:00:00</string>\n                <frame>0</frame>\n                <displayformat>NDF</displayformat>\n              </timecode>\n              <media>\n                <video>\n                  <samplecharacteristics>\n                    <rate>\n                      <timebase>30</timebase>\n                      <ntsc>FALSE</ntsc>\n                    </rate>\n                    <width>1920</width>\n                    <height>1080</height>\n                    <anamorphic>FALSE</anamorphic>\n                    <pixelaspectratio>square</pixelaspectratio>\n                    <fielddominance>none</fielddominance>\n                  </samplecharacteristics>\n                </video>\n                <audio>\n                  <samplecharacteristics>\n                    <depth>16</depth>\n                    <samplerate>48000</samplerate>\n                  </samplecharacteristics>\n                  <channelcount>2</channelcount>\n                </audio>\n              </media>\n            </file>\n            <link>\n              <linkclipref>clipitem-1</linkclipref>\n              <mediatype>video</mediatype>\n              <trackindex>1</trackindex>\n              <clipindex>1</clipindex>\n            </link>\n            <link>\n              <linkclipref>clipitem-4</linkclipref>\n              <mediatype>audio</mediatype>\n              <trackindex>1</trackindex>\n              <clipindex>1</clipindex>\n              <groupindex>1</groupindex>\n            </link>\n            <link>\n              <linkclipref>clipitem-4-ch2</linkclipref>\n              <mediatype>audio</mediatype>\n              <trackindex>2</trackindex>\n              <clipindex>1</clipindex>\n              <groupindex>1</groupindex>\n            </link>\n          </clipitem>\n          <clipitem id=\"clipitem-2\">\n            <name>B</name>\n            <enabled>TRUE</enabled>\n            <duration>300</duration>\n            <rate>\n              <timebase>25</timebase>\n              <ntsc>FALSE</ntsc>\n            </rate>\n            <start>135</start>\n            <end>195</end>\n            <in>0</in>\n            <out>100</out>\n            <alphatype>none</alphatype>\n            <pixelaspectratio>square</pixelaspectratio>\n            <anamorphic>FALSE</anamorphic>\n            <file id=\"file-2\">\n              <name>b clip.mp4</name>\n              <pathurl>file://localhost/p/%E7%B4%A0%E6%9D%90/b%20clip.mp4</pathurl>\n              <rate>\n                <timebase>25</timebase>\n                <ntsc>FALSE</ntsc>\n              </rate>\n              <duration>300</duration>\n              <timecode>\n                <rate>\n                  <timebase>25</timebase>\n                  <ntsc>FALSE</ntsc>\n                </rate>\n                <string>00:00:00:00</string>\n                <frame>0</frame>\n                <displayformat>NDF</displayformat>\n              </timecode>\n              <media>\n                <video>\n                  <samplecharacteristics>\n                    <rate>\n                      <timebase>25</timebase>\n                      <ntsc>FALSE</ntsc>\n                    </rate>\n                    <width>1280</width>\n                    <height>720</height>\n                    <anamorphic>FALSE</anamorphic>\n                    <pixelaspectratio>square</pixelaspectratio>\n                    <fielddominance>none</fielddominance>\n                  </samplecharacteristics>\n                </video>\n                <audio>\n                  <samplecharacteristics>\n                    <depth>16</depth>\n                    <samplerate>44100</samplerate>\n                  </samplecharacteristics>\n                  <channelcount>1</channelcount>\n                </audio>\n              </media>\n            </file>\n            <filter>\n              <effect>\n                <name>Basic Motion</name>\n                <effectid>basic</effectid>\n                <effectcategory>motion</effectcategory>\n                <effecttype>motion</effecttype>\n                <mediatype>video</mediatype>\n                <parameter>\n                  <parameterid>scale</parameterid>\n                  <name>Scale</name>\n                  <valuemin>0</valuemin>\n                  <valuemax>1000</valuemax>\n                  <value>150</value>\n                </parameter>\n                <parameter>\n                  <parameterid>center</parameterid>\n                  <name>Center</name>\n                  <value>\n                    <horiz>0</horiz>\n                    <vert>0</vert>\n                  </value>\n                </parameter>\n              </effect>\n            </filter>\n            <filter>\n              <effect>\n                <name>Time Remap</name>\n                <effectid>timeremap</effectid>\n                <effectcategory>motion</effectcategory>\n                <effecttype>motion</effecttype>\n                <mediatype>video</mediatype>\n                <parameter authoringApp=\"PremierePro\">\n                  <parameterid>variablespeed</parameterid>\n                  <name>variablespeed</name>\n                  <value>0</value>\n                </parameter>\n                <parameter authoringApp=\"PremierePro\">\n                  <parameterid>speed</parameterid>\n                  <name>speed</name>\n                  <value>200</value>\n                </parameter>\n                <parameter authoringApp=\"PremierePro\">\n                  <parameterid>reverse</parameterid>\n                  <name>reverse</name>\n                  <value>FALSE</value>\n                </parameter>\n                <parameter authoringApp=\"PremierePro\">\n                  <parameterid>frameblending</parameterid>\n                  <name>frameblending</name>\n                  <value>FALSE</value>\n                </parameter>\n              </effect>\n            </filter>\n            <link>\n              <linkclipref>clipitem-2</linkclipref>\n              <mediatype>video</mediatype>\n              <trackindex>1</trackindex>\n              <clipindex>2</clipindex>\n            </link>\n            <link>\n              <linkclipref>clipitem-5</linkclipref>\n              <mediatype>audio</mediatype>\n              <trackindex>1</trackindex>\n              <clipindex>2</clipindex>\n              <groupindex>1</groupindex>\n            </link>\n          </clipitem>\n          <enabled>TRUE</enabled>\n          <locked>FALSE</locked>\n        </track>\n        <track>\n          <clipitem id=\"clipitem-3\">\n            <name>C</name>\n            <enabled>TRUE</enabled>\n            <duration>60</duration>\n            <rate>\n              <timebase>30</timebase>\n              <ntsc>TRUE</ntsc>\n            </rate>\n            <start>30</start>\n            <end>90</end>\n            <in>0</in>\n            <out>60</out>\n            <alphatype>straight</alphatype>\n            <pixelaspectratio>square</pixelaspectratio>\n            <anamorphic>FALSE</anamorphic>\n            <file id=\"file-3\">\n              <name>c.png</name>\n              <pathurl>file://localhost/p/%E7%B4%A0%E6%9D%90/c.png</pathurl>\n              <rate>\n                <timebase>30</timebase>\n                <ntsc>TRUE</ntsc>\n              </rate>\n              <duration>60</duration>\n              <timecode>\n                <rate>\n                  <timebase>30</timebase>\n                  <ntsc>TRUE</ntsc>\n                </rate>\n                <string>00:00:00:00</string>\n                <frame>0</frame>\n                <displayformat>NDF</displayformat>\n              </timecode>\n              <media>\n                <video>\n                  <samplecharacteristics>\n                    <rate>\n                      <timebase>30</timebase>\n                      <ntsc>TRUE</ntsc>\n                    </rate>\n                    <width>1080</width>\n                    <height>1080</height>\n                    <anamorphic>FALSE</anamorphic>\n                    <pixelaspectratio>square</pixelaspectratio>\n                    <fielddominance>none</fielddominance>\n                  </samplecharacteristics>\n                </video>\n              </media>\n            </file>\n            <filter>\n              <effect>\n                <name>Basic Motion</name>\n                <effectid>basic</effectid>\n                <effectcategory>motion</effectcategory>\n                <effecttype>motion</effecttype>\n                <mediatype>video</mediatype>\n                <parameter>\n                  <parameterid>scale</parameterid>\n                  <name>Scale</name>\n                  <valuemin>0</valuemin>\n                  <valuemax>1000</valuemax>\n                  <value>50</value>\n                </parameter>\n                <parameter>\n                  <parameterid>center</parameterid>\n                  <name>Center</name>\n                  <value>\n                    <horiz>0.25</horiz>\n                    <vert>0</vert>\n                  </value>\n                </parameter>\n              </effect>\n            </filter>\n          </clipitem>\n          <enabled>TRUE</enabled>\n          <locked>FALSE</locked>\n        </track>\n      </video>\n      <audio>\n        <numOutputChannels>2</numOutputChannels>\n        <format>\n          <samplecharacteristics>\n            <depth>16</depth>\n            <samplerate>48000</samplerate>\n          </samplecharacteristics>\n        </format>\n        <outputs>\n          <group><index>1</index><numchannels>1</numchannels><downmix>0</downmix><channel><index>1</index></channel></group>\n          <group><index>2</index><numchannels>1</numchannels><downmix>0</downmix><channel><index>2</index></channel></group>\n        </outputs>\n        <track currentExplodedTrackIndex=\"0\" totalExplodedTrackCount=\"2\" premiereTrackType=\"Stereo\">\n          <outputchannelindex>1</outputchannelindex>\n          <clipitem id=\"clipitem-4\" premiereChannelType=\"stereo\">\n            <name>A</name>\n            <enabled>TRUE</enabled>\n            <duration>300</duration>\n            <rate>\n              <timebase>30</timebase>\n              <ntsc>FALSE</ntsc>\n            </rate>\n            <start>0</start>\n            <end>120</end>\n            <in>60</in>\n            <out>180</out>\n            <file id=\"file-1\"/>\n            <sourcetrack>\n              <mediatype>audio</mediatype>\n              <trackindex>1</trackindex>\n            </sourcetrack>\n            <filter>\n              <effect>\n                <name>Audio Levels</name>\n                <effectid>audiolevels</effectid>\n                <effectcategory>audiolevels</effectcategory>\n                <effecttype>audiolevels</effecttype>\n                <mediatype>audio</mediatype>\n                <parameter>\n                  <parameterid>level</parameterid>\n                  <name>Level</name>\n                  <valuemin>0</valuemin>\n                  <valuemax>3.98109</valuemax>\n                  <value>0.5</value>\n                  <keyframe>\n                    <when>60</when>\n                    <value>0</value>\n                  </keyframe>\n                  <keyframe>\n                    <when>66</when>\n                    <value>0.5</value>\n                  </keyframe>\n                  <keyframe>\n                    <when>165</when>\n                    <value>0.5</value>\n                  </keyframe>\n                  <keyframe>\n                    <when>180</when>\n                    <value>0</value>\n                  </keyframe>\n                </parameter>\n              </effect>\n            </filter>\n            <link>\n              <linkclipref>clipitem-1</linkclipref>\n              <mediatype>video</mediatype>\n              <trackindex>1</trackindex>\n              <clipindex>1</clipindex>\n            </link>\n            <link>\n              <linkclipref>clipitem-4</linkclipref>\n              <mediatype>audio</mediatype>\n              <trackindex>1</trackindex>\n              <clipindex>1</clipindex>\n              <groupindex>1</groupindex>\n            </link>\n            <link>\n              <linkclipref>clipitem-4-ch2</linkclipref>\n              <mediatype>audio</mediatype>\n              <trackindex>2</trackindex>\n              <clipindex>1</clipindex>\n              <groupindex>1</groupindex>\n            </link>\n          </clipitem>\n          <clipitem id=\"clipitem-5\" premiereChannelType=\"mono\">\n            <name>B</name>\n            <enabled>TRUE</enabled>\n            <duration>300</duration>\n            <rate>\n              <timebase>25</timebase>\n              <ntsc>FALSE</ntsc>\n            </rate>\n            <start>135</start>\n            <end>195</end>\n            <in>0</in>\n            <out>100</out>\n            <file id=\"file-2\"/>\n            <sourcetrack>\n              <mediatype>audio</mediatype>\n              <trackindex>1</trackindex>\n            </sourcetrack>\n            <filter>\n              <effect>\n                <name>Time Remap</name>\n                <effectid>timeremap</effectid>\n                <effectcategory>motion</effectcategory>\n                <effecttype>motion</effecttype>\n                <mediatype>audio</mediatype>\n                <parameter authoringApp=\"PremierePro\">\n                  <parameterid>variablespeed</parameterid>\n                  <name>variablespeed</name>\n                  <value>0</value>\n                </parameter>\n                <parameter authoringApp=\"PremierePro\">\n                  <parameterid>speed</parameterid>\n                  <name>speed</name>\n                  <value>200</value>\n                </parameter>\n                <parameter authoringApp=\"PremierePro\">\n                  <parameterid>reverse</parameterid>\n                  <name>reverse</name>\n                  <value>FALSE</value>\n                </parameter>\n                <parameter authoringApp=\"PremierePro\">\n                  <parameterid>frameblending</parameterid>\n                  <name>frameblending</name>\n                  <value>FALSE</value>\n                </parameter>\n              </effect>\n            </filter>\n            <link>\n              <linkclipref>clipitem-2</linkclipref>\n              <mediatype>video</mediatype>\n              <trackindex>1</trackindex>\n              <clipindex>2</clipindex>\n            </link>\n            <link>\n              <linkclipref>clipitem-5</linkclipref>\n              <mediatype>audio</mediatype>\n              <trackindex>1</trackindex>\n              <clipindex>2</clipindex>\n              <groupindex>1</groupindex>\n            </link>\n          </clipitem>\n          <enabled>TRUE</enabled>\n          <locked>FALSE</locked>\n        </track>\n        <track currentExplodedTrackIndex=\"1\" totalExplodedTrackCount=\"2\" premiereTrackType=\"Stereo\">\n          <outputchannelindex>2</outputchannelindex>\n          <clipitem id=\"clipitem-4-ch2\" premiereChannelType=\"stereo\">\n            <name>A</name>\n            <enabled>TRUE</enabled>\n            <duration>300</duration>\n            <rate>\n              <timebase>30</timebase>\n              <ntsc>FALSE</ntsc>\n            </rate>\n            <start>0</start>\n            <end>120</end>\n            <in>60</in>\n            <out>180</out>\n            <file id=\"file-1\"/>\n            <sourcetrack>\n              <mediatype>audio</mediatype>\n              <trackindex>2</trackindex>\n            </sourcetrack>\n            <filter>\n              <effect>\n                <name>Audio Levels</name>\n                <effectid>audiolevels</effectid>\n                <effectcategory>audiolevels</effectcategory>\n                <effecttype>audiolevels</effecttype>\n                <mediatype>audio</mediatype>\n                <parameter>\n                  <parameterid>level</parameterid>\n                  <name>Level</name>\n                  <valuemin>0</valuemin>\n                  <valuemax>3.98109</valuemax>\n                  <value>0.5</value>\n                  <keyframe>\n                    <when>60</when>\n                    <value>0</value>\n                  </keyframe>\n                  <keyframe>\n                    <when>66</when>\n                    <value>0.5</value>\n                  </keyframe>\n                  <keyframe>\n                    <when>165</when>\n                    <value>0.5</value>\n                  </keyframe>\n                  <keyframe>\n                    <when>180</when>\n                    <value>0</value>\n                  </keyframe>\n                </parameter>\n              </effect>\n            </filter>\n            <link>\n              <linkclipref>clipitem-1</linkclipref>\n              <mediatype>video</mediatype>\n              <trackindex>1</trackindex>\n              <clipindex>1</clipindex>\n            </link>\n            <link>\n              <linkclipref>clipitem-4</linkclipref>\n              <mediatype>audio</mediatype>\n              <trackindex>1</trackindex>\n              <clipindex>1</clipindex>\n              <groupindex>1</groupindex>\n            </link>\n            <link>\n              <linkclipref>clipitem-4-ch2</linkclipref>\n              <mediatype>audio</mediatype>\n              <trackindex>2</trackindex>\n              <clipindex>1</clipindex>\n              <groupindex>1</groupindex>\n            </link>\n          </clipitem>\n          <enabled>TRUE</enabled>\n          <locked>FALSE</locked>\n        </track>\n        <track currentExplodedTrackIndex=\"0\" totalExplodedTrackCount=\"2\" premiereTrackType=\"Stereo\">\n          <outputchannelindex>1</outputchannelindex>\n          <clipitem id=\"clipitem-6\" premiereChannelType=\"stereo\">\n            <name>M</name>\n            <enabled>TRUE</enabled>\n            <duration>1798</duration>\n            <rate>\n              <timebase>30</timebase>\n              <ntsc>TRUE</ntsc>\n            </rate>\n            <start>0</start>\n            <end>195</end>\n            <in>0</in>\n            <out>195</out>\n            <file id=\"file-4\">\n              <name>music.wav</name>\n              <pathurl>file://localhost/p/%E7%B4%A0%E6%9D%90/music.wav</pathurl>\n              <rate>\n                <timebase>30</timebase>\n                <ntsc>TRUE</ntsc>\n              </rate>\n              <duration>1798</duration>\n              <timecode>\n                <rate>\n                  <timebase>30</timebase>\n                  <ntsc>TRUE</ntsc>\n                </rate>\n                <string>00:00:00:00</string>\n                <frame>0</frame>\n                <displayformat>NDF</displayformat>\n              </timecode>\n              <media>\n                <audio>\n                  <samplecharacteristics>\n                    <depth>16</depth>\n                    <samplerate>48000</samplerate>\n                  </samplecharacteristics>\n                  <channelcount>2</channelcount>\n                </audio>\n              </media>\n            </file>\n            <sourcetrack>\n              <mediatype>audio</mediatype>\n              <trackindex>1</trackindex>\n            </sourcetrack>\n            <filter>\n              <effect>\n                <name>Audio Levels</name>\n                <effectid>audiolevels</effectid>\n                <effectcategory>audiolevels</effectcategory>\n                <effecttype>audiolevels</effecttype>\n                <mediatype>audio</mediatype>\n                <parameter>\n                  <parameterid>level</parameterid>\n                  <name>Level</name>\n                  <valuemin>0</valuemin>\n                  <valuemax>3.98109</valuemax>\n                  <value>0.8</value>\n                  <keyframe>\n                    <when>0</when>\n                    <value>0.8</value>\n                  </keyframe>\n                  <keyframe>\n                    <when>30</when>\n                    <value>0.799556</value>\n                  </keyframe>\n                  <keyframe>\n                    <when>37</when>\n                    <value>0.700296</value>\n                  </keyframe>\n                  <keyframe>\n                    <when>45</when>\n                    <value>0.597334</value>\n                  </keyframe>\n                  <keyframe>\n                    <when>52</when>\n                    <value>0.515975</value>\n                  </keyframe>\n                  <keyframe>\n                    <when>60</when>\n                    <value>0.432454</value>\n                  </keyframe>\n                  <keyframe>\n                    <when>67</when>\n                    <value>0.367216</value>\n                  </keyframe>\n                  <keyframe>\n                    <when>75</when>\n                    <value>0.301103</value>\n                  </keyframe>\n                  <keyframe>\n                    <when>82</when>\n                    <value>0.250209</value>\n                  </keyframe>\n                  <keyframe>\n                    <when>90</when>\n                    <value>0.2</value>\n                  </keyframe>\n                  <keyframe>\n                    <when>195</when>\n                    <value>0.2</value>\n                  </keyframe>\n                </parameter>\n              </effect>\n            </filter>\n            <link>\n              <linkclipref>clipitem-6</linkclipref>\n              <mediatype>audio</mediatype>\n              <trackindex>3</trackindex>\n              <clipindex>1</clipindex>\n              <groupindex>1</groupindex>\n            </link>\n            <link>\n              <linkclipref>clipitem-6-ch2</linkclipref>\n              <mediatype>audio</mediatype>\n              <trackindex>4</trackindex>\n              <clipindex>1</clipindex>\n              <groupindex>1</groupindex>\n            </link>\n          </clipitem>\n          <enabled>TRUE</enabled>\n          <locked>FALSE</locked>\n        </track>\n        <track currentExplodedTrackIndex=\"1\" totalExplodedTrackCount=\"2\" premiereTrackType=\"Stereo\">\n          <outputchannelindex>2</outputchannelindex>\n          <clipitem id=\"clipitem-6-ch2\" premiereChannelType=\"stereo\">\n            <name>M</name>\n            <enabled>TRUE</enabled>\n            <duration>1798</duration>\n            <rate>\n              <timebase>30</timebase>\n              <ntsc>TRUE</ntsc>\n            </rate>\n            <start>0</start>\n            <end>195</end>\n            <in>0</in>\n            <out>195</out>\n            <file id=\"file-4\"/>\n            <sourcetrack>\n              <mediatype>audio</mediatype>\n              <trackindex>2</trackindex>\n            </sourcetrack>\n            <filter>\n              <effect>\n                <name>Audio Levels</name>\n                <effectid>audiolevels</effectid>\n                <effectcategory>audiolevels</effectcategory>\n                <effecttype>audiolevels</effecttype>\n                <mediatype>audio</mediatype>\n                <parameter>\n                  <parameterid>level</parameterid>\n                  <name>Level</name>\n                  <valuemin>0</valuemin>\n                  <valuemax>3.98109</valuemax>\n                  <value>0.8</value>\n                  <keyframe>\n                    <when>0</when>\n                    <value>0.8</value>\n                  </keyframe>\n                  <keyframe>\n                    <when>30</when>\n                    <value>0.799556</value>\n                  </keyframe>\n                  <keyframe>\n                    <when>37</when>\n                    <value>0.700296</value>\n                  </keyframe>\n                  <keyframe>\n                    <when>45</when>\n                    <value>0.597334</value>\n                  </keyframe>\n                  <keyframe>\n                    <when>52</when>\n                    <value>0.515975</value>\n                  </keyframe>\n                  <keyframe>\n                    <when>60</when>\n                    <value>0.432454</value>\n                  </keyframe>\n                  <keyframe>\n                    <when>67</when>\n                    <value>0.367216</value>\n                  </keyframe>\n                  <keyframe>\n                    <when>75</when>\n                    <value>0.301103</value>\n                  </keyframe>\n                  <keyframe>\n                    <when>82</when>\n                    <value>0.250209</value>\n                  </keyframe>\n                  <keyframe>\n                    <when>90</when>\n                    <value>0.2</value>\n                  </keyframe>\n                  <keyframe>\n                    <when>195</when>\n                    <value>0.2</value>\n                  </keyframe>\n                </parameter>\n              </effect>\n            </filter>\n            <link>\n              <linkclipref>clipitem-6</linkclipref>\n              <mediatype>audio</mediatype>\n              <trackindex>3</trackindex>\n              <clipindex>1</clipindex>\n              <groupindex>1</groupindex>\n            </link>\n            <link>\n              <linkclipref>clipitem-6-ch2</linkclipref>\n              <mediatype>audio</mediatype>\n              <trackindex>4</trackindex>\n              <clipindex>1</clipindex>\n              <groupindex>1</groupindex>\n            </link>\n          </clipitem>\n          <enabled>TRUE</enabled>\n          <locked>FALSE</locked>\n        </track>\n      </audio>\n    </media>\n  </sequence>\n</xmeml>\n",
+  "fcpxml": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<!DOCTYPE fcpxml>\n<fcpxml version=\"1.10\">\n  <resources>\n    <format id=\"sequence-format\" frameDuration=\"1001/30000s\" width=\"1920\" height=\"1080\" colorSpace=\"1-1-1 (Rec. 709)\"/>\n    <format id=\"format-file-1\" frameDuration=\"1/30s\" width=\"1920\" height=\"1080\" colorSpace=\"1-1-1 (Rec. 709)\"/>\n    <asset id=\"file-1\" name=\"a.mp4\" start=\"0s\" duration=\"300300/30000s\" hasVideo=\"1\" format=\"format-file-1\" videoSources=\"1\" hasAudio=\"1\" audioSources=\"1\" audioChannels=\"2\" audioRate=\"48000\">\n      <media-rep kind=\"original-media\" src=\"file:///p/%E7%B4%A0%E6%9D%90/a.mp4\"/>\n    </asset>\n    <format id=\"format-file-2\" frameDuration=\"1/25s\" width=\"1280\" height=\"720\" colorSpace=\"1-1-1 (Rec. 709)\"/>\n    <asset id=\"file-2\" name=\"b clip.mp4\" start=\"0s\" duration=\"360360/30000s\" hasVideo=\"1\" format=\"format-file-2\" videoSources=\"1\" hasAudio=\"1\" audioSources=\"1\" audioChannels=\"1\" audioRate=\"44100\">\n      <media-rep kind=\"original-media\" src=\"file:///p/%E7%B4%A0%E6%9D%90/b%20clip.mp4\"/>\n    </asset>\n    <format id=\"format-file-3\" frameDuration=\"1001/30000s\" width=\"1080\" height=\"1080\" colorSpace=\"1-1-1 (Rec. 709)\"/>\n    <asset id=\"file-3\" name=\"c.png\" start=\"0s\" duration=\"60060/30000s\" hasVideo=\"1\" format=\"format-file-3\" videoSources=\"1\">\n      <media-rep kind=\"original-media\" src=\"file:///p/%E7%B4%A0%E6%9D%90/c.png\"/>\n    </asset>\n    <asset id=\"file-4\" name=\"music.wav\" start=\"0s\" duration=\"1799798/30000s\" hasAudio=\"1\" audioSources=\"1\" audioChannels=\"2\" audioRate=\"48000\">\n      <media-rep kind=\"original-media\" src=\"file:///p/%E7%B4%A0%E6%9D%90/music.wav\"/>\n    </asset>\n    <effect id=\"subtitle-title\" name=\"Basic Title\" uid=\".../Titles.localized/Bumper:Opener.localized/Basic Title.localized/Basic Title.moti\"/>\n  </resources>\n  <library>\n    <event name=\"门店宣传 &amp; 新品\">\n      <project name=\"门店宣传 &amp; 新品\">\n        <sequence format=\"sequence-format\" duration=\"195195/30000s\" tcStart=\"0s\" tcFormat=\"NDF\" audioLayout=\"stereo\" audioRate=\"48k\">\n          <spine>\n            <clip format=\"sequence-format\" name=\"A\" lane=\"0\" offset=\"0/30000s\" start=\"60060/30000s\" duration=\"120120/30000s\" enabled=\"1\">\n              <video ref=\"file-1\" name=\"A\" offset=\"60060/30000s\" start=\"60060/30000s\" duration=\"120120/30000s\">\n              <adjust-conform type=\"none\"/>\n              <audio ref=\"file-1\" name=\"A\" lane=\"-1\" offset=\"60060/30000s\" start=\"60060/30000s\" duration=\"120120/30000s\" enabled=\"1\" role=\"OpenFilm A1\">\n                <adjust-volume>\n                  <param name=\"amount\">\n                    <keyframeAnimation>\n                      <keyframe time=\"60060/30000s\" value=\"-120dB\"/>\n                      <keyframe time=\"66066/30000s\" value=\"-6.0206dB\"/>\n                      <keyframe time=\"165165/30000s\" value=\"-6.0206dB\"/>\n                      <keyframe time=\"180180/30000s\" value=\"-120dB\"/>\n                    </keyframeAnimation>\n                  </param>\n                </adjust-volume>\n              </audio>\n              </video>\n              <audio ref=\"file-4\" name=\"M\" lane=\"-2\" offset=\"60060/30000s\" start=\"0/30000s\" duration=\"195195/30000s\" enabled=\"1\" role=\"OpenFilm A2\">\n                <adjust-volume>\n                  <param name=\"amount\">\n                    <keyframeAnimation>\n                      <keyframe time=\"0/30000s\" value=\"-1.9382dB\"/>\n                      <keyframe time=\"30030/30000s\" value=\"-1.943022dB\"/>\n                      <keyframe time=\"37037/30000s\" value=\"-3.094367dB\"/>\n                      <keyframe time=\"45045/30000s\" value=\"-4.475655dB\"/>\n                      <keyframe time=\"52052/30000s\" value=\"-5.747427dB\"/>\n                      <keyframe time=\"60060/30000s\" value=\"-7.281202dB\"/>\n                      <keyframe time=\"67067/30000s\" value=\"-8.701568dB\"/>\n                      <keyframe time=\"75075/30000s\" value=\"-10.425698dB\"/>\n                      <keyframe time=\"82082/30000s\" value=\"-12.033941dB\"/>\n                      <keyframe time=\"90090/30000s\" value=\"-13.9794dB\"/>\n                      <keyframe time=\"195195/30000s\" value=\"-13.9794dB\"/>\n                    </keyframeAnimation>\n                  </param>\n                </adjust-volume>\n              </audio>\n              <clip format=\"sequence-format\" name=\"C\" lane=\"1\" offset=\"90090/30000s\" start=\"0/30000s\" duration=\"60060/30000s\" enabled=\"1\">\n                <video ref=\"file-3\" name=\"C\" offset=\"0/30000s\" start=\"0/30000s\" duration=\"60060/30000s\">\n                <adjust-conform type=\"none\"/>\n                <adjust-transform position=\"44.444444 0\" scale=\"0.5 0.5\"/>\n                </video>\n              </clip>\n              <title ref=\"subtitle-title\" name=\"大家好\" lane=\"2\" offset=\"75075/30000s\" start=\"0s\" duration=\"45045/30000s\" role=\"titles.OpenFilm Subtitles\">\n                <text><text-style ref=\"subtitle-style-1\">大家好</text-style></text>\n                <text-style-def id=\"subtitle-style-1\">\n                  <text-style font=\"Helvetica\" fontSize=\"48\" fontColor=\"1 1 1 1\" strokeColor=\"0 0 0 1\" strokeWidth=\"-2\" shadowColor=\"0 0 0 0.72\" shadowOffset=\"2.4 270\" shadowBlurRadius=\"21.12\" alignment=\"center\"/>\n                </text-style-def>\n                <adjust-transform position=\"0 -40\"/>\n              </title>\n              <title ref=\"subtitle-title\" name=\"欢迎来到星河租车\" lane=\"2\" offset=\"120120/30000s\" start=\"0s\" duration=\"60060/30000s\" role=\"titles.OpenFilm Subtitles\">\n                <text><text-style ref=\"subtitle-style-2\">欢迎来到星河租车</text-style></text>\n                <text-style-def id=\"subtitle-style-2\">\n                  <text-style font=\"Helvetica\" fontSize=\"48\" fontColor=\"1 1 1 1\" strokeColor=\"0 0 0 1\" strokeWidth=\"-2\" shadowColor=\"0 0 0 0.72\" shadowOffset=\"2.4 270\" shadowBlurRadius=\"21.12\" alignment=\"center\"/>\n                </text-style-def>\n                <adjust-transform position=\"0 -40\"/>\n              </title>\n            </clip>\n            <gap name=\"OpenFilm\" offset=\"120120/30000s\" start=\"0s\" duration=\"15015/30000s\">\n            </gap>\n            <clip format=\"sequence-format\" name=\"B\" lane=\"0\" offset=\"135135/30000s\" start=\"0/30000s\" duration=\"60060/30000s\" enabled=\"1\">\n              <video ref=\"file-2\" name=\"B\" offset=\"0/30000s\" start=\"0/30000s\" duration=\"60060/30000s\">\n              <timeMap preservesPitch=\"1\">\n                <timept time=\"0s\" value=\"0s\" interp=\"linear\"/>\n                <timept time=\"180180/30000s\" value=\"360360/30000s\" interp=\"linear\"/>\n              </timeMap>\n              <adjust-conform type=\"none\"/>\n              <adjust-transform position=\"0 0\" scale=\"1.5 1.5\"/>\n              <audio ref=\"file-2\" name=\"B\" lane=\"-1\" offset=\"0/30000s\" start=\"0/30000s\" duration=\"120120/30000s\" enabled=\"1\" role=\"OpenFilm A1\">\n              </audio>\n              </video>\n            </clip>\n          </spine>\n        </sequence>\n      </project>\n    </event>\n  </library>\n</fcpxml>\n",
+  "otio": {
+   "OTIO_SCHEMA": "Timeline.1",
+   "name": "门店宣传 & 新品",
+   "global_start_time": {
+    "OTIO_SCHEMA": "RationalTime.1",
+    "value": 0,
+    "rate": 29.97002997002997
+   },
+   "source_range": null,
+   "markers": [
+    {
+     "OTIO_SCHEMA": "Marker.1",
+     "name": "检查",
+     "comment": "检查",
+     "colors": "Red",
+     "metadata": {
+      "openfilm": {
+       "id": "m1"
+      }
+     },
+     "marked_range": {
+      "OTIO_SCHEMA": "TimeRange.1",
+      "start_time": {
+       "OTIO_SCHEMA": "RationalTime.1",
+       "value": 60,
+       "rate": 29.97002997002997
+      },
+      "duration": {
+       "OTIO_SCHEMA": "RationalTime.1",
+       "value": 0,
+       "rate": 29.97002997002997
+      }
+     },
+     "style": "Marker"
+    }
+   ],
+   "metadata": {
+    "openfilm": {
+     "stage": {
+      "w": 1920,
+      "h": 1080
+     },
+     "fps": 29.97002997002997
+    }
+   },
+   "tracks": {
+    "OTIO_SCHEMA": "Stack.1",
+    "name": "Tracks",
+    "children": [
+     {
+      "OTIO_SCHEMA": "Track.1",
+      "name": "Track 2",
+      "kind": "Video",
+      "enabled": true,
+      "children": [
+       {
+        "OTIO_SCHEMA": "Clip.2",
+        "name": "A",
+        "enabled": true,
+        "active_media_reference_key": "MAIN",
+        "media_references": {
+         "MAIN": {
+          "OTIO_SCHEMA": "ExternalReference.1",
+          "target_url": "/p/素材/a.mp4",
+          "available_range": {
+           "OTIO_SCHEMA": "TimeRange.1",
+           "start_time": {
+            "OTIO_SCHEMA": "RationalTime.1",
+            "value": 0,
+            "rate": 30
+           },
+           "duration": {
+            "OTIO_SCHEMA": "RationalTime.1",
+            "value": 300,
+            "rate": 30
+           }
+          },
+          "media_reference_mask": null,
+          "metadata": {}
+         }
+        },
+        "source_range": {
+         "OTIO_SCHEMA": "TimeRange.1",
+         "start_time": {
+          "OTIO_SCHEMA": "RationalTime.1",
+          "value": 60,
+          "rate": 30
+         },
+         "duration": {
+          "OTIO_SCHEMA": "RationalTime.1",
+          "value": 120,
+          "rate": 30
+         }
+        },
+        "effects": [],
+        "markers": [],
+        "metadata": {
+         "openfilm": {
+          "link_group": "footage-A",
+          "enabled": true
+         }
+        }
+       },
+       {
+        "OTIO_SCHEMA": "Gap.1",
+        "name": "Gap",
+        "enabled": true,
+        "source_range": {
+         "OTIO_SCHEMA": "TimeRange.1",
+         "start_time": {
+          "OTIO_SCHEMA": "RationalTime.1",
+          "value": 0,
+          "rate": 29.97002997002997
+         },
+         "duration": {
+          "OTIO_SCHEMA": "RationalTime.1",
+          "value": 15,
+          "rate": 29.97002997002997
+         }
+        },
+        "metadata": {}
+       },
+       {
+        "OTIO_SCHEMA": "Clip.2",
+        "name": "B",
+        "enabled": true,
+        "active_media_reference_key": "MAIN",
+        "media_references": {
+         "MAIN": {
+          "OTIO_SCHEMA": "ExternalReference.1",
+          "target_url": "/p/素材/b clip.mp4",
+          "available_range": {
+           "OTIO_SCHEMA": "TimeRange.1",
+           "start_time": {
+            "OTIO_SCHEMA": "RationalTime.1",
+            "value": 0,
+            "rate": 25
+           },
+           "duration": {
+            "OTIO_SCHEMA": "RationalTime.1",
+            "value": 300,
+            "rate": 25
+           }
+          },
+          "media_reference_mask": null,
+          "metadata": {}
+         }
+        },
+        "source_range": {
+         "OTIO_SCHEMA": "TimeRange.1",
+         "start_time": {
+          "OTIO_SCHEMA": "RationalTime.1",
+          "value": 0,
+          "rate": 25
+         },
+         "duration": {
+          "OTIO_SCHEMA": "RationalTime.1",
+          "value": 50,
+          "rate": 25
+         }
+        },
+        "effects": [
+         {
+          "OTIO_SCHEMA": "LinearTimeWarp.1",
+          "name": "OpenFilm speed",
+          "enabled": true,
+          "time_scalar": 2
+         }
+        ],
+        "markers": [],
+        "metadata": {
+         "openfilm": {
+          "motion": {
+           "scale": 150,
+           "center": {
+            "h": 0,
+            "v": 0
+           }
+          },
+          "link_group": "footage-B",
+          "enabled": true,
+          "speed": 2
+         }
+        }
+       }
+      ],
+      "markers": [],
+      "metadata": {
+       "openfilm": {
+        "enabled": true,
+        "source_track": 1
+       }
+      }
+     },
+     {
+      "OTIO_SCHEMA": "Track.1",
+      "name": "Track 1",
+      "kind": "Video",
+      "enabled": true,
+      "children": [
+       {
+        "OTIO_SCHEMA": "Gap.1",
+        "name": "Gap",
+        "enabled": true,
+        "source_range": {
+         "OTIO_SCHEMA": "TimeRange.1",
+         "start_time": {
+          "OTIO_SCHEMA": "RationalTime.1",
+          "value": 0,
+          "rate": 29.97002997002997
+         },
+         "duration": {
+          "OTIO_SCHEMA": "RationalTime.1",
+          "value": 30,
+          "rate": 29.97002997002997
+         }
+        },
+        "metadata": {}
+       },
+       {
+        "OTIO_SCHEMA": "Clip.2",
+        "name": "C",
+        "enabled": true,
+        "active_media_reference_key": "MAIN",
+        "media_references": {
+         "MAIN": {
+          "OTIO_SCHEMA": "ExternalReference.1",
+          "target_url": "/p/素材/c.png",
+          "available_range": {
+           "OTIO_SCHEMA": "TimeRange.1",
+           "start_time": {
+            "OTIO_SCHEMA": "RationalTime.1",
+            "value": 0,
+            "rate": 29.97002997002997
+           },
+           "duration": {
+            "OTIO_SCHEMA": "RationalTime.1",
+            "value": 60,
+            "rate": 29.97002997002997
+           }
+          },
+          "media_reference_mask": null,
+          "metadata": {}
+         }
+        },
+        "source_range": {
+         "OTIO_SCHEMA": "TimeRange.1",
+         "start_time": {
+          "OTIO_SCHEMA": "RationalTime.1",
+          "value": 0,
+          "rate": 29.97002997002997
+         },
+         "duration": {
+          "OTIO_SCHEMA": "RationalTime.1",
+          "value": 60,
+          "rate": 29.97002997002997
+         }
+        },
+        "effects": [],
+        "markers": [],
+        "metadata": {
+         "openfilm": {
+          "motion": {
+           "scale": 50,
+           "center": {
+            "h": 0.25,
+            "v": 0
+           }
+          },
+          "enabled": true
+         }
+        }
+       }
+      ],
+      "markers": [],
+      "metadata": {
+       "openfilm": {
+        "enabled": true,
+        "source_track": 0
+       }
+      }
+     },
+     {
+      "OTIO_SCHEMA": "Track.1",
+      "name": "A1",
+      "kind": "Audio",
+      "enabled": true,
+      "children": [
+       {
+        "OTIO_SCHEMA": "Clip.2",
+        "name": "A",
+        "enabled": true,
+        "active_media_reference_key": "MAIN",
+        "media_references": {
+         "MAIN": {
+          "OTIO_SCHEMA": "ExternalReference.1",
+          "target_url": "/p/素材/a.mp4",
+          "available_range": {
+           "OTIO_SCHEMA": "TimeRange.1",
+           "start_time": {
+            "OTIO_SCHEMA": "RationalTime.1",
+            "value": 0,
+            "rate": 30
+           },
+           "duration": {
+            "OTIO_SCHEMA": "RationalTime.1",
+            "value": 300,
+            "rate": 30
+           }
+          },
+          "media_reference_mask": null,
+          "metadata": {}
+         }
+        },
+        "source_range": {
+         "OTIO_SCHEMA": "TimeRange.1",
+         "start_time": {
+          "OTIO_SCHEMA": "RationalTime.1",
+          "value": 60,
+          "rate": 30
+         },
+         "duration": {
+          "OTIO_SCHEMA": "RationalTime.1",
+          "value": 120,
+          "rate": 30
+         }
+        },
+        "effects": [],
+        "markers": [],
+        "metadata": {
+         "openfilm": {
+          "gain": 0.5,
+          "levels": [
+           {
+            "when": 0,
+            "value": 0
+           },
+           {
+            "when": 6,
+            "value": 0.5
+           },
+           {
+            "when": 105,
+            "value": 0.5
+           },
+           {
+            "when": 120,
+            "value": 0
+           }
+          ],
+          "link_group": "footage-A",
+          "enabled": true
+         }
+        }
+       },
+       {
+        "OTIO_SCHEMA": "Gap.1",
+        "name": "Gap",
+        "enabled": true,
+        "source_range": {
+         "OTIO_SCHEMA": "TimeRange.1",
+         "start_time": {
+          "OTIO_SCHEMA": "RationalTime.1",
+          "value": 0,
+          "rate": 29.97002997002997
+         },
+         "duration": {
+          "OTIO_SCHEMA": "RationalTime.1",
+          "value": 15,
+          "rate": 29.97002997002997
+         }
+        },
+        "metadata": {}
+       },
+       {
+        "OTIO_SCHEMA": "Clip.2",
+        "name": "B",
+        "enabled": true,
+        "active_media_reference_key": "MAIN",
+        "media_references": {
+         "MAIN": {
+          "OTIO_SCHEMA": "ExternalReference.1",
+          "target_url": "/p/素材/b clip.mp4",
+          "available_range": {
+           "OTIO_SCHEMA": "TimeRange.1",
+           "start_time": {
+            "OTIO_SCHEMA": "RationalTime.1",
+            "value": 0,
+            "rate": 25
+           },
+           "duration": {
+            "OTIO_SCHEMA": "RationalTime.1",
+            "value": 300,
+            "rate": 25
+           }
+          },
+          "media_reference_mask": null,
+          "metadata": {}
+         }
+        },
+        "source_range": {
+         "OTIO_SCHEMA": "TimeRange.1",
+         "start_time": {
+          "OTIO_SCHEMA": "RationalTime.1",
+          "value": 0,
+          "rate": 25
+         },
+         "duration": {
+          "OTIO_SCHEMA": "RationalTime.1",
+          "value": 50,
+          "rate": 25
+         }
+        },
+        "effects": [
+         {
+          "OTIO_SCHEMA": "LinearTimeWarp.1",
+          "name": "OpenFilm speed",
+          "enabled": true,
+          "time_scalar": 2
+         }
+        ],
+        "markers": [],
+        "metadata": {
+         "openfilm": {
+          "link_group": "footage-B",
+          "enabled": true,
+          "speed": 2
+         }
+        }
+       }
+      ],
+      "markers": [],
+      "metadata": {
+       "openfilm": {
+        "enabled": true,
+        "source_track": 1
+       }
+      }
+     },
+     {
+      "OTIO_SCHEMA": "Track.1",
+      "name": "A2",
+      "kind": "Audio",
+      "enabled": true,
+      "children": [
+       {
+        "OTIO_SCHEMA": "Clip.2",
+        "name": "M",
+        "enabled": true,
+        "active_media_reference_key": "MAIN",
+        "media_references": {
+         "MAIN": {
+          "OTIO_SCHEMA": "ExternalReference.1",
+          "target_url": "/p/素材/music.wav",
+          "available_range": {
+           "OTIO_SCHEMA": "TimeRange.1",
+           "start_time": {
+            "OTIO_SCHEMA": "RationalTime.1",
+            "value": 0,
+            "rate": 29.97002997002997
+           },
+           "duration": {
+            "OTIO_SCHEMA": "RationalTime.1",
+            "value": 1798,
+            "rate": 29.97002997002997
+           }
+          },
+          "media_reference_mask": null,
+          "metadata": {}
+         }
+        },
+        "source_range": {
+         "OTIO_SCHEMA": "TimeRange.1",
+         "start_time": {
+          "OTIO_SCHEMA": "RationalTime.1",
+          "value": 0,
+          "rate": 29.97002997002997
+         },
+         "duration": {
+          "OTIO_SCHEMA": "RationalTime.1",
+          "value": 195,
+          "rate": 29.97002997002997
+         }
+        },
+        "effects": [],
+        "markers": [],
+        "metadata": {
+         "openfilm": {
+          "gain": 0.8,
+          "levels": [
+           {
+            "when": 0,
+            "value": 0.8
+           },
+           {
+            "when": 30,
+            "value": 0.799556
+           },
+           {
+            "when": 37,
+            "value": 0.700296
+           },
+           {
+            "when": 45,
+            "value": 0.597334
+           },
+           {
+            "when": 52,
+            "value": 0.515975
+           },
+           {
+            "when": 60,
+            "value": 0.432454
+           },
+           {
+            "when": 67,
+            "value": 0.367216
+           },
+           {
+            "when": 75,
+            "value": 0.301103
+           },
+           {
+            "when": 82,
+            "value": 0.250209
+           },
+           {
+            "when": 90,
+            "value": 0.2
+           },
+           {
+            "when": 195,
+            "value": 0.2
+           }
+          ],
+          "enabled": true
+         }
+        }
+       }
+      ],
+      "markers": [],
+      "metadata": {
+       "openfilm": {
+        "enabled": true,
+        "source_track": 2
+       }
+      }
+     }
+    ],
+    "markers": [
+     {
+      "OTIO_SCHEMA": "Marker.1",
+      "name": "检查",
+      "comment": "检查",
+      "colors": "Red",
+      "metadata": {
+       "openfilm": {
+        "id": "m1"
+       }
+      },
+      "marked_range": {
+       "OTIO_SCHEMA": "TimeRange.1",
+       "start_time": {
+        "OTIO_SCHEMA": "RationalTime.1",
+        "value": 60,
+        "rate": 29.97002997002997
+       },
+       "duration": {
+        "OTIO_SCHEMA": "RationalTime.1",
+        "value": 0,
+        "rate": 29.97002997002997
+       }
+      },
+      "style": "Marker"
+     }
+    ],
+    "metadata": {}
+   }
+  }
+ }
+}

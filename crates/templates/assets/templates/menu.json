@@ -1,0 +1,2071 @@
+{
+  "id": "menu",
+  "name": "招牌三道菜",
+  "group": "food",
+  "about": "酒红底配金线，竖排大字，一道菜一个价",
+  "stage": {
+    "w": 1080.0,
+    "h": 1920.0
+  },
+  "music": {
+    "id": "music/downtown-boogie",
+    "file": "community-music-downtown-boogie.m4a",
+    "license": "CC0-1.0",
+    "beat": 0.5714,
+    "from": 4.015
+  },
+  "beats": 27.0,
+  "cover": 9.1,
+  "themes": [
+    {
+      "name": "默认",
+      "vars": {
+        "a": "#f3c969",
+        "b": "#f3c969",
+        "bg": "#000000",
+        "font": "song",
+        "ink": "#fff3dc"
+      }
+    }
+  ],
+  "placeholder": [
+    "#8a2a22",
+    "#a43c30",
+    "#c25a45",
+    "#ffe1ad"
+  ],
+  "fields": [
+    {
+      "id": "p1.1",
+      "label": "店里卖什么",
+      "default": "招牌三道",
+      "max_len": 10
+    },
+    {
+      "id": "p1.2",
+      "label": "一句话",
+      "default": "来了必点",
+      "max_len": 10
+    },
+    {
+      "id": "p2.1",
+      "label": "菜名",
+      "default": "老汤牛肉面",
+      "max_len": 11
+    },
+    {
+      "id": "p2.2",
+      "label": "一句话",
+      "default": "一碗顶饱",
+      "max_len": 10
+    },
+    {
+      "id": "p2.3",
+      "label": "价格",
+      "default": "28 元",
+      "max_len": 10
+    },
+    {
+      "id": "p3.1",
+      "label": "菜名",
+      "default": "灌汤蒸饺",
+      "max_len": 10
+    },
+    {
+      "id": "p3.2",
+      "label": "一句话",
+      "default": "现包现蒸",
+      "max_len": 10
+    },
+    {
+      "id": "p3.3",
+      "label": "价格",
+      "default": "22 元",
+      "max_len": 10
+    },
+    {
+      "id": "p4.1",
+      "label": "菜名",
+      "default": "草莓奶油塔",
+      "max_len": 11
+    },
+    {
+      "id": "p4.2",
+      "label": "一句话",
+      "default": "饭后来一块",
+      "max_len": 11
+    },
+    {
+      "id": "p4.3",
+      "label": "价格",
+      "default": "18 元",
+      "max_len": 10
+    },
+    {
+      "id": "p5.1",
+      "label": "大字",
+      "default": "报暗号送小菜",
+      "max_len": 13
+    },
+    {
+      "id": "p5.2",
+      "label": "店名地址",
+      "default": "店名 · 某某路 88 号",
+      "max_len": 26
+    },
+    {
+      "id": "p5.3",
+      "label": "电话",
+      "default": "138 0000 0000",
+      "max_len": 26
+    }
+  ],
+  "slots": [
+    {
+      "label": "画面 1",
+      "start": 0.0,
+      "beats": 6.0,
+      "fit": "cover"
+    },
+    {
+      "label": "画面 2",
+      "start": 6.0,
+      "beats": 5.0,
+      "fit": "cover"
+    },
+    {
+      "label": "画面 3",
+      "start": 11.0,
+      "beats": 5.0,
+      "fit": "cover"
+    },
+    {
+      "label": "画面 4",
+      "start": 16.0,
+      "beats": 5.0,
+      "fit": "cover"
+    },
+    {
+      "label": "画面 5",
+      "start": 21.0,
+      "beats": 6.0,
+      "fit": "cover"
+    }
+  ],
+  "clips": [
+    {
+      "track": 0,
+      "start": 0.0,
+      "beats": 6.0,
+      "name": "文字·店里卖什么",
+      "body": {
+        "type": "layer",
+        "root": {
+          "kind": {
+            "type": "box"
+          },
+          "layout": {
+            "abs": true,
+            "width": 1080.0,
+            "height": 1920.0
+          },
+          "look": {
+            "clip_children": true
+          },
+          "anims": [
+            {
+              "name": "bye",
+              "delay": {
+                "secs": -0.18,
+                "len": 1.0
+              },
+              "dur": {
+                "secs": 0.18
+              },
+              "ease": [
+                0.42,
+                0.0,
+                1.0,
+                1.0
+              ],
+              "hold_after": true,
+              "keys": [
+                {
+                  "at": 1.0,
+                  "opacity": 0.0
+                }
+              ]
+            }
+          ],
+          "children": [
+            {
+              "kind": {
+                "type": "box"
+              },
+              "layout": {
+                "abs": true,
+                "left": 0.0,
+                "top": 0.0,
+                "right": 0.0,
+                "bottom": 0.0
+              },
+              "look": {
+                "fill": [
+                  {
+                    "paint": {
+                      "type": "solid",
+                      "color": "#3c080680"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "kind": {
+                "type": "box"
+              },
+              "layout": {
+                "abs": true,
+                "left": 0.0,
+                "top": 360.0,
+                "right": 0.0,
+                "flow": "column",
+                "align": "center"
+              },
+              "children": [
+                {
+                  "kind": {
+                    "type": "text",
+                    "text": "招牌三道",
+                    "field": "p1.1"
+                  },
+                  "layout": {
+                    "hug": true
+                  },
+                  "text": {
+                    "font": "$font",
+                    "size": 230.0,
+                    "weight": 900,
+                    "color": "$ink",
+                    "shadows": [
+                      {
+                        "x": 0.0,
+                        "y": "0.03em",
+                        "blur": "0.14em",
+                        "color": "#00000080"
+                      }
+                    ],
+                    "spacing": "0.1em",
+                    "line_height": 1.1,
+                    "vertical": true,
+                    "align": "center",
+                    "max_h": 1150.0
+                  },
+                  "anims": [
+                    {
+                      "name": "wu",
+                      "dur": {
+                        "secs": 0.55
+                      },
+                      "ease": [
+                        0.7,
+                        0.0,
+                        0.2,
+                        1.0
+                      ],
+                      "hold_before": true,
+                      "hold_after": true,
+                      "keys": [
+                        {
+                          "at": 0.0,
+                          "clip": {
+                            "type": "inset",
+                            "sides": [
+                              "100%",
+                              "-10%",
+                              "-10%",
+                              "-10%"
+                            ]
+                          }
+                        },
+                        {
+                          "at": 1.0,
+                          "clip": {
+                            "type": "inset",
+                            "sides": [
+                              "-10%",
+                              "-10%",
+                              "-10%",
+                              "-10%"
+                            ]
+                          }
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "kind": {
+                "type": "box"
+              },
+              "layout": {
+                "abs": true,
+                "left": 0.0,
+                "top": 1600.0,
+                "right": 0.0,
+                "flow": "column",
+                "align": "center"
+              },
+              "children": [
+                {
+                  "kind": {
+                    "type": "text",
+                    "text": "来了必点",
+                    "field": "p1.2"
+                  },
+                  "layout": {
+                    "hug": true
+                  },
+                  "text": {
+                    "font": "$font",
+                    "size": 56.0,
+                    "weight": 400,
+                    "color": "$a",
+                    "spacing": "0.16em",
+                    "line_height": 1.16,
+                    "align": "center",
+                    "max_w": 920.0
+                  },
+                  "anims": [
+                    {
+                      "name": "up",
+                      "delay": {
+                        "secs": 0.5
+                      },
+                      "dur": {
+                        "secs": 0.55
+                      },
+                      "ease": [
+                        0.16,
+                        0.84,
+                        0.3,
+                        1.0
+                      ],
+                      "hold_before": true,
+                      "hold_after": true,
+                      "keys": [
+                        {
+                          "at": 0.0,
+                          "opacity": 0.0,
+                          "translate": [
+                            0.0,
+                            70.0
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "track": 0,
+      "start": 6.0,
+      "beats": 5.0,
+      "name": "文字·菜名",
+      "body": {
+        "type": "layer",
+        "root": {
+          "kind": {
+            "type": "box"
+          },
+          "layout": {
+            "abs": true,
+            "width": 1080.0,
+            "height": 1920.0
+          },
+          "look": {
+            "clip_children": true
+          },
+          "anims": [
+            {
+              "name": "bye",
+              "delay": {
+                "secs": -0.18,
+                "len": 1.0
+              },
+              "dur": {
+                "secs": 0.18
+              },
+              "ease": [
+                0.42,
+                0.0,
+                1.0,
+                1.0
+              ],
+              "hold_after": true,
+              "keys": [
+                {
+                  "at": 1.0,
+                  "opacity": 0.0
+                }
+              ]
+            }
+          ],
+          "children": [
+            {
+              "kind": {
+                "type": "text",
+                "text": "老汤牛肉面",
+                "field": "p2.1"
+              },
+              "layout": {
+                "abs": true,
+                "top": 300.0,
+                "right": 100.0,
+                "hug": true
+              },
+              "text": {
+                "font": "$font",
+                "size": 168.0,
+                "weight": 900,
+                "color": "$ink",
+                "spacing": "0.08em",
+                "line_height": 1.1,
+                "vertical": true,
+                "max_h": 900.0
+              },
+              "anims": [
+                {
+                  "name": "wu",
+                  "dur": {
+                    "secs": 0.55
+                  },
+                  "ease": [
+                    0.7,
+                    0.0,
+                    0.2,
+                    1.0
+                  ],
+                  "hold_before": true,
+                  "hold_after": true,
+                  "keys": [
+                    {
+                      "at": 0.0,
+                      "clip": {
+                        "type": "inset",
+                        "sides": [
+                          "100%",
+                          "-10%",
+                          "-10%",
+                          "-10%"
+                        ]
+                      }
+                    },
+                    {
+                      "at": 1.0,
+                      "clip": {
+                        "type": "inset",
+                        "sides": [
+                          "-10%",
+                          "-10%",
+                          "-10%",
+                          "-10%"
+                        ]
+                      }
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "kind": {
+                "type": "text",
+                "text": "一碗顶饱",
+                "field": "p2.2"
+              },
+              "layout": {
+                "abs": true,
+                "top": 1290.0,
+                "right": 132.0,
+                "hug": true
+              },
+              "text": {
+                "font": "$font",
+                "size": 50.0,
+                "weight": 400,
+                "color": "$a",
+                "spacing": "0.14em",
+                "line_height": 1.16,
+                "vertical": true,
+                "max_h": 440.0
+              },
+              "anims": [
+                {
+                  "name": "fd",
+                  "delay": {
+                    "secs": 0.25
+                  },
+                  "dur": {
+                    "secs": 0.5
+                  },
+                  "ease": [
+                    0.0,
+                    0.0,
+                    1.0,
+                    1.0
+                  ],
+                  "hold_before": true,
+                  "hold_after": true,
+                  "keys": [
+                    {
+                      "at": 0.0,
+                      "opacity": 0.0
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "kind": {
+                "type": "box"
+              },
+              "layout": {
+                "abs": true,
+                "left": 70.0,
+                "top": 1380.0
+              },
+              "anims": [
+                {
+                  "name": "st",
+                  "delay": {
+                    "secs": 0.5
+                  },
+                  "dur": {
+                    "secs": 0.4
+                  },
+                  "ease": [
+                    0.16,
+                    0.84,
+                    0.3,
+                    1.0
+                  ],
+                  "hold_before": true,
+                  "hold_after": true,
+                  "keys": [
+                    {
+                      "at": 0.0,
+                      "opacity": 0.0,
+                      "scale": [
+                        1.8,
+                        1.8
+                      ]
+                    },
+                    {
+                      "at": 0.6,
+                      "opacity": 1.0,
+                      "scale": [
+                        0.94,
+                        0.94
+                      ]
+                    }
+                  ]
+                }
+              ],
+              "children": [
+                {
+                  "kind": {
+                    "type": "box"
+                  },
+                  "layout": {
+                    "width": 270.0,
+                    "height": 270.0,
+                    "flow": "stack",
+                    "align": "center",
+                    "justify": "center"
+                  },
+                  "look": {
+                    "fill": [
+                      {
+                        "paint": {
+                          "type": "solid",
+                          "color": "$a"
+                        }
+                      }
+                    ],
+                    "radius": [
+                      "50%",
+                      "50%",
+                      "50%",
+                      "50%"
+                    ],
+                    "shadows": [
+                      {
+                        "x": 0.0,
+                        "y": 16.0,
+                        "blur": 40.0,
+                        "color": "#00000059"
+                      }
+                    ]
+                  },
+                  "children": [
+                    {
+                      "kind": {
+                        "type": "text",
+                        "text": "28 元",
+                        "field": "p2.3"
+                      },
+                      "layout": {
+                        "hug": true
+                      },
+                      "text": {
+                        "font": "num",
+                        "size": 88.0,
+                        "weight": 700,
+                        "color": "#6a130f",
+                        "line_height": 1.16,
+                        "max_w": 220.0
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "track": 0,
+      "start": 11.0,
+      "beats": 5.0,
+      "name": "文字·菜名",
+      "body": {
+        "type": "layer",
+        "root": {
+          "kind": {
+            "type": "box"
+          },
+          "layout": {
+            "abs": true,
+            "width": 1080.0,
+            "height": 1920.0
+          },
+          "look": {
+            "clip_children": true
+          },
+          "anims": [
+            {
+              "name": "bye",
+              "delay": {
+                "secs": -0.18,
+                "len": 1.0
+              },
+              "dur": {
+                "secs": 0.18
+              },
+              "ease": [
+                0.42,
+                0.0,
+                1.0,
+                1.0
+              ],
+              "hold_after": true,
+              "keys": [
+                {
+                  "at": 1.0,
+                  "opacity": 0.0
+                }
+              ]
+            }
+          ],
+          "children": [
+            {
+              "kind": {
+                "type": "text",
+                "text": "灌汤蒸饺",
+                "field": "p3.1"
+              },
+              "layout": {
+                "abs": true,
+                "left": 110.0,
+                "top": 300.0,
+                "hug": true
+              },
+              "text": {
+                "font": "$font",
+                "size": 168.0,
+                "weight": 900,
+                "color": "$ink",
+                "spacing": "0.08em",
+                "line_height": 1.1,
+                "vertical": true,
+                "max_h": 900.0
+              },
+              "anims": [
+                {
+                  "name": "wu",
+                  "dur": {
+                    "secs": 0.55
+                  },
+                  "ease": [
+                    0.7,
+                    0.0,
+                    0.2,
+                    1.0
+                  ],
+                  "hold_before": true,
+                  "hold_after": true,
+                  "keys": [
+                    {
+                      "at": 0.0,
+                      "clip": {
+                        "type": "inset",
+                        "sides": [
+                          "100%",
+                          "-10%",
+                          "-10%",
+                          "-10%"
+                        ]
+                      }
+                    },
+                    {
+                      "at": 1.0,
+                      "clip": {
+                        "type": "inset",
+                        "sides": [
+                          "-10%",
+                          "-10%",
+                          "-10%",
+                          "-10%"
+                        ]
+                      }
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "kind": {
+                "type": "text",
+                "text": "现包现蒸",
+                "field": "p3.2"
+              },
+              "layout": {
+                "abs": true,
+                "left": 142.0,
+                "top": 1290.0,
+                "hug": true
+              },
+              "text": {
+                "font": "$font",
+                "size": 50.0,
+                "weight": 400,
+                "color": "$a",
+                "spacing": "0.14em",
+                "line_height": 1.16,
+                "vertical": true,
+                "max_h": 440.0
+              },
+              "anims": [
+                {
+                  "name": "fd",
+                  "delay": {
+                    "secs": 0.25
+                  },
+                  "dur": {
+                    "secs": 0.5
+                  },
+                  "ease": [
+                    0.0,
+                    0.0,
+                    1.0,
+                    1.0
+                  ],
+                  "hold_before": true,
+                  "hold_after": true,
+                  "keys": [
+                    {
+                      "at": 0.0,
+                      "opacity": 0.0
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "kind": {
+                "type": "box"
+              },
+              "layout": {
+                "abs": true,
+                "top": 1380.0,
+                "right": 70.0
+              },
+              "anims": [
+                {
+                  "name": "st",
+                  "delay": {
+                    "secs": 0.5
+                  },
+                  "dur": {
+                    "secs": 0.4
+                  },
+                  "ease": [
+                    0.16,
+                    0.84,
+                    0.3,
+                    1.0
+                  ],
+                  "hold_before": true,
+                  "hold_after": true,
+                  "keys": [
+                    {
+                      "at": 0.0,
+                      "opacity": 0.0,
+                      "scale": [
+                        1.8,
+                        1.8
+                      ]
+                    },
+                    {
+                      "at": 0.6,
+                      "opacity": 1.0,
+                      "scale": [
+                        0.94,
+                        0.94
+                      ]
+                    }
+                  ]
+                }
+              ],
+              "children": [
+                {
+                  "kind": {
+                    "type": "box"
+                  },
+                  "layout": {
+                    "width": 270.0,
+                    "height": 270.0,
+                    "flow": "stack",
+                    "align": "center",
+                    "justify": "center"
+                  },
+                  "look": {
+                    "fill": [
+                      {
+                        "paint": {
+                          "type": "solid",
+                          "color": "$a"
+                        }
+                      }
+                    ],
+                    "radius": [
+                      "50%",
+                      "50%",
+                      "50%",
+                      "50%"
+                    ],
+                    "shadows": [
+                      {
+                        "x": 0.0,
+                        "y": 16.0,
+                        "blur": 40.0,
+                        "color": "#00000059"
+                      }
+                    ]
+                  },
+                  "children": [
+                    {
+                      "kind": {
+                        "type": "text",
+                        "text": "22 元",
+                        "field": "p3.3"
+                      },
+                      "layout": {
+                        "hug": true
+                      },
+                      "text": {
+                        "font": "num",
+                        "size": 88.0,
+                        "weight": 700,
+                        "color": "#6a130f",
+                        "line_height": 1.16,
+                        "max_w": 220.0
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "track": 0,
+      "start": 16.0,
+      "beats": 5.0,
+      "name": "文字·菜名",
+      "body": {
+        "type": "layer",
+        "root": {
+          "kind": {
+            "type": "box"
+          },
+          "layout": {
+            "abs": true,
+            "width": 1080.0,
+            "height": 1920.0
+          },
+          "look": {
+            "clip_children": true
+          },
+          "anims": [
+            {
+              "name": "bye",
+              "delay": {
+                "secs": -0.18,
+                "len": 1.0
+              },
+              "dur": {
+                "secs": 0.18
+              },
+              "ease": [
+                0.42,
+                0.0,
+                1.0,
+                1.0
+              ],
+              "hold_after": true,
+              "keys": [
+                {
+                  "at": 1.0,
+                  "opacity": 0.0
+                }
+              ]
+            }
+          ],
+          "children": [
+            {
+              "kind": {
+                "type": "text",
+                "text": "草莓奶油塔",
+                "field": "p4.1"
+              },
+              "layout": {
+                "abs": true,
+                "top": 300.0,
+                "right": 100.0,
+                "hug": true
+              },
+              "text": {
+                "font": "$font",
+                "size": 168.0,
+                "weight": 900,
+                "color": "$ink",
+                "spacing": "0.08em",
+                "line_height": 1.1,
+                "vertical": true,
+                "max_h": 900.0
+              },
+              "anims": [
+                {
+                  "name": "wu",
+                  "dur": {
+                    "secs": 0.55
+                  },
+                  "ease": [
+                    0.7,
+                    0.0,
+                    0.2,
+                    1.0
+                  ],
+                  "hold_before": true,
+                  "hold_after": true,
+                  "keys": [
+                    {
+                      "at": 0.0,
+                      "clip": {
+                        "type": "inset",
+                        "sides": [
+                          "100%",
+                          "-10%",
+                          "-10%",
+                          "-10%"
+                        ]
+                      }
+                    },
+                    {
+                      "at": 1.0,
+                      "clip": {
+                        "type": "inset",
+                        "sides": [
+                          "-10%",
+                          "-10%",
+                          "-10%",
+                          "-10%"
+                        ]
+                      }
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "kind": {
+                "type": "text",
+                "text": "饭后来一块",
+                "field": "p4.2"
+              },
+              "layout": {
+                "abs": true,
+                "top": 1290.0,
+                "right": 132.0,
+                "hug": true
+              },
+              "text": {
+                "font": "$font",
+                "size": 50.0,
+                "weight": 400,
+                "color": "$a",
+                "spacing": "0.14em",
+                "line_height": 1.16,
+                "vertical": true,
+                "max_h": 440.0
+              },
+              "anims": [
+                {
+                  "name": "fd",
+                  "delay": {
+                    "secs": 0.25
+                  },
+                  "dur": {
+                    "secs": 0.5
+                  },
+                  "ease": [
+                    0.0,
+                    0.0,
+                    1.0,
+                    1.0
+                  ],
+                  "hold_before": true,
+                  "hold_after": true,
+                  "keys": [
+                    {
+                      "at": 0.0,
+                      "opacity": 0.0
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "kind": {
+                "type": "box"
+              },
+              "layout": {
+                "abs": true,
+                "left": 70.0,
+                "top": 1380.0
+              },
+              "anims": [
+                {
+                  "name": "st",
+                  "delay": {
+                    "secs": 0.5
+                  },
+                  "dur": {
+                    "secs": 0.4
+                  },
+                  "ease": [
+                    0.16,
+                    0.84,
+                    0.3,
+                    1.0
+                  ],
+                  "hold_before": true,
+                  "hold_after": true,
+                  "keys": [
+                    {
+                      "at": 0.0,
+                      "opacity": 0.0,
+                      "scale": [
+                        1.8,
+                        1.8
+                      ]
+                    },
+                    {
+                      "at": 0.6,
+                      "opacity": 1.0,
+                      "scale": [
+                        0.94,
+                        0.94
+                      ]
+                    }
+                  ]
+                }
+              ],
+              "children": [
+                {
+                  "kind": {
+                    "type": "box"
+                  },
+                  "layout": {
+                    "width": 270.0,
+                    "height": 270.0,
+                    "flow": "stack",
+                    "align": "center",
+                    "justify": "center"
+                  },
+                  "look": {
+                    "fill": [
+                      {
+                        "paint": {
+                          "type": "solid",
+                          "color": "$a"
+                        }
+                      }
+                    ],
+                    "radius": [
+                      "50%",
+                      "50%",
+                      "50%",
+                      "50%"
+                    ],
+                    "shadows": [
+                      {
+                        "x": 0.0,
+                        "y": 16.0,
+                        "blur": 40.0,
+                        "color": "#00000059"
+                      }
+                    ]
+                  },
+                  "children": [
+                    {
+                      "kind": {
+                        "type": "text",
+                        "text": "18 元",
+                        "field": "p4.3"
+                      },
+                      "layout": {
+                        "hug": true
+                      },
+                      "text": {
+                        "font": "num",
+                        "size": 88.0,
+                        "weight": 700,
+                        "color": "#6a130f",
+                        "line_height": 1.16,
+                        "max_w": 220.0
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "track": 0,
+      "start": 21.0,
+      "beats": 6.0,
+      "name": "文字·大字",
+      "body": {
+        "type": "layer",
+        "root": {
+          "kind": {
+            "type": "box"
+          },
+          "layout": {
+            "abs": true,
+            "width": 1080.0,
+            "height": 1920.0
+          },
+          "look": {
+            "clip_children": true
+          },
+          "anims": [
+            {
+              "name": "bye",
+              "delay": {
+                "secs": -0.18,
+                "len": 1.0
+              },
+              "dur": {
+                "secs": 0.18
+              },
+              "ease": [
+                0.42,
+                0.0,
+                1.0,
+                1.0
+              ],
+              "hold_after": true,
+              "keys": [
+                {
+                  "at": 1.0,
+                  "opacity": 0.0
+                }
+              ]
+            }
+          ],
+          "children": [
+            {
+              "kind": {
+                "type": "box"
+              },
+              "layout": {
+                "abs": true,
+                "left": 0.0,
+                "top": 0.0,
+                "right": 0.0,
+                "bottom": 0.0
+              },
+              "look": {
+                "fill": [
+                  {
+                    "paint": {
+                      "type": "linear",
+                      "angle": 180.0,
+                      "stops": [
+                        {
+                          "color": "#00000000",
+                          "at": "30%"
+                        },
+                        {
+                          "color": "#3c0806db",
+                          "at": "66%"
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "kind": {
+                "type": "box"
+              },
+              "layout": {
+                "abs": true,
+                "left": 0.0,
+                "top": 1120.0,
+                "right": 0.0,
+                "flow": "column",
+                "gap": 30.0,
+                "align": "center"
+              },
+              "children": [
+                {
+                  "kind": {
+                    "type": "text",
+                    "text": "报暗号送小菜",
+                    "field": "p5.1"
+                  },
+                  "layout": {
+                    "hug": true
+                  },
+                  "text": {
+                    "font": "$font",
+                    "size": 150.0,
+                    "weight": 900,
+                    "color": "$ink",
+                    "line_height": 1.16,
+                    "align": "center",
+                    "max_w": 900.0
+                  },
+                  "anims": [
+                    {
+                      "name": "up",
+                      "dur": {
+                        "secs": 0.55
+                      },
+                      "ease": [
+                        0.16,
+                        0.84,
+                        0.3,
+                        1.0
+                      ],
+                      "hold_before": true,
+                      "hold_after": true,
+                      "keys": [
+                        {
+                          "at": 0.0,
+                          "opacity": 0.0,
+                          "translate": [
+                            0.0,
+                            70.0
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "kind": {
+                    "type": "box"
+                  },
+                  "layout": {
+                    "width": 420.0,
+                    "height": 3.0,
+                    "hug": true
+                  },
+                  "look": {
+                    "fill": [
+                      {
+                        "paint": {
+                          "type": "solid",
+                          "color": "$a"
+                        }
+                      }
+                    ]
+                  },
+                  "anims": [
+                    {
+                      "name": "gx",
+                      "delay": {
+                        "secs": 0.2
+                      },
+                      "dur": {
+                        "secs": 0.5
+                      },
+                      "ease": [
+                        0.7,
+                        0.0,
+                        0.2,
+                        1.0
+                      ],
+                      "hold_before": true,
+                      "hold_after": true,
+                      "keys": [
+                        {
+                          "at": 0.0,
+                          "scale": [
+                            0.0,
+                            1.0
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "kind": {
+                    "type": "text",
+                    "text": "店名 · 某某路 88 号",
+                    "field": "p5.2"
+                  },
+                  "layout": {
+                    "hug": true
+                  },
+                  "text": {
+                    "font": "$font",
+                    "size": 56.0,
+                    "weight": 400,
+                    "color": "$ink",
+                    "line_height": 1.16,
+                    "align": "center",
+                    "max_w": 920.0
+                  },
+                  "anims": [
+                    {
+                      "name": "up",
+                      "delay": {
+                        "secs": 0.3
+                      },
+                      "dur": {
+                        "secs": 0.55
+                      },
+                      "ease": [
+                        0.16,
+                        0.84,
+                        0.3,
+                        1.0
+                      ],
+                      "hold_before": true,
+                      "hold_after": true,
+                      "keys": [
+                        {
+                          "at": 0.0,
+                          "opacity": 0.0,
+                          "translate": [
+                            0.0,
+                            70.0
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "kind": {
+                    "type": "text",
+                    "text": "138 0000 0000",
+                    "field": "p5.3"
+                  },
+                  "layout": {
+                    "hug": true
+                  },
+                  "text": {
+                    "font": "num",
+                    "size": 76.0,
+                    "weight": 700,
+                    "color": "$a",
+                    "line_height": 1.16,
+                    "align": "center",
+                    "max_w": 920.0
+                  },
+                  "anims": [
+                    {
+                      "name": "up",
+                      "delay": {
+                        "secs": 0.4
+                      },
+                      "dur": {
+                        "secs": 0.55
+                      },
+                      "ease": [
+                        0.16,
+                        0.84,
+                        0.3,
+                        1.0
+                      ],
+                      "hold_before": true,
+                      "hold_after": true,
+                      "keys": [
+                        {
+                          "at": 0.0,
+                          "opacity": 0.0,
+                          "translate": [
+                            0.0,
+                            70.0
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "track": 1,
+      "start": 0.0,
+      "beats": 27.0,
+      "name": "边框",
+      "body": {
+        "type": "layer",
+        "root": {
+          "kind": {
+            "type": "box"
+          },
+          "layout": {
+            "abs": true,
+            "width": 1080.0,
+            "height": 1920.0
+          },
+          "look": {
+            "clip_children": true
+          },
+          "children": [
+            {
+              "kind": {
+                "type": "box"
+              },
+              "layout": {
+                "abs": true,
+                "left": 36.0,
+                "top": 36.0,
+                "right": 36.0,
+                "bottom": 36.0
+              },
+              "look": {
+                "border": {
+                  "width": [
+                    3.0,
+                    3.0,
+                    3.0,
+                    3.0
+                  ],
+                  "color": "$a"
+                },
+                "opacity": 0.85
+              }
+            },
+            {
+              "kind": {
+                "type": "box"
+              },
+              "layout": {
+                "abs": true,
+                "left": 52.0,
+                "top": 52.0,
+                "right": 52.0,
+                "bottom": 52.0
+              },
+              "look": {
+                "border": {
+                  "width": [
+                    1.0,
+                    1.0,
+                    1.0,
+                    1.0
+                  ],
+                  "color": "$a"
+                },
+                "opacity": 0.6
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "track": 2,
+      "start": 0.0,
+      "beats": 6.0,
+      "name": "画面 1",
+      "body": {
+        "type": "layer",
+        "root": {
+          "kind": {
+            "type": "box"
+          },
+          "layout": {
+            "width": 1080.0,
+            "height": 1920.0
+          },
+          "children": [
+            {
+              "kind": {
+                "type": "media",
+                "slot": 0,
+                "fit": "cover"
+              },
+              "layout": {
+                "abs": true,
+                "left": 0.0,
+                "top": 0.0,
+                "width": 1080.0,
+                "height": 1920.0
+              },
+              "anims": [
+                {
+                  "name": "yx-push-0",
+                  "dur": {
+                    "len": 1.0
+                  },
+                  "ease": [
+                    0.0,
+                    0.0,
+                    1.0,
+                    1.0
+                  ],
+                  "hold_before": true,
+                  "hold_after": true,
+                  "keys": [
+                    {
+                      "at": 0.0,
+                      "scale": [
+                        1.0,
+                        1.0
+                      ]
+                    },
+                    {
+                      "at": 1.0,
+                      "scale": [
+                        1.1,
+                        1.1
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "track": 2,
+      "start": 6.0,
+      "beats": 5.0,
+      "name": "画面 2",
+      "body": {
+        "type": "layer",
+        "root": {
+          "kind": {
+            "type": "box"
+          },
+          "layout": {
+            "width": 1080.0,
+            "height": 1920.0
+          },
+          "children": [
+            {
+              "kind": {
+                "type": "media",
+                "slot": 1,
+                "fit": "cover"
+              },
+              "layout": {
+                "abs": true,
+                "left": 70.0,
+                "top": 360.0,
+                "width": 690.0,
+                "height": 1120.0
+              },
+              "look": {
+                "border": {
+                  "width": [
+                    6.0,
+                    6.0,
+                    6.0,
+                    6.0
+                  ],
+                  "color": "#f3c969"
+                },
+                "radius": [
+                  345.0,
+                  345.0,
+                  20.0,
+                  20.0
+                ]
+              },
+              "anims": [
+                {
+                  "name": "yx-in-up",
+                  "dur": {
+                    "secs": 0.4
+                  },
+                  "ease": [
+                    0.16,
+                    0.84,
+                    0.3,
+                    1.0
+                  ],
+                  "hold_before": true,
+                  "keys": [
+                    {
+                      "at": 0.0,
+                      "opacity": 0.0,
+                      "translate": [
+                        0.0,
+                        "14vh"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "track": 2,
+      "start": 11.0,
+      "beats": 5.0,
+      "name": "画面 3",
+      "body": {
+        "type": "layer",
+        "root": {
+          "kind": {
+            "type": "box"
+          },
+          "layout": {
+            "width": 1080.0,
+            "height": 1920.0
+          },
+          "children": [
+            {
+              "kind": {
+                "type": "media",
+                "slot": 2,
+                "fit": "cover"
+              },
+              "layout": {
+                "abs": true,
+                "left": 320.0,
+                "top": 360.0,
+                "width": 690.0,
+                "height": 1120.0
+              },
+              "look": {
+                "border": {
+                  "width": [
+                    6.0,
+                    6.0,
+                    6.0,
+                    6.0
+                  ],
+                  "color": "#f3c969"
+                },
+                "radius": [
+                  345.0,
+                  345.0,
+                  20.0,
+                  20.0
+                ]
+              },
+              "anims": [
+                {
+                  "name": "yx-in-up",
+                  "dur": {
+                    "secs": 0.4
+                  },
+                  "ease": [
+                    0.16,
+                    0.84,
+                    0.3,
+                    1.0
+                  ],
+                  "hold_before": true,
+                  "keys": [
+                    {
+                      "at": 0.0,
+                      "opacity": 0.0,
+                      "translate": [
+                        0.0,
+                        "14vh"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "track": 2,
+      "start": 16.0,
+      "beats": 5.0,
+      "name": "画面 4",
+      "body": {
+        "type": "layer",
+        "root": {
+          "kind": {
+            "type": "box"
+          },
+          "layout": {
+            "width": 1080.0,
+            "height": 1920.0
+          },
+          "children": [
+            {
+              "kind": {
+                "type": "media",
+                "slot": 3,
+                "fit": "cover"
+              },
+              "layout": {
+                "abs": true,
+                "left": 70.0,
+                "top": 360.0,
+                "width": 690.0,
+                "height": 1120.0
+              },
+              "look": {
+                "border": {
+                  "width": [
+                    6.0,
+                    6.0,
+                    6.0,
+                    6.0
+                  ],
+                  "color": "#f3c969"
+                },
+                "radius": [
+                  345.0,
+                  345.0,
+                  20.0,
+                  20.0
+                ]
+              },
+              "anims": [
+                {
+                  "name": "yx-in-up",
+                  "dur": {
+                    "secs": 0.4
+                  },
+                  "ease": [
+                    0.16,
+                    0.84,
+                    0.3,
+                    1.0
+                  ],
+                  "hold_before": true,
+                  "keys": [
+                    {
+                      "at": 0.0,
+                      "opacity": 0.0,
+                      "translate": [
+                        0.0,
+                        "14vh"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "track": 2,
+      "start": 21.0,
+      "beats": 6.0,
+      "name": "画面 5",
+      "body": {
+        "type": "layer",
+        "root": {
+          "kind": {
+            "type": "box"
+          },
+          "layout": {
+            "width": 1080.0,
+            "height": 1920.0
+          },
+          "children": [
+            {
+              "kind": {
+                "type": "media",
+                "slot": 4,
+                "fit": "cover"
+              },
+              "layout": {
+                "abs": true,
+                "left": 0.0,
+                "top": 0.0,
+                "width": 1080.0,
+                "height": 1920.0
+              },
+              "anims": [
+                {
+                  "name": "yx-push-0",
+                  "dur": {
+                    "len": 1.0
+                  },
+                  "ease": [
+                    0.0,
+                    0.0,
+                    1.0,
+                    1.0
+                  ],
+                  "hold_before": true,
+                  "hold_after": true,
+                  "keys": [
+                    {
+                      "at": 0.0,
+                      "scale": [
+                        1.0,
+                        1.0
+                      ]
+                    },
+                    {
+                      "at": 1.0,
+                      "scale": [
+                        1.1,
+                        1.1
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "name": "yx-in-fade",
+                  "dur": {
+                    "secs": 0.6
+                  },
+                  "ease": [
+                    0.16,
+                    0.84,
+                    0.3,
+                    1.0
+                  ],
+                  "hold_before": true,
+                  "keys": [
+                    {
+                      "at": 0.0,
+                      "opacity": 0.0
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "track": 3,
+      "start": 0.0,
+      "beats": 27.0,
+      "name": "背景",
+      "body": {
+        "type": "layer",
+        "root": {
+          "kind": {
+            "type": "box"
+          },
+          "layout": {
+            "abs": true,
+            "width": 1080.0,
+            "height": 1920.0
+          },
+          "look": {
+            "clip_children": true
+          },
+          "children": [
+            {
+              "kind": {
+                "type": "box"
+              },
+              "layout": {
+                "abs": true,
+                "left": 0.0,
+                "top": 0.0,
+                "right": 0.0,
+                "bottom": 0.0
+              },
+              "look": {
+                "fill": [
+                  {
+                    "paint": {
+                      "type": "radial",
+                      "size": [
+                        "90%",
+                        "60%"
+                      ],
+                      "at": [
+                        "50%",
+                        "40%"
+                      ],
+                      "stops": [
+                        {
+                          "color": "#8e1f1a"
+                        },
+                        {
+                          "color": "#5c100e"
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "kind": {
+                "type": "box"
+              },
+              "layout": {
+                "abs": true,
+                "left": 0.0,
+                "top": 0.0,
+                "right": 0.0,
+                "bottom": 0.0
+              },
+              "look": {
+                "fill": [
+                  {
+                    "paint": {
+                      "type": "radial",
+                      "circle": true,
+                      "at": [
+                        "50%",
+                        "100%"
+                      ],
+                      "stops": [
+                        {
+                          "color": "#00000000",
+                          "at": 44.0
+                        },
+                        {
+                          "color": "#f3c969",
+                          "at": 45.0
+                        },
+                        {
+                          "color": "#f3c969",
+                          "at": 48.0
+                        },
+                        {
+                          "color": "#00000000",
+                          "at": 49.0
+                        }
+                      ]
+                    },
+                    "size": [
+                      120.0,
+                      60.0
+                    ],
+                    "tile": true
+                  },
+                  {
+                    "paint": {
+                      "type": "radial",
+                      "circle": true,
+                      "at": [
+                        "50%",
+                        "100%"
+                      ],
+                      "stops": [
+                        {
+                          "color": "#00000000",
+                          "at": 44.0
+                        },
+                        {
+                          "color": "#f3c969",
+                          "at": 45.0
+                        },
+                        {
+                          "color": "#f3c969",
+                          "at": 48.0
+                        },
+                        {
+                          "color": "#00000000",
+                          "at": 49.0
+                        }
+                      ]
+                    },
+                    "pos": [
+                      60.0,
+                      30.0
+                    ],
+                    "size": [
+                      120.0,
+                      60.0
+                    ],
+                    "tile": true
+                  }
+                ],
+                "opacity": 0.1
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "samples": [
+    "feast",
+    "noodles",
+    "dumplings",
+    "cake",
+    "shop"
+  ]
+}

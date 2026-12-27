@@ -1,0 +1,30 @@
+[package]
+name = "yunxin-interchange"
+version = "0.1.0"
+edition = "2021"
+description = "帧穗 SpicaCut：把草稿导出成 Premiere / 达芬奇（FCP7 XML）、Final Cut Pro（FCPXML）、OpenTimelineIO 工程"
+license = "GPL-3.0-only"
+publish = false
+
+[lib]
+name = "yunxin_interchange"
+
+[workspace]
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+yunxin-core = { path = "../core" }
+yunxin-media = { path = "../media" }
+# 接不住的层画成带透明的视频（跟导出成片同一套画法）
+yunxin-export = { path = "../export" }
+
+[dev-dependencies]
+# 测试里把写出来的 XML 读回来逐项比（已在别的模块的依赖树里，不新下载）
+roxmltree = "0.21"
+
+[profile.dev]
+debug = 0
+
+[profile.test]
+debug = 0

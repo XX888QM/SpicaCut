@@ -1,0 +1,15 @@
+[package]
+name = "yunxin-media"
+version = "0.1.0"
+edition = "2021"
+description = "帧穗 SpicaCut：素材信息、解码出帧、缩略图条、波形、代理、音频解码（ffmpeg 外部程序）"
+license = "MIT"
+
+[workspace]
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+
+[profile.dev]
+debug = 0

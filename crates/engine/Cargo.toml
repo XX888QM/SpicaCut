@@ -1,0 +1,75 @@
+[package]
+name = "yunxin-engine"
+version = "0.1.0"
+edition = "2021"
+description = "帧穗 SpicaCut总调度：打开草稿、导入素材、听口播、剪口播、字幕、配乐、一键成片；给 Tauri、MCP、内置 AI、命令行一个对象调"
+license = "GPL-3.0-only"
+publish = false
+
+[lib]
+name = "yunxin_engine"
+
+[[bin]]
+name = "yunxin"
+path = "src/bin/yunxin.rs"
+
+[workspace]
+
+[dependencies]
+yunxin-core = { path = "../core" }
+yunxin-media = { path = "../media" }
+yunxin-asr = { path = "../asr" }
+talk = { path = "../talk" }
+yunxin-ai = { path = "../ai" }
+yunxin-audio = { path = "../audio" }
+yunxin-export = { path = "../export" }
+yunxin-draft-out = { path = "../draft-out" }
+# 导出 Premiere / 达芬奇 / Final Cut / OTIO 工程（第六波 H2）
+yunxin-interchange = { path = "../interchange" }
+yunxin-vision = { path = "../vision" }
+yunxin-render = { path = "../render" }
+# 卡点特效、一键风格认特效目录里的名字
+yunxin-render-fx = { path = "../render-fx" }
+yunxin-render-text = { path = "../render-text" }
+yunxin-mcp = { path = "../mcp", features = ["agent"] }
+# gpu：模板片段在“看画面”里画得出来（TemplateSources）
+yunxin-templates = { path = "../templates", features = ["gpu"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1", features = ["float_roundtrip"] }
+# 校验本机可选的主体抠像和边缘精修模型，沿用依赖树里的版本。
+sha2 = "0.11"
+tokio = { version = "1", features = ["rt", "rt-multi-thread"] }
+# 导入 PPT（.pptx 是 zip 里的 XML）：两个都已在依赖树里（外壳的诊断包用 zip，roxmltree 是画 SVG 带进来的），不新下载
+zip = { version = "2", default-features = false, features = ["deflate"] }
+roxmltree = "0.21"
+# 截素材画面（pic-frame）回 JPEG 的 data URL：base64 已在依赖树里（rmcp 带进来的），不新下载
+base64 = "0.23"
+
+[profile.dev]
+debug = 0
+
+[profile.test]
+debug = 0
+
+# 找脸、跟框、防抖是逐像素的活，不开优化调试版慢十几倍。只在 engine 自己是根工程时生效；
+# Tauri 外壳（app/src-tauri）是根工程时要在它自己的 Cargo.toml 里加同样一段。
+[profile.dev.package.yunxin-vision]
+opt-level = 3
+
+# 模板里的静态图形用 resvg 烤，调试版不开优化太慢（跟 templates 的 Cargo.toml 一样；不能用 package."*"）
+[profile.dev.package.resvg]
+opt-level = 2
+[profile.dev.package.usvg]
+opt-level = 2
+[profile.dev.package.tiny-skia]
+opt-level = 2
+[profile.dev.package.tiny-skia-path]
+opt-level = 2
+[profile.dev.package.zune-jpeg]
+opt-level = 2
+[profile.dev.package.png]
+opt-level = 2
+[profile.dev.package.fdeflate]
+opt-level = 2
+[profile.dev.package.ttf-parser]
+opt-level = 2

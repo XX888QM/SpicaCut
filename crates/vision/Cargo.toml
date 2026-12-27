@@ -1,0 +1,20 @@
+[package]
+name = "yunxin-vision"
+version = "0.1.0"
+edition = "2024"
+description = "帧穗 SpicaCut：人脸打码跟踪、防抖、人声分离、补帧"
+license = "GPL-3.0-only"
+publish = false
+
+[workspace]
+
+[dependencies]
+# MIT OR Apache-2.0。load-dynamic：运行时加载 libonnxruntime（和语音识别那套 sherpa-onnx 共用一份），不在编译时下载。
+ort = { version = "=2.0.0-rc.15", default-features = false, features = ["std", "load-dynamic", "coreml"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+yunxin-core = { path = "../core" }
+yunxin-media = { path = "../media" }
+
+[profile.dev]
+debug = 0

@@ -1,0 +1,9 @@
+:root, [data-theme='dark'] {
+  --blade-tip: color-mix(in srgb, var(--accent) 35%, #fff);
+  --brand-leaf: #a8d52b;
+  --brand-tile: #173a26;
+}
+[data-theme='light'] {
+  --blade-tip: color-mix(in srgb, var(--accent) 35%, #fff);
+  --brand-leaf: #72a300;
+}

@@ -1,0 +1,28 @@
+[package]
+name = "yunxin-draft-out"
+version = "0.1.0"
+edition = "2021"
+description = "帧穗 SpicaCut：把草稿导出成剪映专业版能打开的草稿文件夹"
+license = "GPL-3.0-only"
+publish = false
+
+[lib]
+name = "yunxin_draft_out"
+
+[workspace]
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+uuid = { version = "1", features = ["v4"] }
+yunxin-core = { path = "../core" }
+yunxin-media = { path = "../media" }
+# 接不住的层画成带透明的视频、素材文件夹（跟导 Premiere / Final Cut 工程同一套，第八波 M6）
+yunxin-interchange = { path = "../interchange" }
+yunxin-export = { path = "../export" }
+
+[profile.dev]
+debug = 0
+
+[profile.test]
+debug = 0

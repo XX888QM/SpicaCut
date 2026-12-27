@@ -1,0 +1,24 @@
+[package]
+name = "yunxin-templates-export-check"
+version = "0.1.0"
+edition = "2021"
+description = "A16 自查：模板片段放进 core 草稿，走 render 的 ProjectRenderer + A13 的导出流程出 mp4，跟现版样片逐帧对照"
+license = "GPL-3.0-only"
+publish = false
+
+[workspace]
+
+[dependencies]
+yunxin-templates = { path = "../..", features = ["gpu"] }
+yunxin-core = { path = "../../../core" }
+yunxin-render = { path = "../../../render" }
+yunxin-render-text = { path = "../../../render-text" }
+yunxin-export = { path = "../../../export" }
+serde_json = "1"
+
+[profile.dev]
+debug = 0
+opt-level = 1
+
+[profile.release]
+debug = 0
