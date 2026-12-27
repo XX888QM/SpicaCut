@@ -1,0 +1,508 @@
+{
+ "schema": 1,
+ "mirrors": [],
+ "packs": [
+  {
+   "id": "asr-runtime-macos",
+   "name": "语音识别程序（macOS）",
+   "description": "sherpa-onnx 识别/对时间/断句程序和 ONNX Runtime 库，macOS 通用版（Apple 芯片和 Intel 都能用）。语音识别、人声分离都靠它跑。",
+   "kind": "tool",
+   "version": "2.0.4",
+   "features": [
+    "asr",
+    "vocal-split"
+   ],
+   "license": {
+    "spdx": "Apache-2.0 AND MIT",
+    "url": "https://github.com/k2-fsa/sherpa-onnx/blob/master/LICENSE",
+    "file": null
+   },
+   "installed_size": 79616080,
+   "files": [
+    {
+     "url": "https://github.com/k2-fsa/sherpa-onnx/releases/download/v2.0.4/sherpa-onnx-v2.0.4-osx-universal2-shared-no-tts.tar.bz2",
+     "mirrors": [],
+     "size": 63946322,
+     "sha256": "45b7e718e7cc33421b1f19351578b8fbe74badc7672e58eb1f61314254c93a0d",
+     "archive": "tar_bz2",
+     "strip_prefix": true,
+     "dest": "",
+     "include": [
+      "bin/sherpa-onnx-offline",
+      "bin/sherpa-onnx-vad",
+      "bin/sherpa-onnx-fa",
+      "bin/sherpa-onnx-offline-source-separation",
+      "lib/libonnxruntime.dylib"
+     ],
+     "exclude": []
+    }
+   ],
+   "os": [
+    "macos"
+   ]
+  },
+  {
+   "id": "asr-local",
+   "name": "本地听写模型",
+   "description": "从本机安装已获授权的多语种听写压缩包（0.6B，int8，2026-03-25），大小 878702423 字节，文件名不限。",
+   "kind": "model",
+   "version": "2026-03-25",
+   "features": [
+    "asr"
+   ],
+   "license": {
+    "spdx": "Apache-2.0",
+    "url": "https://www.apache.org/licenses/LICENSE-2.0.txt",
+    "file": null
+   },
+   "installed_size": 987015675,
+   "files": [
+    {
+     "url": "",
+     "mirrors": [],
+     "size": 878702423,
+     "sha256": "393f8a14e2f5fb96746aaab342997a40641001fbd5bf9592a080a8329178ee96",
+     "archive": "tar_bz2",
+     "strip_prefix": true,
+     "dest": "",
+     "include": [],
+     "exclude": [
+      "test_wavs"
+     ]
+    }
+   ],
+   "os": []
+  },
+  {
+   "id": "asr-aligner-zh",
+   "name": "逐字对时间模型（中文）",
+   "description": "给识别出的每个字打上精确起止时间（强制对齐），字幕和剪口误靠它。约 32 MB。",
+   "kind": "model",
+   "version": "aishell3-pinyin",
+   "features": [
+    "asr"
+   ],
+   "license": {
+    "spdx": "MIT",
+    "url": "https://github.com/lars76/forced-alignment-chinese/blob/main/LICENSE",
+    "file": null
+   },
+   "installed_size": 37222354,
+   "files": [
+    {
+     "url": "https://github.com/k2-fsa/sherpa-onnx/releases/download/fa-models/zh-aishell3-pinyin.tar.bz2",
+     "mirrors": [],
+     "size": 32169727,
+     "sha256": "ed74fc6ab0bd051c24765dd79f5b28e83b95684e98940a3c42c86713c699d333",
+     "archive": "tar_bz2",
+     "strip_prefix": true,
+     "dest": "",
+     "include": [],
+     "exclude": [
+      "zh.wav"
+     ]
+    }
+   ],
+   "os": []
+  },
+  {
+   "id": "asr-vad",
+   "name": "有没有人说话（Silero VAD）",
+   "description": "判断哪一段有人声，把长录音切成一句一句再识别。约 0.2 MB。",
+   "kind": "model",
+   "version": "int8",
+   "features": [
+    "asr"
+   ],
+   "license": {
+    "spdx": "MIT",
+    "url": "https://github.com/snakers4/silero-vad/blob/master/LICENSE",
+    "file": null
+   },
+   "installed_size": 212860,
+   "files": [
+    {
+     "url": "https://github.com/k2-fsa/sherpa-onnx/releases/download/asr-models/silero_vad.int8.onnx",
+     "mirrors": [],
+     "size": 212860,
+     "sha256": "c36d490aff5ab924ca6c7aeec4d8f6bd3d22db6fa17611b9c5b17eae58ac3a20",
+     "archive": "plain",
+     "strip_prefix": false,
+     "dest": "silero_vad.int8.onnx",
+     "include": [],
+     "exclude": []
+    }
+   ],
+   "os": []
+  },
+  {
+   "id": "vocal-split-spleeter",
+   "name": "人声分离模型（Spleeter 2 轨）",
+   "description": "把人声和背景音乐分开：配乐里扣人声、视频里去背景音乐。约 35 MB，需要同时装语音识别程序包。",
+   "kind": "model",
+   "version": "2stems-fp16",
+   "features": [
+    "vocal-split"
+   ],
+   "license": {
+    "spdx": "MIT",
+    "url": "https://github.com/deezer/spleeter/blob/master/LICENSE",
+    "file": null
+   },
+   "installed_size": 39362041,
+   "files": [
+    {
+     "url": "https://github.com/k2-fsa/sherpa-onnx/releases/download/source-separation-models/sherpa-onnx-spleeter-2stems-fp16.tar.bz2",
+     "mirrors": [],
+     "size": 35271738,
+     "sha256": "d54561979bd2e08a51e7dbd99ac36bb47564e089eefd403636dbca93e811bba2",
+     "archive": "tar_bz2",
+     "strip_prefix": true,
+     "dest": "",
+     "include": [],
+     "exclude": []
+    }
+   ],
+   "os": []
+  },
+  {
+   "id": "face-yunet",
+   "name": "人脸检测模型（YuNet）",
+   "description": "找出画面里的人脸，用于人脸打码和跟踪。约 0.23 MB。",
+   "kind": "model",
+   "version": "2023mar",
+   "features": [
+    "face-detect"
+   ],
+   "os": [],
+   "license": {
+    "spdx": "MIT",
+    "url": "https://github.com/opencv/opencv_zoo/blob/main/models/face_detection_yunet/LICENSE",
+    "file": null
+   },
+   "installed_size": 232589,
+   "files": [
+    {
+     "url": "https://github.com/opencv/opencv_zoo/raw/main/models/face_detection_yunet/face_detection_yunet_2023mar.onnx",
+     "mirrors": [],
+     "size": 232589,
+     "sha256": "8f2383e4dd3cfbb4553ea8718107fc0423210dc964f9f4280604804ed2552fa4",
+     "archive": "plain",
+     "strip_prefix": false,
+     "dest": "face_detection_yunet_2023mar.onnx",
+     "include": [],
+     "exclude": []
+    }
+   ]
+  },
+  {
+   "id": "face-mesh-478",
+   "name": "人脸关键点模型（478 点）",
+   "description": "美颜的眼睛、嘴唇、牙齿、腮红、眼影、皮肤区域和下颌、下巴、瘦鼻要它。约 4.8 MB。Google MediaPipe Face Mesh V2（现版软件 face.task 里的那一个），本机离线转成 ONNX（crates/vision/tools/tflite2onnx）。下载地址：自建镜像待定，现在只能离线装。",
+   "kind": "model",
+   "version": "mediapipe-v2-onnx1",
+   "features": [
+    "face-mesh"
+   ],
+   "license": {
+    "spdx": "Apache-2.0",
+    "url": "https://github.com/google-ai-edge/mediapipe/blob/master/LICENSE",
+    "file": "MediaPipe-LICENSE.txt"
+   },
+   "installed_size": 4838264,
+   "files": [
+    {
+     "url": "",
+     "mirrors": [],
+     "size": 4825933,
+     "sha256": "08bf91a0c7c76ddd5a5768e6f8c4571b35df4cca0647660419f185feee469cef",
+     "archive": "plain",
+     "strip_prefix": false,
+     "dest": "face_mesh_478.onnx",
+     "include": [],
+     "exclude": []
+    },
+    {
+     "url": "",
+     "mirrors": [],
+     "size": 12331,
+     "sha256": "8707eef0533987efc5b155d64761eeb6e20793f50b9bd1a68dad1cf4719d0ed8",
+     "archive": "plain",
+     "strip_prefix": false,
+     "dest": "MediaPipe-LICENSE.txt",
+     "include": [],
+     "exclude": []
+    }
+   ],
+   "os": []
+  },
+  {
+   "id": "matting-modnet",
+   "name": "人像抠图模型（MODNet）",
+   "description": "智能抠像用：把人从画面里抠出来（头发丝也留着），背景变透明。约 13 MB。现版软件里带的就是这一份，可以用它离线装。",
+   "kind": "model",
+   "version": "xenova-fa2fa54-fp16",
+   "features": [
+    "cutout"
+   ],
+   "license": {
+    "spdx": "Apache-2.0",
+    "url": "https://github.com/ZHKKKe/MODNet/blob/master/LICENSE",
+    "file": "MODNet-LICENSE.txt"
+   },
+   "installed_size": 12996138,
+   "files": [
+    {
+     "url": "https://huggingface.co/Xenova/modnet/resolve/fa2fa546052fba4c08921230a26cc69a333fca12/onnx/model_fp16.onnx",
+     "mirrors": [],
+     "size": 12984781,
+     "sha256": "25f165da9bfd30830a575f1f0490f1acd995975cb349bc02f3d79332e1fe5cf6",
+     "archive": "plain",
+     "strip_prefix": false,
+     "dest": "portrait.onnx",
+     "include": [],
+     "exclude": []
+    },
+    {
+     "url": "https://www.apache.org/licenses/LICENSE-2.0.txt",
+     "mirrors": [
+      "https://raw.githubusercontent.com/ZHKKKe/MODNet/master/LICENSE"
+     ],
+     "size": 11357,
+     "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+     "archive": "plain",
+     "strip_prefix": false,
+     "dest": "MODNet-LICENSE.txt",
+     "include": [],
+     "exclude": []
+    }
+   ],
+   "os": []
+  },
+  {
+   "id": "fonts-cn-1",
+   "name": "中文字体包（常用 9 款）",
+   "description": "思源黑体、霞鹜文楷、站酷庆科黄油体、霞鹜漫黑、马善政楷书、龙藏体、寒蝉半圆体、得意黑、站酷快乐体，字幕和标题用。约 65 MB，全部 SIL OFL 1.1，可商用。得意黑、站酷快乐体暂时只能离线装：自建镜像好之前没有下载地址，在线装会先跳过这两款（其余 7 款照常下）；得意黑是现版软件带的 woff2 在本机转成的 ttf。",
+   "kind": "font",
+   "version": "1",
+   "features": [
+    "fonts"
+   ],
+   "license": {
+    "spdx": "OFL-1.1",
+    "url": "https://openfontlicense.org/open-font-license-official-text/",
+    "file": "每款字体旁边的 *-OFL.txt / LICENSE.txt"
+   },
+   "installed_size": 65244879,
+   "files": [
+    {
+     "url": "https://raw.githubusercontent.com/google/fonts/97b86ff6f36d/ofl/notosanssc/NotoSansSC%5Bwght%5D.ttf",
+     "mirrors": [],
+     "size": 17772300,
+     "sha256": "a3041811a78c361b1de50f953c805e0244951c21c5bd412f7232ef0d899af0da",
+     "archive": "plain",
+     "strip_prefix": false,
+     "dest": "NotoSansSC.ttf",
+     "include": [],
+     "exclude": []
+    },
+    {
+     "url": "https://raw.githubusercontent.com/google/fonts/97b86ff6f36d/ofl/notosanssc/OFL.txt",
+     "mirrors": [],
+     "size": 4388,
+     "sha256": "1c05c68c34f9708415aada51f17e1b0092d2cea709bf4a94cd38114f9e73d7d9",
+     "archive": "plain",
+     "strip_prefix": false,
+     "dest": "NotoSansSC-OFL.txt",
+     "include": [],
+     "exclude": []
+    },
+    {
+     "url": "https://github.com/lxgw/LxgwWenKai-Lite/releases/download/v1.530/LXGWWenKaiLite-Medium.ttf",
+     "mirrors": [],
+     "size": 13801408,
+     "sha256": "9282063131640c9558a102560cf6d6f8ecc4bb441e74f2bcff032ce4786238d0",
+     "archive": "plain",
+     "strip_prefix": false,
+     "dest": "LXGWWenKaiLite-Medium.ttf",
+     "include": [],
+     "exclude": []
+    },
+    {
+     "url": "https://raw.githubusercontent.com/lxgw/LxgwWenKai-Lite/main/OFL.txt",
+     "mirrors": [],
+     "size": 5176,
+     "sha256": "0333a85fe077b6849f8e417acc44e8bd879442ceb681e271acf93e2d57fd4e2e",
+     "archive": "plain",
+     "strip_prefix": false,
+     "dest": "LXGWWenKaiLite-OFL.txt",
+     "include": [],
+     "exclude": []
+    },
+    {
+     "url": "https://raw.githubusercontent.com/google/fonts/97b86ff6f36d/ofl/zcoolqingkehuangyou/ZCOOLQingKeHuangYou-Regular.ttf",
+     "mirrors": [],
+     "size": 8328684,
+     "sha256": "54f0c0df4308cd74cd0f2fd3494ae054dbc4a1fd6fa7d71f4807eb4cdd8b4136",
+     "archive": "plain",
+     "strip_prefix": false,
+     "dest": "ZCOOLQingKeHuangYou-Regular.ttf",
+     "include": [],
+     "exclude": []
+    },
+    {
+     "url": "https://raw.githubusercontent.com/google/fonts/97b86ff6f36d/ofl/zcoolqingkehuangyou/OFL.txt",
+     "mirrors": [],
+     "size": 4419,
+     "sha256": "f1bce31b817dee01c1e4ef8bc45d8ecb95f01f4abbf0a985007cb3cd0fd8123d",
+     "archive": "plain",
+     "strip_prefix": false,
+     "dest": "ZCOOLQingKeHuangYou-OFL.txt",
+     "include": [],
+     "exclude": []
+    },
+    {
+     "url": "https://raw.githubusercontent.com/lxgw/LxgwMarkerGothic/main/fonts/ttf/LXGWMarkerGothic-Regular.ttf",
+     "mirrors": [],
+     "size": 3621880,
+     "sha256": "04fb5eb130519fc590cdfc317f03a8892fdc2dada180332a879012a74172998a",
+     "archive": "plain",
+     "strip_prefix": false,
+     "dest": "LXGWMarkerGothic-Regular.ttf",
+     "include": [],
+     "exclude": []
+    },
+    {
+     "url": "https://raw.githubusercontent.com/lxgw/LxgwMarkerGothic/main/OFL.txt",
+     "mirrors": [],
+     "size": 4406,
+     "sha256": "a5e70c8b156c4103b96a4f6af65ad6562e03c0e87373dc3ab43e04d6997ec46e",
+     "archive": "plain",
+     "strip_prefix": false,
+     "dest": "LXGWMarkerGothic-OFL.txt",
+     "include": [],
+     "exclude": []
+    },
+    {
+     "url": "https://raw.githubusercontent.com/google/fonts/97b86ff6f36d/ofl/mashanzheng/MaShanZheng-Regular.ttf",
+     "mirrors": [],
+     "size": 5857936,
+     "sha256": "6d2546bb189c732a8ca29af9e22457b152387d158aa459e4ac2ce1e51788b7fb",
+     "archive": "plain",
+     "strip_prefix": false,
+     "dest": "MaShanZheng-Regular.ttf",
+     "include": [],
+     "exclude": []
+    },
+    {
+     "url": "https://raw.githubusercontent.com/google/fonts/97b86ff6f36d/ofl/mashanzheng/OFL.txt",
+     "mirrors": [],
+     "size": 4397,
+     "sha256": "d7bdb1cee215b689e23c2f95672a6084c790542170648267a55114103d756a08",
+     "archive": "plain",
+     "strip_prefix": false,
+     "dest": "MaShanZheng-OFL.txt",
+     "include": [],
+     "exclude": []
+    },
+    {
+     "url": "https://raw.githubusercontent.com/google/fonts/97b86ff6f36d/ofl/longcang/LongCang-Regular.ttf",
+     "mirrors": [],
+     "size": 5162508,
+     "sha256": "e5bf2c3f24ef2327c6f136d8f73e2f9dfdf44896fdbeb35a9515f44777bb91bc",
+     "archive": "plain",
+     "strip_prefix": false,
+     "dest": "LongCang-Regular.ttf",
+     "include": [],
+     "exclude": []
+    },
+    {
+     "url": "https://raw.githubusercontent.com/google/fonts/97b86ff6f36d/ofl/longcang/OFL.txt",
+     "mirrors": [],
+     "size": 4390,
+     "sha256": "603546b7219a94bb59bf8294458194a5010119486354092b66a09a3fd61aeacc",
+     "archive": "plain",
+     "strip_prefix": false,
+     "dest": "LongCang-OFL.txt",
+     "include": [],
+     "exclude": []
+    },
+    {
+     "url": "https://github.com/Warren2060/ChillRound/releases/download/v1.805/ChillRoundM_v1.805.zip",
+     "mirrors": [],
+     "size": 7019202,
+     "sha256": "197018fdce5436fc99d8874d32c5b4702b2cc595006d2d341fb3542b6b5779bd",
+     "archive": "zip",
+     "strip_prefix": true,
+     "dest": "ChillRoundM",
+     "include": [
+      "ChillRoundM.ttf",
+      "LICENSE.txt"
+     ],
+     "exclude": [],
+     "unpacked": [
+      {
+       "path": "ChillRoundM.ttf",
+       "size": 6515060,
+       "sha256": "a7d2fb200b7336cbf7171c2205b7e4d75fdcf11f936da8a8e645cb061e7f0024"
+      },
+      {
+       "path": "LICENSE.txt",
+       "size": 4375,
+       "sha256": "d45891f8adfd21368c98e803603df1f575ff3fc4a6ec713ba7ccf0e3cba15b28"
+      }
+     ]
+    },
+    {
+     "url": "",
+     "mirrors": [],
+     "size": 2629764,
+     "sha256": "cfb9af25a705ec616a23c5ad78d5203780db4e91dc4fe16dd921f41984c01570",
+     "archive": "plain",
+     "strip_prefix": false,
+     "dest": "SmileySans-Oblique.ttf",
+     "include": [],
+     "exclude": [],
+     "optional": true
+    },
+    {
+     "url": "",
+     "mirrors": [],
+     "size": 4422,
+     "sha256": "9401f4050f1b66c26b6ccdc8b0e14a3c1cc37aac122eda84386f25854a9bec72",
+     "archive": "plain",
+     "strip_prefix": false,
+     "dest": "SmileySans-OFL.txt",
+     "include": [],
+     "exclude": [],
+     "optional": true
+    },
+    {
+     "url": "",
+     "mirrors": [],
+     "size": 1514968,
+     "sha256": "812a6fc1fe54b6d73a419245c32dfeba8aa33104d5be90d1cf6af082007cb71d",
+     "archive": "plain",
+     "strip_prefix": false,
+     "dest": "ZCOOLKuaiLe-Regular.ttf",
+     "include": [],
+     "exclude": [],
+     "optional": true
+    },
+    {
+     "url": "",
+     "mirrors": [],
+     "size": 4398,
+     "sha256": "538078469839b4a2e7ad22bef4ebe41681a4e53749bb2a072144024f1d6d703d",
+     "archive": "plain",
+     "strip_prefix": false,
+     "dest": "ZCOOLKuaiLe-OFL.txt",
+     "include": [],
+     "exclude": [],
+     "optional": true
+    }
+   ],
+   "os": []
+  }
+ ]
+}
