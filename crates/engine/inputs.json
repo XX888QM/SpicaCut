@@ -1,0 +1,2687 @@
+{
+  "yunxin.talk-listen": {
+    "type": "object",
+    "properties": {
+      "clip": {
+        "type": "string",
+        "description": "片段 id（不给是主轨上那段口播）"
+      },
+      "again": {
+        "type": "boolean",
+        "description": "true 重新听"
+      }
+    },
+    "required": [],
+    "additionalProperties": false
+  },
+  "yunxin.talk-read": {
+    "type": "object",
+    "properties": {
+      "clip": {
+        "type": "string",
+        "description": "片段 id（不给是主轨上那段口播）"
+      }
+    },
+    "required": [],
+    "additionalProperties": false
+  },
+  "yunxin.talk-fix": {
+    "type": "object",
+    "properties": {
+      "clip": {
+        "type": "string",
+        "description": "片段 id（不给是主轨上那段口播）"
+      },
+      "line": {
+        "type": "integer",
+        "minimum": 0.0,
+        "maximum": 1000000.0,
+        "description": "第几行"
+      },
+      "text": {
+        "type": "string",
+        "description": "改成的字"
+      },
+      "remember": {
+        "type": "boolean",
+        "description": "true 记进替换表"
+      }
+    },
+    "required": [
+      "line"
+    ],
+    "additionalProperties": false
+  },
+  "yunxin.talk-mark": {
+    "type": "object",
+    "properties": {
+      "clip": {
+        "type": "string",
+        "description": "片段 id（不给是主轨上那段口播）"
+      },
+      "cuts": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "line": {
+              "type": "integer",
+              "minimum": 0.0,
+              "maximum": 1000000.0,
+              "description": "第几行"
+            },
+            "toLine": {
+              "type": "integer",
+              "minimum": 0.0,
+              "maximum": 1000000.0,
+              "description": "到第几行"
+            },
+            "quote": {
+              "type": "string",
+              "description": "原话里的一段"
+            },
+            "occurrence": {
+              "type": "integer",
+              "minimum": 0.0,
+              "maximum": 1000000.0,
+              "description": "第几次出现"
+            },
+            "kind": {
+              "type": "string",
+              "enum": [
+                "retake",
+                "false_start",
+                "misspeak",
+                "stutter",
+                "filler",
+                "aside",
+                "pause"
+              ],
+              "description": "删的是哪一类"
+            },
+            "reason": {
+              "type": "string",
+              "description": "为什么"
+            },
+            "keep": {
+              "type": "number",
+              "description": "留多少秒（停顿）"
+            },
+            "force": {
+              "type": "boolean",
+              "description": "硬剪"
+            }
+          },
+          "required": [
+            "line",
+            "kind"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "pauseTo": {
+        "type": "number",
+        "description": "停顿压到几秒"
+      },
+      "add": {
+        "type": "boolean",
+        "description": "加在已有的标记上"
+      },
+      "clear": {
+        "type": "boolean",
+        "description": "true 清掉全部标记"
+      }
+    },
+    "required": [],
+    "additionalProperties": false
+  },
+  "yunxin.talk-cut": {
+    "type": "object",
+    "properties": {
+      "clip": {
+        "type": "string",
+        "description": "片段 id（不给是主轨上那段口播）"
+      },
+      "planId": {
+        "type": "string",
+        "description": "核对逐字稿的剪切方案，变化时取消剪切"
+      }
+    },
+    "required": [],
+    "additionalProperties": false
+  },
+  "yunxin.talk-captions": {
+    "type": "object",
+    "properties": {
+      "clip": {
+        "type": "string",
+        "description": "片段 id（不给是主轨上那段口播）"
+      },
+      "clips": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "minItems": 1,
+        "description": "要配字幕的片段 id，和 clip 二选一"
+      }
+    },
+    "required": [],
+    "additionalProperties": false
+  },
+  "yunxin.talk-script": {
+    "type": "object",
+    "properties": {
+      "text": {
+        "type": "string",
+        "description": "稿子，换行另起一条"
+      },
+      "clip": {
+        "type": "string",
+        "description": "片段 id（不给是主轨上那段口播）"
+      },
+      "clips": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "minItems": 1,
+        "description": "要配字幕的片段 id，和 clip 二选一"
+      },
+      "dry": {
+        "type": "boolean",
+        "description": "true 只看配得怎么样"
+      },
+      "planId": {
+        "type": "string",
+        "description": "试配返回的方案编号，内容变化时取消写入"
+      }
+    },
+    "required": [
+      "text"
+    ],
+    "additionalProperties": false
+  },
+  "yunxin.talk-two": {
+    "type": "object",
+    "properties": {
+      "track": {
+        "type": "string",
+        "description": "字幕轨 id"
+      },
+      "cueIds": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "minItems": 1,
+        "description": "只处理这些字幕片段 id"
+      },
+      "lines": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string",
+              "description": "字幕片段"
+            },
+            "text": {
+              "type": "string",
+              "description": "原文"
+            },
+            "two": {
+              "type": "string",
+              "description": "译文"
+            }
+          },
+          "required": [
+            "id",
+            "text",
+            "two"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "off": {
+        "type": "boolean",
+        "description": "true 去掉第二行"
+      }
+    },
+    "required": [],
+    "additionalProperties": false
+  },
+  "yunxin.caption-import": {
+    "type": "object",
+    "properties": {
+      "path": {
+        "type": "string",
+        "x-file": "read",
+        "description": "字幕文件（.srt / .vtt），相对草稿或完整路径"
+      },
+      "track": {
+        "type": "string",
+        "description": "换掉这条字幕轨里的字幕（不给新加一条）"
+      },
+      "at": {
+        "type": "number",
+        "minimum": 0.0,
+        "maximum": 10000000.0,
+        "description": "片子里第几秒开始放"
+      }
+    },
+    "required": [
+      "path"
+    ],
+    "additionalProperties": false
+  },
+  "yunxin.caption-translate": {
+    "type": "object",
+    "properties": {
+      "track": {
+        "type": "string",
+        "description": "字幕轨 id（不给是口播字幕）"
+      },
+      "to": {
+        "type": "string",
+        "enum": [
+          "en",
+          "zh",
+          "zh-TW",
+          "ja",
+          "ko",
+          "es",
+          "fr",
+          "de",
+          "pt",
+          "ru",
+          "ar",
+          "hi",
+          "id",
+          "vi",
+          "th",
+          "it"
+        ],
+        "description": "翻成哪种（代码）"
+      },
+      "lines": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "description": "译文"
+        },
+        "description": "外面的 AI 翻好的，跟字幕一条对一条"
+      }
+    },
+    "required": [
+      "to"
+    ],
+    "additionalProperties": false
+  },
+  "yunxin.font-add": {
+    "type": "object",
+    "properties": {
+      "path": {
+        "type": "string",
+        "x-file": "read",
+        "description": "字体文件（ttf / otf / ttc / woff / woff2），相对草稿或完整路径"
+      }
+    },
+    "required": [
+      "path"
+    ],
+    "additionalProperties": false
+  },
+  "yunxin.one-click": {
+    "type": "object",
+    "properties": {
+      "kind": {
+        "type": "string",
+        "enum": [
+          "koubo",
+          "product",
+          "promo"
+        ],
+        "description": "口播 / 产品介绍 / 活动促销"
+      },
+      "files": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "x-file": "read"
+        },
+        "description": "草稿里的照片视频（相对草稿或完整路径）"
+      },
+      "fields": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "产品名（产品介绍必填）"
+          },
+          "title": {
+            "type": "string",
+            "description": "活动标题（活动促销必填）"
+          },
+          "sub": {
+            "type": "string",
+            "description": "副标题"
+          },
+          "tagline": {
+            "type": "string",
+            "description": "一句话介绍"
+          },
+          "points": {
+            "type": [
+              "array",
+              "string"
+            ],
+            "description": "卖点（几条，或换行分开）"
+          },
+          "offers": {
+            "type": [
+              "array",
+              "string"
+            ],
+            "description": "优惠（几条，或换行分开）"
+          },
+          "price": {
+            "type": "string",
+            "description": "价格"
+          },
+          "priceNote": {
+            "type": "string",
+            "description": "价格说明"
+          },
+          "was": {
+            "type": "string",
+            "description": "原价"
+          },
+          "now": {
+            "type": "string",
+            "description": "现价"
+          },
+          "deadline": {
+            "type": "string",
+            "description": "截止"
+          },
+          "cta": {
+            "type": "string",
+            "description": "结尾号召"
+          },
+          "button": {
+            "type": "string",
+            "description": "按钮字"
+          },
+          "brand": {
+            "type": "string",
+            "description": "店名（口播里当热词）"
+          },
+          "address": {
+            "type": "string",
+            "description": "地址"
+          },
+          "phone": {
+            "type": "string",
+            "description": "电话"
+          },
+          "person": {
+            "type": "string",
+            "description": "出镜人"
+          },
+          "role": {
+            "type": "string",
+            "description": "出镜人身份"
+          },
+          "voice": {
+            "type": "boolean",
+            "description": "false 不要配音"
+          },
+          "voiceId": {
+            "type": "string",
+            "description": "配音声音"
+          },
+          "captions": {
+            "type": "boolean",
+            "description": "false 不要配音字幕"
+          },
+          "shape": {
+            "type": "string",
+            "enum": [
+              "landscape",
+              "portrait"
+            ],
+            "description": "横竖"
+          },
+          "music": {
+            "type": "boolean",
+            "description": "false 不要配乐"
+          },
+          "theme": {
+            "type": "string",
+            "enum": [
+              "warm",
+              "blue",
+              "black",
+              "fun",
+              "red",
+              "orange",
+              "green",
+              "yellow",
+              "gold"
+            ],
+            "labels": {
+              "warm": "暖白金",
+              "blue": "清爽蓝",
+              "black": "黑金",
+              "fun": "活力橙",
+              "red": "大红",
+              "orange": "暖橙",
+              "green": "春绿",
+              "yellow": "黄黑",
+              "gold": "暖金"
+            },
+            "description": "配色编号",
+            "labels_en": {
+              "warm": "Warm White Gold",
+              "blue": "Fresh Blue",
+              "black": "Black Gold",
+              "fun": "Lively Orange",
+              "red": "Bold Red",
+              "orange": "Warm Orange",
+              "green": "Spring Green",
+              "yellow": "Yellow Black",
+              "gold": "Warm Gold"
+            }
+          },
+          "mode": {
+            "type": "string",
+            "enum": [
+              "append",
+              "replace",
+              "again"
+            ],
+            "description": "接在后面 / 换掉 / 只换上次生成的"
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      },
+      "answer": {
+        "type": "string",
+        "description": "data.ask 时写的 JSON"
+      },
+      "ask": {
+        "type": "boolean",
+        "description": "false：没有 AI 时不交题"
+      }
+    },
+    "required": [],
+    "additionalProperties": false
+  },
+  "yunxin.make-film": {
+    "type": "object",
+    "properties": {
+      "name": {
+        "type": "string",
+        "description": "模板上的字"
+      },
+      "slogan": {
+        "type": "string",
+        "description": "模板上的字"
+      },
+      "tagline": {
+        "type": "string",
+        "description": "模板上的字"
+      },
+      "price": {
+        "type": "string",
+        "description": "模板上的字"
+      },
+      "priceNote": {
+        "type": "string",
+        "description": "模板上的字"
+      },
+      "note": {
+        "type": "string",
+        "description": "模板上的字"
+      },
+      "cta": {
+        "type": "string",
+        "description": "模板上的字"
+      },
+      "shop": {
+        "type": "string",
+        "description": "模板上的字"
+      },
+      "brand": {
+        "type": "string",
+        "description": "模板上的字"
+      },
+      "phone": {
+        "type": "string",
+        "description": "模板上的字"
+      },
+      "address": {
+        "type": "string",
+        "description": "模板上的字"
+      },
+      "closing": {
+        "type": "string",
+        "description": "模板上的字"
+      },
+      "title": {
+        "type": "string",
+        "description": "模板上的字"
+      },
+      "sub": {
+        "type": "string",
+        "description": "模板上的字"
+      },
+      "was": {
+        "type": "string",
+        "description": "模板上的字"
+      },
+      "now": {
+        "type": "string",
+        "description": "模板上的字"
+      },
+      "deadline": {
+        "type": "string",
+        "description": "模板上的字"
+      },
+      "button": {
+        "type": "string",
+        "description": "模板上的字"
+      },
+      "person": {
+        "type": "string",
+        "description": "模板上的字"
+      },
+      "role": {
+        "type": "string",
+        "description": "模板上的字"
+      },
+      "template": {
+        "type": "string",
+        "enum": [
+          "product",
+          "car",
+          "promo",
+          "talk"
+        ],
+        "description": "哪套"
+      },
+      "theme": {
+        "type": "string",
+        "enum": [
+          "warm",
+          "blue",
+          "black",
+          "fun",
+          "red",
+          "orange",
+          "green",
+          "yellow",
+          "gold"
+        ],
+        "labels": {
+          "warm": "暖白金",
+          "blue": "清爽蓝",
+          "black": "黑金",
+          "fun": "活力橙",
+          "red": "大红",
+          "orange": "暖橙",
+          "green": "春绿",
+          "yellow": "黄黑",
+          "gold": "暖金"
+        },
+        "description": "配色编号",
+        "labels_en": {
+          "warm": "Warm White Gold",
+          "blue": "Fresh Blue",
+          "black": "Black Gold",
+          "fun": "Lively Orange",
+          "red": "Bold Red",
+          "orange": "Warm Orange",
+          "green": "Spring Green",
+          "yellow": "Yellow Black",
+          "gold": "Warm Gold"
+        }
+      },
+      "mode": {
+        "type": "string",
+        "enum": [
+          "append",
+          "replace",
+          "again"
+        ],
+        "description": "接在后面 / 换掉 / 只换上次生成的"
+      },
+      "shape": {
+        "type": "string",
+        "enum": [
+          "landscape",
+          "portrait"
+        ],
+        "description": "横竖（片子空着时改草稿）"
+      },
+      "captions": {
+        "type": "boolean",
+        "description": "让出字幕那条"
+      },
+      "clip": {
+        "type": "string",
+        "description": "口播包装：哪段视频"
+      },
+      "photos": {
+        "type": [
+          "array",
+          "string"
+        ],
+        "x-file": "read",
+        "items": {
+          "type": [
+            "string",
+            "object"
+          ],
+          "x-file": "read",
+          "properties": {
+            "path": {
+              "type": "string",
+              "x-file": "read",
+              "description": "文件路径"
+            }
+          },
+          "required": [
+            "path"
+          ],
+          "additionalProperties": false
+        },
+        "description": "照片视频（相对草稿或完整路径）"
+      },
+      "logo": {
+        "type": "string",
+        "x-file": "read",
+        "description": "标志图"
+      },
+      "points": {
+        "type": [
+          "array",
+          "string"
+        ],
+        "description": "卖点"
+      },
+      "offers": {
+        "type": [
+          "array",
+          "string"
+        ],
+        "description": "优惠"
+      },
+      "keywords": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "at": {
+              "type": "number",
+              "description": "第几秒"
+            },
+            "text": {
+              "type": "string",
+              "description": "字"
+            },
+            "sub": {
+              "type": "string",
+              "description": "小字"
+            }
+          },
+          "required": [
+            "at",
+            "text"
+          ],
+          "additionalProperties": false
+        },
+        "description": "口播包装的重点词：[{at 第几秒, text 字, sub 小字}]"
+      },
+      "chapters": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "at": {
+              "type": "number",
+              "description": "第几秒"
+            },
+            "text": {
+              "type": "string",
+              "description": "字"
+            }
+          },
+          "required": [
+            "at",
+            "text"
+          ],
+          "additionalProperties": false
+        },
+        "description": "口播包装的章节：[{at 第几秒, text 章节名}]"
+      },
+      "bar": {
+        "type": "boolean",
+        "description": "口播包装：底栏"
+      },
+      "end": {
+        "type": "boolean",
+        "description": "口播包装：结尾页"
+      }
+    },
+    "required": [
+      "template"
+    ],
+    "additionalProperties": false
+  },
+  "yunxin.auto-music": {
+    "type": "object",
+    "properties": {
+      "kind": {
+        "type": "string",
+        "enum": [
+          "koubo",
+          "product",
+          "promo"
+        ],
+        "labels": {
+          "koubo": "口播",
+          "product": "产品介绍",
+          "promo": "活动促销"
+        },
+        "description": "配什么样的（不给是口播）",
+        "labels_en": {
+          "koubo": "Talking Video",
+          "product": "Product Intro",
+          "promo": "Promotion"
+        }
+      }
+    },
+    "required": [],
+    "additionalProperties": false
+  },
+  "yunxin.auto-undo": {
+    "type": "object",
+    "properties": {},
+    "required": [],
+    "additionalProperties": false
+  },
+  "yunxin.auto-clean": {
+    "type": "object",
+    "properties": {
+      "what": {
+        "type": "string",
+        "enum": [
+          "voice",
+          "music"
+        ],
+        "description": "配音 / 配乐（默认）"
+      }
+    },
+    "required": [],
+    "additionalProperties": false
+  },
+  "yunxin.duck": {
+    "type": "object",
+    "properties": {
+      "clips": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "description": "配乐片段（不给是片子里的配乐）"
+      },
+      "speak": {
+        "type": "number",
+        "minimum": -60.0,
+        "maximum": 0.0,
+        "description": "说话时的音量 dB，默认 -17"
+      },
+      "between": {
+        "type": "number",
+        "minimum": -60.0,
+        "maximum": 0.0,
+        "description": "句间的音量 dB，默认 -10，要比说话时大"
+      },
+      "off": {
+        "type": "boolean",
+        "description": "true 去掉，还原原来的音量线"
+      }
+    },
+    "required": [],
+    "additionalProperties": false
+  },
+  "yunxin.even": {
+    "type": "object",
+    "properties": {
+      "clips": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "description": "要调的片段（不给是整片出声的）"
+      },
+      "target": {
+        "type": "number",
+        "minimum": -40.0,
+        "maximum": -5.0,
+        "description": "响度 LUFS，默认 -14"
+      }
+    },
+    "required": [],
+    "additionalProperties": false
+  },
+  "yunxin.beats": {
+    "type": "object",
+    "properties": {
+      "clip": {
+        "type": "string",
+        "description": "一段音乐"
+      },
+      "clips": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "description": "现版写法，没给 clip 时取第一段"
+      },
+      "every": {
+        "type": [
+          "integer",
+          "boolean"
+        ],
+        "minimum": 1,
+        "maximum": 64,
+        "description": "每几拍：1 每一拍 / 2 每两拍 / 4 只踩重拍（默认）；老写法 true = 每一拍"
+      },
+      "bpm": {
+        "type": "number",
+        "minimum": 0.0,
+        "maximum": 300.0,
+        "description": "速度提示（每分钟几拍），0 或不给是自己认"
+      },
+      "whole": {
+        "type": "boolean",
+        "description": "true 只认整个素材的拍子（素材里的秒），不打标记；没给片段时找片子里的配乐"
+      },
+      "file": {
+        "type": "string",
+        "x-file": "read",
+        "description": "不用片段，直接认这个文件（相对草稿或完整路径）的拍子，不打标记"
+      }
+    },
+    "required": [],
+    "additionalProperties": false
+  },
+  "yunxin.export-jianying": {
+    "type": "object",
+    "properties": {
+      "path": {
+        "type": "string",
+        "x-file": "write",
+        "description": "剪映草稿文件夹的完整路径"
+      },
+      "render": {
+        "type": "boolean",
+        "description": "true 剪映接不住的层画成带透明的视频放进去"
+      },
+      "collect": {
+        "type": "boolean",
+        "description": "true 素材拷进草稿文件夹里"
+      },
+      "stems": {
+        "type": "boolean",
+        "description": "true 声音按轨混好（原片声、人声、音效、配乐）"
+      },
+      "timelines": {
+        "type": "boolean",
+        "description": "true 几条时间线都带过去"
+      },
+      "fps": {
+        "type": "number",
+        "minimum": 1.0,
+        "maximum": 120.0,
+        "description": "草稿帧率（23.976 / 29.97 / 59.94 按 ×1000/1001），不给跟草稿"
+      },
+      "masks_ok": {
+        "type": "boolean",
+        "description": "界面用：用户看过哪几段会露脸、点了仍然导出。外面的 AI 不用填：草稿有打码时这个功能算往外发，先问用户、带 _confirmed"
+      }
+    },
+    "required": [],
+    "additionalProperties": false
+  },
+  "yunxin.export-premiere": {
+    "type": "object",
+    "properties": {
+      "path": {
+        "type": "string",
+        "x-file": "write",
+        "description": "要写的 .xml 的完整路径（不给放草稿的「导出」里）"
+      },
+      "render": {
+        "type": "boolean",
+        "description": "true 接不住的层画成带透明的视频带过去"
+      },
+      "collect": {
+        "type": "boolean",
+        "description": "true 素材拷进工程旁边的「<工程名> 素材」文件夹，OTIO 写相对路径"
+      },
+      "stems": {
+        "type": "boolean",
+        "description": "true 声音按轨混好（原片声、人声、音效、配乐）"
+      },
+      "fps": {
+        "type": "number",
+        "minimum": 1.0,
+        "maximum": 120.0,
+        "description": "工程帧率（23.976 / 29.97 / 59.94 按 ×1000/1001），不给跟草稿"
+      },
+      "png": {
+        "type": "boolean",
+        "description": "true 透明层用 PNG MOV，默认 ProRes 4444"
+      },
+      "masks_ok": {
+        "type": "boolean",
+        "description": "界面用：用户看过哪几段会露脸、点了仍然导出。外面的 AI 不用填：草稿有打码时这个功能算往外发，先问用户、带 _confirmed"
+      },
+      "timelines": {
+        "type": "boolean",
+        "description": "true 把所有时间线放进同一个工程"
+      }
+    },
+    "required": [],
+    "additionalProperties": false
+  },
+  "yunxin.export-fcpxml": {
+    "type": "object",
+    "properties": {
+      "path": {
+        "type": "string",
+        "x-file": "write",
+        "description": "要写的 .fcpxml 的完整路径（不给放草稿的「导出」里）"
+      },
+      "render": {
+        "type": "boolean",
+        "description": "true 接不住的层画成带透明的视频带过去"
+      },
+      "collect": {
+        "type": "boolean",
+        "description": "true 素材拷进工程旁边的「<工程名> 素材」文件夹，OTIO 写相对路径"
+      },
+      "stems": {
+        "type": "boolean",
+        "description": "true 声音按轨混好（原片声、人声、音效、配乐）"
+      },
+      "fps": {
+        "type": "number",
+        "minimum": 1.0,
+        "maximum": 120.0,
+        "description": "工程帧率（23.976 / 29.97 / 59.94 按 ×1000/1001），不给跟草稿"
+      },
+      "png": {
+        "type": "boolean",
+        "description": "true 透明层用 PNG MOV，默认 ProRes 4444"
+      },
+      "masks_ok": {
+        "type": "boolean",
+        "description": "界面用：用户看过哪几段会露脸、点了仍然导出。外面的 AI 不用填：草稿有打码时这个功能算往外发，先问用户、带 _confirmed"
+      },
+      "timelines": {
+        "type": "boolean",
+        "description": "true 把所有时间线放进同一个工程"
+      }
+    },
+    "required": [],
+    "additionalProperties": false
+  },
+  "yunxin.export-otio": {
+    "type": "object",
+    "properties": {
+      "path": {
+        "type": "string",
+        "x-file": "write",
+        "description": "要写的 .otio 的完整路径（不给放草稿的「导出」里）"
+      },
+      "render": {
+        "type": "boolean",
+        "description": "true 接不住的层画成带透明的视频带过去"
+      },
+      "collect": {
+        "type": "boolean",
+        "description": "true 素材拷进工程旁边的「<工程名> 素材」文件夹，OTIO 写相对路径"
+      },
+      "stems": {
+        "type": "boolean",
+        "description": "true 声音按轨混好（原片声、人声、音效、配乐）"
+      },
+      "fps": {
+        "type": "number",
+        "minimum": 1.0,
+        "maximum": 120.0,
+        "description": "工程帧率（23.976 / 29.97 / 59.94 按 ×1000/1001），不给跟草稿"
+      },
+      "png": {
+        "type": "boolean",
+        "description": "true 透明层用 PNG MOV，默认 ProRes 4444"
+      },
+      "masks_ok": {
+        "type": "boolean",
+        "description": "界面用：用户看过哪几段会露脸、点了仍然导出。外面的 AI 不用填：草稿有打码时这个功能算往外发，先问用户、带 _confirmed"
+      }
+    },
+    "required": [],
+    "additionalProperties": false
+  },
+  "yunxin.make-voices": {
+    "type": "object",
+    "properties": {},
+    "required": [],
+    "additionalProperties": false
+  },
+  "yunxin.make-voice": {
+    "type": "object",
+    "properties": {
+      "text": {
+        "type": "string",
+        "description": "要念的字"
+      },
+      "voice": {
+        "type": "string",
+        "description": "声音"
+      },
+      "at": {
+        "type": "number",
+        "minimum": 0.0,
+        "maximum": 10000000.0,
+        "description": "片子里第几秒"
+      },
+      "captions": {
+        "type": "boolean",
+        "description": "false 不要字幕"
+      },
+      "hold": {
+        "type": "boolean",
+        "description": "true 画面等配音说完"
+      }
+    },
+    "required": [
+      "text"
+    ],
+    "additionalProperties": false
+  },
+  "yunxin.pic-mask": {
+    "type": "object",
+    "properties": {
+      "kind": {
+        "type": "string",
+        "enum": [
+          "faces",
+          "box",
+          "off"
+        ],
+        "description": "挡人脸（默认）/ 框一块 / 去掉"
+      },
+      "clips": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "description": "视频片段（不填是全部视频）"
+      },
+      "box": {
+        "type": "object",
+        "properties": {
+          "x": {
+            "type": "number",
+            "minimum": 0.0,
+            "maximum": 1.0,
+            "description": ""
+          },
+          "y": {
+            "type": "number",
+            "minimum": 0.0,
+            "maximum": 1.0,
+            "description": ""
+          },
+          "w": {
+            "type": "number",
+            "minimum": 0.0,
+            "maximum": 1.0,
+            "description": ""
+          },
+          "h": {
+            "type": "number",
+            "minimum": 0.0,
+            "maximum": 1.0,
+            "description": ""
+          }
+        },
+        "required": [
+          "x",
+          "y",
+          "w",
+          "h"
+        ],
+        "additionalProperties": false
+      },
+      "at": {
+        "type": "number",
+        "description": "框的是素材第几秒"
+      }
+    },
+    "required": [],
+    "additionalProperties": false
+  },
+  "yunxin.pic-frame": {
+    "type": "object",
+    "properties": {
+      "at": {
+        "type": "number",
+        "minimum": 0.0,
+        "maximum": 1000000.0,
+        "description": "片子第几秒"
+      },
+      "clips": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "description": "几段视频都在画面上时先挑这几段"
+      }
+    },
+    "required": [
+      "at"
+    ],
+    "additionalProperties": false
+  },
+  "yunxin.pic-cutout": {
+    "type": "object",
+    "properties": {
+      "clips": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "description": "视频、图片片段（不填是全部画面）"
+      },
+      "mode": {
+        "type": "integer",
+        "enum": [
+          1,
+          4,
+          2,
+          0,
+          3
+        ],
+        "labels": {
+          "0": "快速人像",
+          "1": "人像细节",
+          "2": "精细主体",
+          "3": "色度抠像",
+          "4": "人像边缘精修"
+        },
+        "description": "抠像模式（默认 1）",
+        "labels_en": {
+          "0": "Fast Portrait",
+          "1": "Portrait Detail",
+          "2": "Detailed Subject",
+          "3": "Chroma Key",
+          "4": "Portrait Edge Refinement"
+        }
+      },
+      "off": {
+        "type": "boolean",
+        "description": "true 关掉"
+      }
+    },
+    "required": [],
+    "additionalProperties": false
+  },
+  "yunxin.pic-reshape": {
+    "type": "object",
+    "properties": {
+      "clips": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "description": "视频片段（不填是全部视频）"
+      },
+      "off": {
+        "type": "boolean",
+        "description": "true 关掉"
+      }
+    },
+    "required": [],
+    "additionalProperties": false
+  },
+  "yunxin.pic-face": {
+    "type": "object",
+    "properties": {
+      "clips": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "description": "视频片段（不填是全部视频）"
+      }
+    },
+    "required": [],
+    "additionalProperties": false
+  },
+  "yunxin.motion-edit": {
+    "type": "object",
+    "properties": {
+      "clip": {
+        "type": "string",
+        "description": "视频片段"
+      },
+      "curve": {
+        "type": "array",
+        "items": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          },
+          "minItems": 2,
+          "maxItems": 2,
+          "prefixItems": [
+            {
+              "type": "number",
+              "minimum": 0.0,
+              "maximum": 1.0,
+              "description": "位置"
+            },
+            {
+              "type": "number",
+              "minimum": 0.1,
+              "maximum": 10.0,
+              "description": "倍速"
+            }
+          ]
+        },
+        "description": "[[0,1],[0.5,4],[1,1]]"
+      },
+      "smooth": {
+        "type": "string",
+        "enum": [
+          "blend",
+          "flow",
+          "off"
+        ],
+        "labels": {
+          "blend": "帧融合",
+          "flow": "光流",
+          "off": "关闭补帧"
+        },
+        "description": "补帧",
+        "labels_en": {
+          "blend": "Frame Blending",
+          "flow": "Optical Flow",
+          "off": "Remove Interpolation"
+        }
+      },
+      "steady": {
+        "type": "string",
+        "enum": [
+          "least",
+          "normal",
+          "most",
+          "off"
+        ],
+        "description": "防抖几档，off 关掉"
+      }
+    },
+    "required": [
+      "clip"
+    ],
+    "additionalProperties": false
+  },
+  "yunxin.voice": {
+    "type": "object",
+    "properties": {
+      "clips": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "minItems": 1,
+        "description": "声音或视频片段"
+      },
+      "mode": {
+        "type": "string",
+        "enum": [
+          "denoise",
+          "enhance",
+          "off",
+          "vocals",
+          "accompaniment",
+          "girl",
+          "child",
+          "uncle",
+          "oldman",
+          "whisper",
+          "chipmunk",
+          "monster",
+          "robot",
+          "alien",
+          "shake",
+          "phone",
+          "walkie",
+          "radio",
+          "megaphone",
+          "underwater",
+          "ktv",
+          "hall",
+          "cave",
+          "echo",
+          "chorus"
+        ],
+        "labels": {
+          "denoise": "去掉杂音",
+          "enhance": "人声增强",
+          "off": "还原原声",
+          "vocals": "只留人声",
+          "accompaniment": "去掉人声",
+          "girl": "少女",
+          "child": "童声",
+          "uncle": "大叔",
+          "oldman": "老爷爷",
+          "whisper": "悄悄话",
+          "chipmunk": "花栗鼠",
+          "monster": "怪兽",
+          "robot": "机器人",
+          "alien": "外星人",
+          "shake": "发抖",
+          "phone": "电话",
+          "walkie": "对讲机",
+          "radio": "老收音机",
+          "megaphone": "大喇叭",
+          "underwater": "水下",
+          "ktv": "KTV",
+          "hall": "大礼堂",
+          "cave": "山洞",
+          "echo": "回声",
+          "chorus": "合唱"
+        },
+        "labels_en": {
+          "denoise": "Remove Noise",
+          "enhance": "Enhance Voice",
+          "off": "Restore Original",
+          "vocals": "Voice Only",
+          "accompaniment": "Remove Voice",
+          "girl": "Girl",
+          "child": "Child",
+          "uncle": "Uncle",
+          "oldman": "Old Man",
+          "whisper": "Whisper",
+          "chipmunk": "Chipmunk",
+          "monster": "Monster",
+          "robot": "Robot",
+          "alien": "Alien",
+          "shake": "Shaky",
+          "phone": "Phone",
+          "walkie": "Walkie-Talkie",
+          "radio": "Old Radio",
+          "megaphone": "Megaphone",
+          "underwater": "Underwater",
+          "ktv": "Karaoke",
+          "hall": "Hall",
+          "cave": "Cave",
+          "echo": "Echo",
+          "chorus": "Chorus"
+        }
+      }
+    },
+    "required": [
+      "clips",
+      "mode"
+    ],
+    "additionalProperties": false
+  },
+  "yunxin.voice-enhance": {
+    "type": "object",
+    "properties": {
+      "clips": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "description": "声音或视频片段（不给是整片出声的，配乐不动）"
+      },
+      "amount": {
+        "type": "number",
+        "minimum": 0.01,
+        "maximum": 1.0,
+        "description": "力度，界面 1%–100%，不给是 100%"
+      },
+      "off": {
+        "type": "boolean",
+        "description": "true 去掉人声增强"
+      }
+    },
+    "required": [],
+    "additionalProperties": false
+  },
+  "yunxin.voice-try": {
+    "type": "object",
+    "properties": {
+      "clip": {
+        "type": "string",
+        "description": "一段有声音的片段"
+      },
+      "mode": {
+        "type": "string",
+        "enum": [
+          "denoise",
+          "enhance",
+          "off",
+          "girl",
+          "child",
+          "uncle",
+          "oldman",
+          "whisper",
+          "chipmunk",
+          "monster",
+          "robot",
+          "alien",
+          "shake",
+          "phone",
+          "walkie",
+          "radio",
+          "megaphone",
+          "underwater",
+          "ktv",
+          "hall",
+          "cave",
+          "echo",
+          "chorus"
+        ],
+        "labels": {
+          "denoise": "去掉杂音",
+          "enhance": "人声增强",
+          "off": "原声",
+          "girl": "少女",
+          "child": "童声",
+          "uncle": "大叔",
+          "oldman": "老爷爷",
+          "whisper": "悄悄话",
+          "chipmunk": "花栗鼠",
+          "monster": "怪兽",
+          "robot": "机器人",
+          "alien": "外星人",
+          "shake": "发抖",
+          "phone": "电话",
+          "walkie": "对讲机",
+          "radio": "老收音机",
+          "megaphone": "大喇叭",
+          "underwater": "水下",
+          "ktv": "KTV",
+          "hall": "大礼堂",
+          "cave": "山洞",
+          "echo": "回声",
+          "chorus": "合唱"
+        },
+        "description": "试听哪种处理",
+        "labels_en": {
+          "denoise": "Remove Noise",
+          "enhance": "Enhance Voice",
+          "off": "Original",
+          "girl": "Girl",
+          "child": "Child",
+          "uncle": "Uncle",
+          "oldman": "Old Man",
+          "whisper": "Whisper",
+          "chipmunk": "Chipmunk",
+          "monster": "Monster",
+          "robot": "Robot",
+          "alien": "Alien",
+          "shake": "Shaky",
+          "phone": "Phone",
+          "walkie": "Walkie-Talkie",
+          "radio": "Old Radio",
+          "megaphone": "Megaphone",
+          "underwater": "Underwater",
+          "ktv": "Karaoke",
+          "hall": "Hall",
+          "cave": "Cave",
+          "echo": "Echo",
+          "chorus": "Chorus"
+        }
+      },
+      "amount": {
+        "type": "number",
+        "minimum": 0.01,
+        "maximum": 1.0,
+        "description": "人声增强的力度"
+      },
+      "at": {
+        "type": "number",
+        "minimum": 0.0,
+        "maximum": 10000000.0,
+        "description": "从片子第几秒起（播放头）"
+      }
+    },
+    "required": [
+      "clip",
+      "mode"
+    ],
+    "additionalProperties": false
+  },
+  "yunxin.beat-arrange": {
+    "type": "object",
+    "properties": {
+      "clips": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "description": "画面片段（同一条轨，不给是主轨画面）"
+      },
+      "clip": {
+        "type": "string",
+        "description": "一段画面"
+      },
+      "music": {
+        "type": "string",
+        "description": "音乐片段（不给找配乐）"
+      },
+      "every": {
+        "type": "integer",
+        "enum": [
+          1,
+          2,
+          4,
+          8
+        ],
+        "labels": {
+          "1": "每一拍",
+          "2": "每两拍",
+          "4": "每四拍",
+          "8": "每八拍"
+        },
+        "description": "每几拍",
+        "labels_en": {
+          "1": "Every beat",
+          "2": "Every 2 beats",
+          "4": "Every 4 beats",
+          "8": "Every 8 beats"
+        }
+      },
+      "per": {
+        "type": "integer",
+        "enum": [
+          1,
+          2,
+          4,
+          8
+        ],
+        "labels": {
+          "1": "每一拍",
+          "2": "每两拍",
+          "4": "每四拍",
+          "8": "每八拍"
+        },
+        "description": "每几拍",
+        "labels_en": {
+          "1": "Every beat",
+          "2": "Every 2 beats",
+          "4": "Every 4 beats",
+          "8": "Every 8 beats"
+        }
+      },
+      "start": {
+        "type": "integer",
+        "minimum": 1.0,
+        "maximum": 1000000.0,
+        "description": "从第几拍起"
+      }
+    },
+    "required": [],
+    "additionalProperties": false
+  },
+  "yunxin.beat-fx": {
+    "type": "object",
+    "properties": {
+      "fx": {
+        "type": "string",
+        "enum": [
+          "zoom",
+          "white",
+          "black",
+          "blur",
+          "shake",
+          "strobe",
+          "zoom-pulse",
+          "glitch-shake",
+          "rgb-split",
+          "vignette-pulse"
+        ],
+        "labels": {
+          "zoom": "放大一下",
+          "white": "闪白",
+          "black": "闪黑",
+          "blur": "虚一下",
+          "shake": "抖动",
+          "strobe": "节拍闪光",
+          "zoom-pulse": "缩放脉冲",
+          "glitch-shake": "故障",
+          "rgb-split": "RGB分离",
+          "vignette-pulse": "暗角呼吸"
+        },
+        "description": "卡点特效",
+        "labels_en": {
+          "zoom": "Quick Zoom",
+          "white": "White Flash",
+          "black": "Black Flash",
+          "blur": "Blur Pulse",
+          "shake": "Shake",
+          "strobe": "Beat Flash",
+          "zoom-pulse": "Zoom Pulse",
+          "glitch-shake": "Glitch",
+          "rgb-split": "RGB Split",
+          "vignette-pulse": "Vignette Pulse"
+        }
+      },
+      "effect": {
+        "type": "string",
+        "enum": [
+          "zoom",
+          "white",
+          "black",
+          "blur",
+          "shake",
+          "strobe",
+          "zoom-pulse",
+          "glitch-shake",
+          "rgb-split",
+          "vignette-pulse"
+        ],
+        "labels": {
+          "zoom": "放大一下",
+          "white": "闪白",
+          "black": "闪黑",
+          "blur": "虚一下",
+          "shake": "抖动",
+          "strobe": "节拍闪光",
+          "zoom-pulse": "缩放脉冲",
+          "glitch-shake": "故障",
+          "rgb-split": "RGB分离",
+          "vignette-pulse": "暗角呼吸"
+        },
+        "description": "卡点特效",
+        "labels_en": {
+          "zoom": "Quick Zoom",
+          "white": "White Flash",
+          "black": "Black Flash",
+          "blur": "Blur Pulse",
+          "shake": "Shake",
+          "strobe": "Beat Flash",
+          "zoom-pulse": "Zoom Pulse",
+          "glitch-shake": "Glitch",
+          "rgb-split": "RGB Split",
+          "vignette-pulse": "Vignette Pulse"
+        }
+      },
+      "clips": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "description": "画面片段（不给是主轨画面）"
+      },
+      "clip": {
+        "type": "string",
+        "description": "一段画面"
+      },
+      "every": {
+        "type": "integer",
+        "enum": [
+          1,
+          2,
+          4,
+          8
+        ],
+        "labels": {
+          "1": "每一拍",
+          "2": "每两拍",
+          "4": "每四拍",
+          "8": "每八拍"
+        },
+        "description": "每几拍",
+        "labels_en": {
+          "1": "Every beat",
+          "2": "Every 2 beats",
+          "4": "Every 4 beats",
+          "8": "Every 8 beats"
+        }
+      },
+      "per": {
+        "type": "integer",
+        "enum": [
+          1,
+          2,
+          4,
+          8
+        ],
+        "labels": {
+          "1": "每一拍",
+          "2": "每两拍",
+          "4": "每四拍",
+          "8": "每八拍"
+        },
+        "description": "每几拍",
+        "labels_en": {
+          "1": "Every beat",
+          "2": "Every 2 beats",
+          "4": "Every 4 beats",
+          "8": "Every 8 beats"
+        }
+      },
+      "music": {
+        "type": "string",
+        "description": "音乐片段"
+      },
+      "off": {
+        "type": "boolean",
+        "description": "true 去掉"
+      }
+    },
+    "required": [],
+    "additionalProperties": false
+  },
+  "yunxin.pic-split": {
+    "type": "object",
+    "properties": {
+      "kind": {
+        "type": "string",
+        "enum": [
+          "lr",
+          "tb",
+          "pip",
+          "three",
+          "four",
+          "off"
+        ],
+        "labels": {
+          "lr": "左右",
+          "tb": "上下",
+          "pip": "画中画",
+          "three": "三分",
+          "four": "四宫格",
+          "off": "去掉分屏"
+        },
+        "description": "分屏的样子",
+        "counts": {
+          "lr": 2,
+          "tb": 2,
+          "pip": 2,
+          "three": 3,
+          "four": 4
+        },
+        "labels_en": {
+          "lr": "Side by Side",
+          "tb": "Top and Bottom",
+          "pip": "Picture in Picture",
+          "three": "Three Panels",
+          "four": "Four Panels",
+          "off": "Remove Split Screen"
+        }
+      },
+      "layout": {
+        "type": "string",
+        "enum": [
+          "lr",
+          "tb",
+          "pip",
+          "three",
+          "four",
+          "off"
+        ],
+        "labels": {
+          "lr": "左右",
+          "tb": "上下",
+          "pip": "画中画",
+          "three": "三分",
+          "four": "四宫格",
+          "off": "去掉分屏"
+        },
+        "description": "分屏的样子",
+        "counts": {
+          "lr": 2,
+          "tb": 2,
+          "pip": 2,
+          "three": 3,
+          "four": 4
+        },
+        "labels_en": {
+          "lr": "Side by Side",
+          "tb": "Top and Bottom",
+          "pip": "Picture in Picture",
+          "three": "Three Panels",
+          "four": "Four Panels",
+          "off": "Remove Split Screen"
+        }
+      },
+      "clips": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "minItems": 1,
+        "description": "画面片段，段数照 kind 的 counts；off 可选一段或多段"
+      },
+      "clip": {
+        "type": "string",
+        "description": "一段画面"
+      }
+    },
+    "required": [
+      "clips"
+    ],
+    "additionalProperties": false
+  },
+  "yunxin.pic-shots": {
+    "type": "object",
+    "properties": {
+      "clips": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "description": "视频（不给是全部视频）"
+      },
+      "clip": {
+        "type": "string",
+        "description": "一段视频"
+      }
+    },
+    "required": [],
+    "additionalProperties": false
+  },
+  "yunxin.color-auto": {
+    "type": "object",
+    "properties": {
+      "clips": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "description": "视频图片（不给是全部）"
+      },
+      "clip": {
+        "type": "string",
+        "description": "一段画面"
+      },
+      "force": {
+        "type": "boolean",
+        "description": "用户调过的也动"
+      },
+      "off": {
+        "type": "boolean",
+        "description": "去掉它调的"
+      }
+    },
+    "required": [],
+    "additionalProperties": false
+  },
+  "yunxin.speed-all": {
+    "type": "object",
+    "properties": {
+      "rate": {
+        "type": "number",
+        "minimum": 0.01,
+        "maximum": 100.0,
+        "description": "2 = 快一倍，0.5 = 慢一倍"
+      }
+    },
+    "required": [
+      "rate"
+    ],
+    "additionalProperties": false
+  },
+  "yunxin.pic-look": {
+    "type": "object",
+    "properties": {
+      "name": {
+        "type": "string",
+        "enum": [
+          "look-cinema",
+          "cinema",
+          "look-warm",
+          "warm",
+          "look-dynamic",
+          "dynamic",
+          "look-fresh",
+          "fresh",
+          "look-retro",
+          "retro",
+          "look-mono",
+          "mono",
+          "look-cyber",
+          "cyber",
+          "off"
+        ],
+        "labels": {
+          "look-cinema": "电影感",
+          "cinema": "电影感",
+          "look-warm": "温暖日常",
+          "warm": "温暖日常",
+          "look-dynamic": "动感",
+          "dynamic": "动感",
+          "look-fresh": "日系清新",
+          "fresh": "日系清新",
+          "look-retro": "复古胶片",
+          "retro": "复古胶片",
+          "look-mono": "黑白纪实",
+          "mono": "黑白纪实",
+          "look-cyber": "赛博",
+          "cyber": "赛博",
+          "off": "去掉风格"
+        },
+        "description": "风格",
+        "labels_en": {
+          "look-cinema": "Cinematic",
+          "cinema": "Cinematic",
+          "look-warm": "Warm Daily",
+          "warm": "Warm Daily",
+          "look-dynamic": "Dynamic",
+          "dynamic": "Dynamic",
+          "look-fresh": "Fresh",
+          "fresh": "Fresh",
+          "look-retro": "Retro Film",
+          "retro": "Retro Film",
+          "look-mono": "B&W Documentary",
+          "mono": "B&W Documentary",
+          "look-cyber": "Cyber",
+          "cyber": "Cyber",
+          "off": "Remove Look"
+        }
+      },
+      "look": {
+        "type": "string",
+        "enum": [
+          "look-cinema",
+          "cinema",
+          "look-warm",
+          "warm",
+          "look-dynamic",
+          "dynamic",
+          "look-fresh",
+          "fresh",
+          "look-retro",
+          "retro",
+          "look-mono",
+          "mono",
+          "look-cyber",
+          "cyber",
+          "off"
+        ],
+        "labels": {
+          "look-cinema": "电影感",
+          "cinema": "电影感",
+          "look-warm": "温暖日常",
+          "warm": "温暖日常",
+          "look-dynamic": "动感",
+          "dynamic": "动感",
+          "look-fresh": "日系清新",
+          "fresh": "日系清新",
+          "look-retro": "复古胶片",
+          "retro": "复古胶片",
+          "look-mono": "黑白纪实",
+          "mono": "黑白纪实",
+          "look-cyber": "赛博",
+          "cyber": "赛博",
+          "off": "去掉风格"
+        },
+        "description": "风格",
+        "labels_en": {
+          "look-cinema": "Cinematic",
+          "cinema": "Cinematic",
+          "look-warm": "Warm Daily",
+          "warm": "Warm Daily",
+          "look-dynamic": "Dynamic",
+          "dynamic": "Dynamic",
+          "look-fresh": "Fresh",
+          "fresh": "Fresh",
+          "look-retro": "Retro Film",
+          "retro": "Retro Film",
+          "look-mono": "B&W Documentary",
+          "mono": "B&W Documentary",
+          "look-cyber": "Cyber",
+          "cyber": "Cyber",
+          "off": "Remove Look"
+        }
+      },
+      "clips": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "description": "画面（不给是全部）"
+      },
+      "clip": {
+        "type": "string",
+        "description": "一段画面"
+      }
+    },
+    "required": [],
+    "additionalProperties": false
+  },
+  "yunxin.template-list": {
+    "type": "object",
+    "properties": {
+      "kind": {
+        "type": "string",
+        "enum": [
+          "template",
+          "text",
+          "make"
+        ],
+        "labels": {
+          "template": "30 套模板",
+          "text": "文字模板",
+          "make": "一键成片"
+        },
+        "description": "列哪一类",
+        "labels_en": {
+          "template": "Templates",
+          "text": "Text Templates",
+          "make": "One-Click Video"
+        }
+      }
+    },
+    "required": [],
+    "additionalProperties": false
+  },
+  "yunxin.timeline-new": {
+    "type": "object",
+    "properties": {
+      "name": {
+        "type": "string",
+        "description": "时间线的名字（1–40 个字）"
+      }
+    },
+    "required": [],
+    "additionalProperties": false
+  },
+  "yunxin.timeline-copy": {
+    "type": "object",
+    "properties": {
+      "timeline": {
+        "type": "string",
+        "description": "复制哪条（id 或名字，不给是眼前这条）"
+      },
+      "name": {
+        "type": "string",
+        "description": "副本的名字"
+      }
+    },
+    "required": [],
+    "additionalProperties": false
+  },
+  "yunxin.timeline-rename": {
+    "type": "object",
+    "properties": {
+      "timeline": {
+        "type": "string",
+        "description": "哪条（id 或名字，不给是眼前这条）"
+      },
+      "name": {
+        "type": "string",
+        "description": "新名字（1–40 个字）"
+      }
+    },
+    "required": [
+      "name"
+    ],
+    "additionalProperties": false
+  },
+  "yunxin.timeline-delete": {
+    "type": "object",
+    "properties": {
+      "timeline": {
+        "type": "string",
+        "description": "哪条（id 或名字）"
+      }
+    },
+    "required": [
+      "timeline"
+    ],
+    "additionalProperties": false
+  },
+  "yunxin.timeline-switch": {
+    "type": "object",
+    "properties": {
+      "timeline": {
+        "type": "string",
+        "description": "哪条（id 或名字）"
+      }
+    },
+    "required": [
+      "timeline"
+    ],
+    "additionalProperties": false
+  },
+  "yunxin.timeline-move": {
+    "type": "object",
+    "properties": {
+      "timeline": {
+        "type": "string",
+        "description": "哪条（id 或名字）"
+      },
+      "to": {
+        "type": "integer",
+        "minimum": 0.0,
+        "maximum": 19.0,
+        "description": "挪到第几个（从 0 数）"
+      }
+    },
+    "required": [
+      "timeline",
+      "to"
+    ],
+    "additionalProperties": false
+  },
+  "yunxin.timeline-nest": {
+    "type": "object",
+    "properties": {
+      "timeline": {
+        "type": "string",
+        "description": "放哪条（id 或名字）"
+      },
+      "at": {
+        "type": "number",
+        "minimum": 0.0,
+        "maximum": 10000000.0,
+        "description": "放在第几秒（不给接在末尾）"
+      },
+      "track": {
+        "type": "string",
+        "description": "放哪条轨（不给是主轨）"
+      }
+    },
+    "required": [
+      "timeline"
+    ],
+    "additionalProperties": false
+  },
+  "yunxin.timeline-export": {
+    "type": "object",
+    "properties": {
+      "timeline": {
+        "type": "string",
+        "description": "导哪条（id 或名字）"
+      },
+      "from": {
+        "type": "number",
+        "minimum": 0.0,
+        "maximum": 10000000.0,
+        "description": "从第几秒"
+      },
+      "to": {
+        "type": "number",
+        "minimum": 0.0,
+        "maximum": 10000000.0,
+        "description": "到第几秒"
+      },
+      "fps": {
+        "type": "number",
+        "minimum": 1.0,
+        "maximum": 240.0,
+        "description": "帧率"
+      },
+      "uhd": {
+        "type": "boolean",
+        "description": "true 导 4K"
+      }
+    },
+    "required": [
+      "timeline"
+    ],
+    "additionalProperties": false
+  },
+  "yunxin.template-apply": {
+    "type": "object",
+    "properties": {
+      "template": {
+        "type": "string",
+        "enum": [
+          "burn",
+          "card",
+          "class",
+          "diary",
+          "double",
+          "film",
+          "goods",
+          "hero",
+          "hire",
+          "house",
+          "live",
+          "look",
+          "market",
+          "menu",
+          "moon",
+          "nail",
+          "opening",
+          "party",
+          "pick",
+          "praise",
+          "promo",
+          "reno",
+          "road",
+          "salon",
+          "show",
+          "spring",
+          "stay",
+          "talk",
+          "tips",
+          "visit",
+          "text:rail",
+          "text:block",
+          "text:shout",
+          "text:chapter",
+          "text:name",
+          "text:place",
+          "text:phone",
+          "text:burst",
+          "text:coupon",
+          "text:wasnow",
+          "text:key",
+          "text:points",
+          "text:quote",
+          "text:bubble",
+          "text:follow",
+          "text:count"
+        ],
+        "labels": {
+          "burn": "燃起来",
+          "card": "旅行明信片",
+          "class": "开班招生",
+          "diary": "我的一天",
+          "double": "双十一大促",
+          "film": "慢慢来",
+          "goods": "新品首发",
+          "hero": "新车到店",
+          "hire": "招人啦",
+          "house": "带你看房",
+          "live": "带货喊麦",
+          "look": "一周穿搭",
+          "market": "年货节",
+          "menu": "招牌三道菜",
+          "moon": "中秋团圆",
+          "nail": "指尖上新",
+          "opening": "新店开业",
+          "party": "店庆派对",
+          "pick": "好物种草",
+          "praise": "客户好评",
+          "promo": "六一八大放价",
+          "reno": "老房变新家",
+          "road": "周末开车去哪玩",
+          "salon": "变美前后",
+          "show": "买家晒单",
+          "spring": "春节拜年",
+          "stay": "山里的民宿",
+          "talk": "口播包装",
+          "tips": "三个小知识",
+          "visit": "巷子里的小店",
+          "text:rail": "竖条标题",
+          "text:block": "色块标题",
+          "text:shout": "大字报",
+          "text:chapter": "章节",
+          "text:name": "人名条",
+          "text:place": "地址条",
+          "text:phone": "电话条",
+          "text:burst": "爆炸价",
+          "text:coupon": "优惠券",
+          "text:wasnow": "原价现价",
+          "text:key": "重点词",
+          "text:points": "三条卖点",
+          "text:quote": "金句",
+          "text:bubble": "对话气泡",
+          "text:follow": "点关注",
+          "text:count": "三二一"
+        },
+        "description": "模板编号（template-list 有分类、空位、能改的字；一键成片的 make:… 用 make-film）",
+        "labels_en": {
+          "burn": "Fired Up",
+          "card": "Travel Postcard",
+          "class": "Class Enrollment",
+          "diary": "My Day",
+          "double": "Singles' Day Sale",
+          "film": "Slow Down",
+          "goods": "New Arrival",
+          "hero": "New Car In Store",
+          "hire": "We're Hiring",
+          "house": "House Tour",
+          "live": "Live Sales Pitch",
+          "look": "Outfits of the Week",
+          "market": "New Year Shopping",
+          "menu": "Three Signature Dishes",
+          "moon": "Mid-Autumn Reunion",
+          "nail": "New Nail Designs",
+          "opening": "Grand Opening",
+          "party": "Anniversary Party",
+          "pick": "Product Picks",
+          "praise": "Customer Reviews",
+          "promo": "618 Big Sale",
+          "reno": "Home Makeover",
+          "road": "Weekend Road Trip",
+          "salon": "Before and After",
+          "show": "Buyer Showcase",
+          "spring": "Spring Festival Greetings",
+          "stay": "Mountain Guesthouse",
+          "talk": "Talking Video Package",
+          "tips": "Three Quick Tips",
+          "visit": "Little Shop in the Alley",
+          "text:rail": "Side Bar Title",
+          "text:block": "Color Block Title",
+          "text:shout": "Big Poster",
+          "text:chapter": "Chapter",
+          "text:name": "Name Bar",
+          "text:place": "Address Bar",
+          "text:phone": "Phone Bar",
+          "text:burst": "Price Burst",
+          "text:coupon": "Coupon",
+          "text:wasnow": "Was / Now Price",
+          "text:key": "Key Word",
+          "text:points": "Three Selling Points",
+          "text:quote": "Quote",
+          "text:bubble": "Speech Bubble",
+          "text:follow": "Follow Us",
+          "text:count": "3-2-1 Countdown"
+        }
+      },
+      "fill": {
+        "type": "object",
+        "properties": {
+          "media": {
+            "type": "array",
+            "items": {
+              "type": [
+                "string",
+                "object"
+              ],
+              "x-file": "read",
+              "properties": {
+                "path": {
+                  "type": "string",
+                  "x-file": "read",
+                  "description": "文件路径"
+                },
+                "video": {
+                  "type": "boolean"
+                },
+                "secs": {
+                  "type": "number"
+                }
+              },
+              "required": [
+                "path"
+              ],
+              "additionalProperties": false
+            },
+            "description": "草稿里的照片视频路径（相对草稿或完整路径）"
+          },
+          "texts": {
+            "type": "object",
+            "description": "字段 id → 字"
+          },
+          "theme": {
+            "type": [
+              "integer",
+              "string"
+            ],
+            "description": "第几套配色（从 0 数）"
+          },
+          "vars": {
+            "type": "object",
+            "description": "变量 → 值"
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      },
+      "theme": {
+        "type": [
+          "integer",
+          "string"
+        ],
+        "description": "第几套配色"
+      },
+      "at": {
+        "type": "number",
+        "minimum": 0.0,
+        "maximum": 10000000.0,
+        "description": "放在片子第几秒"
+      },
+      "track": {
+        "type": "string",
+        "description": "放哪条轨"
+      }
+    },
+    "required": [
+      "template"
+    ],
+    "additionalProperties": false
+  },
+  "yunxin.cover-auto": {
+    "type": "object",
+    "properties": {
+      "style": {
+        "type": "string",
+        "enum": [
+          "classic",
+          "outline",
+          "pop",
+          "tag-red",
+          "tag-yellow",
+          "tag-leaf",
+          "marker",
+          "gold",
+          "chrome",
+          "sunset",
+          "lagoon",
+          "neon-pink",
+          "neon-green",
+          "block-red",
+          "block-blue",
+          "shift",
+          "hollow",
+          "cute",
+          "paper"
+        ],
+        "labels": {
+          "classic": "经典",
+          "outline": "白字黑边",
+          "pop": "黄字黑边",
+          "tag-red": "红底白字",
+          "tag-yellow": "黄底黑字",
+          "tag-leaf": "叶绿招牌",
+          "marker": "荧光笔",
+          "gold": "鎏金",
+          "chrome": "银亮",
+          "sunset": "晚霞",
+          "lagoon": "海水",
+          "neon-pink": "霓虹粉",
+          "neon-green": "霓虹绿",
+          "block-red": "立体红",
+          "block-blue": "立体蓝",
+          "shift": "错位",
+          "hollow": "空心字",
+          "cute": "奶糖",
+          "paper": "报纸"
+        },
+        "description": "封面字的样式（不给：有 AI 让它挑，没有用经典）",
+        "labels_en": {
+          "classic": "Classic",
+          "outline": "White Outline",
+          "pop": "Yellow Pop",
+          "tag-red": "Red Tag",
+          "tag-yellow": "Yellow Tag",
+          "tag-leaf": "Green Sign",
+          "marker": "Highlighter",
+          "gold": "Gold",
+          "chrome": "Chrome",
+          "sunset": "Sunset",
+          "lagoon": "Lagoon",
+          "neon-pink": "Neon Pink",
+          "neon-green": "Neon Green",
+          "block-red": "3D Red",
+          "block-blue": "3D Blue",
+          "shift": "Offset",
+          "hollow": "Hollow",
+          "cute": "Candy",
+          "paper": "Newspaper"
+        }
+      },
+      "platform": {
+        "type": "string",
+        "enum": [
+          "douyin",
+          "kuaishou",
+          "channels",
+          "xiaohongshu",
+          "bilibili"
+        ],
+        "labels": {
+          "douyin": "抖音",
+          "kuaishou": "快手",
+          "channels": "视频号",
+          "xiaohongshu": "小红书",
+          "bilibili": "B站"
+        },
+        "description": "按哪个平台的封面大小（不给是画布大小）",
+        "labels_en": {
+          "douyin": "Douyin",
+          "kuaishou": "Kuaishou",
+          "channels": "WeChat Channels",
+          "xiaohongshu": "Xiaohongshu",
+          "bilibili": "Bilibili"
+        }
+      },
+      "ask": {
+        "type": "string",
+        "description": "想要什么感觉（给 AI 的话，比如：大字醒目，冲击力强）"
+      },
+      "save": {
+        "type": "boolean",
+        "description": "false：只挑帧、写字，不记进草稿、不出图（设计台用）"
+      }
+    },
+    "required": [],
+    "additionalProperties": false
+  },
+  "yunxin.cover-save": {
+    "type": "object",
+    "properties": {
+      "cover": {
+        "type": "object",
+        "description": "{designs: [每种比例一张封面的文档], main?: 主封面第几张}"
+      }
+    },
+    "required": [
+      "cover"
+    ],
+    "additionalProperties": false
+  },
+  "yunxin.cover-subject": {
+    "type": "object",
+    "properties": {
+      "background": {
+        "type": "object",
+        "description": "封面的底：{type: frame, at} 或 {type: image, path}"
+      }
+    },
+    "required": [
+      "background"
+    ],
+    "additionalProperties": false
+  },
+  "yunxin.export-slides": {
+    "type": "object",
+    "properties": {
+      "format": {
+        "type": "string",
+        "enum": [
+          "png",
+          "jpg",
+          "zip",
+          "pdf",
+          "pptx"
+        ],
+        "description": "导出成什么"
+      },
+      "path": {
+        "type": "string",
+        "x-file": "write",
+        "description": "写到哪（完整路径；已有的文件夹就放进去）"
+      },
+      "frame": {
+        "type": "string",
+        "description": "画面宽高比，例如 16:9（1:4 到 4:1），默认跟草稿"
+      },
+      "fill": {
+        "type": "string",
+        "enum": [
+          "contain",
+          "cover"
+        ],
+        "description": "适应或铺满，默认适应"
+      },
+      "size": {
+        "type": "integer",
+        "minimum": 64.0,
+        "maximum": 4096.0,
+        "description": "短边像素"
+      },
+      "at": {
+        "type": "array",
+        "items": {
+          "type": "number",
+          "minimum": 0.0
+        },
+        "maxItems": 200,
+        "description": "只要这几刻（秒）"
+      }
+    },
+    "required": [
+      "format"
+    ],
+    "additionalProperties": false
+  },
+  "yunxin.docs-import": {
+    "type": "object",
+    "properties": {
+      "path": {
+        "type": "string",
+        "x-file": "read",
+        "description": "PDF 或 .pptx（完整路径，或相对草稿）"
+      },
+      "at": {
+        "type": "number",
+        "minimum": 0.0,
+        "maximum": 10000000.0,
+        "description": "从片子第几秒起按页插进主轨（不给只放进素材）"
+      },
+      "perPage": {
+        "type": "number",
+        "minimum": 0.5,
+        "maximum": 600.0,
+        "description": "每页几秒（默认 3）"
+      }
+    },
+    "required": [
+      "path"
+    ],
+    "additionalProperties": false
+  }
+}
