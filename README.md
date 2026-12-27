@@ -11,6 +11,11 @@
 
 <p align="center"><strong>macOS 15+ · Apple silicon · DMG</strong> · <a href="https://github.com/XX888QM/SpicaCut/releases/latest">Installation / 安装说明 / インストール / Instalación</a></p>
 
+<p align="center">
+  <a href="https://github.com/XX888QM/SpicaCut/releases/download/v0.6.12/SpicaCut-Demo.zip"><strong>Download demo · 下载体验包 · サンプルを入手 · Descargar ejemplo</strong></a> &nbsp; ZIP · 2.4 MB<br>
+  <a href="#demo">How to try it · 试剪步骤 · 試し方 · Instrucciones</a>
+</p>
+
 [English](#english) · [简体中文](#中文) · [日本語](#日本語) · [Español](#español) · [Build](#build)
 
 **A local video editor for Apple silicon Macs.** Edit one clip by hand, ask an assistant to make a change, or turn a table and a set of folders into a batch of editable drafts.
@@ -73,15 +78,28 @@ Local editing needs no account or activation. Optional speech recognition and vi
 
 La edición local es gratuita y no requiere cuenta ni activación. La transcripción y algunas funciones de imagen necesitan recursos locales adicionales. La interfaz está disponible en chino e inglés. Consulta las secciones de [compilación](#build) y [privacidad](#data-and-permissions).
 
+<a name="demo"></a>
+
 ## Try a batch · 试剪两条 · 一括編集 · Edición por lotes
 
-Make two folders named `Coast` and `Forest`, each containing two photos you can share. Choose **Batch videos → One per subfolder** and import their parent folder. Paste the table below. These prices are fictional.
+[**SpicaCut-Demo.zip**](https://github.com/XX888QM/SpicaCut/releases/download/v0.6.12/SpicaCut-Demo.zip) · 4 JPG + 1 CSV · 2.4 MB
 
-建一个总文件夹，里面建 `Coast` 和 `Forest` 两个子文件夹，各放两张有权使用的照片。点「批量成片 → 按子文件夹分组」选择总文件夹，再点「导入表格」粘贴下表。表里是虚构报价。
+**Can the prices stay with the right footage if the rows are reversed?** Compare these two frames from the exported videos. The sample uses fictional rates and Chinese captions. No account or API key is needed.
 
-`Coast` と `Forest` にそれぞれ写真を 2 枚入れ、一括編集で親フォルダを選び、下の表を貼り付けます。価格は架空です。
+**把报价表倒过来，两条片会不会标错价？** 下图截自实际导出的两条视频。示例报价为虚构数据，试剪无需注册或密钥。
 
-Pon dos fotos en cada carpeta, `Coast` y `Forest`. En el editor por lotes, importa la carpeta que las contiene y pega esta tabla. Los precios son ficticios.
+<p align="center">
+  <img src="assets/demo-coast.jpg" width="32%" alt="Coast · 299 元/天">
+  <img src="assets/demo-forest.jpg" width="32%" alt="Forest · 199 元/天">
+</p>
+
+**English** · Unzip the kit. In **Batch videos**, choose **Product demo**, **10 seconds** and **Captions only**. Click **One per subfolder** and select `Media`. Open **Import table**, paste the CSV below and click **Apply rows (2)**. Review the first draft before confirming the second.
+
+**中文** · 解压体验包，打开「批量成片」，选择「电商推荐」、10 秒和「只加字幕」。点「按子文件夹分组」，选中 `Media` 目录。点「导入表格」，粘贴下表或选择 `prices.csv`，再点「填入 2 行」。先试剪第 1 条，核对后再确认生成第 2 条。
+
+**日本語** · 解凍後、英語画面の「Batch videos」で「Product demo」、10 秒、「Captions only」を選びます。「One per subfolder」で `Media` を指定し、「Import table」に下の表を貼り付けます。「Apply rows (2)」を押し、1 本目を確認してから 2 本目を作成します。料金は架空です。
+
+**Español** · Descomprime el ZIP. En **Batch videos**, elige **Product demo**, 10 segundos y **Captions only**. Pulsa **One per subfolder** y selecciona `Media`. Pega la tabla en **Import table** y pulsa **Apply rows (2)**. Revisa el primer borrador antes de confirmar el segundo. Los precios son ficticios.
 
 ```csv
 folder,name,price,features
@@ -89,13 +107,7 @@ Forest,Forest,199 元/天,松林徒步
 Coast,Coast,299 元/天,滨海日落
 ```
 
-**Check** · Forest → 199 · Coast → 299. Select captions only, create the first draft, review it and continue.
-
-**核对**　Forest 对应 199，Coast 对应 299。选择「只加字幕」，点「先试剪第 1 条」。核对第一条再继续。中文指令可直接在首页填写「两组素材剪成两条竖屏视频，每条 15 秒，只加字幕，价格放在最后」。
-
-**確認**　Forest は 199、Coast は 299 です。字幕のみを選び、最初の 1 本を確認してから残りを作成します。
-
-**Comprueba** que Forest tenga el precio 199 y Coast el 299. Selecciona solo subtítulos, revisa el primer montaje y continúa.
+**Coast → 299 元/天 · Forest → 199 元/天**
 
 ## Build
 
